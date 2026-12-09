@@ -96,7 +96,7 @@ def rule_OAS_D_FAQ : Rule :=
     quote := "first adjustment quarter , in relation to a payment quarter, means,",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-PAYQ"] }
+    defLinks := ["OAS-D-PAYQ", "OAS-D-PAYPERIOD"] }
 
 def rule_OAS_D_SAQ : Rule :=
   { id := "OAS-D-SAQ",
@@ -110,7 +110,7 @@ def rule_OAS_D_SAQ : Rule :=
     quote := "second adjustment quarter , in relation to a payment quarter, means,",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-PAYQ"] }
+    defLinks := ["OAS-D-PAYQ", "OAS-D-PAYPERIOD"] }
 
 def rule_OAS_D_MINISTER : Rule :=
   { id := "OAS-D-MINISTER",
@@ -232,10 +232,7 @@ def rule_OAS_D_FULLAMT : Rule :=
     actor := "the Act",
     statement := "In this Act, a reference to the amount of a full monthly pension means the amount of a full monthly pension as calculated in accordance with section 7 that has not been increased under subsection 7.1(1) or (2).",
     conditions := ["The amount is the section 7 amount", "Excludes any increase under subsection 7.1(1) or (2)"],
-    overrides := [
-      { kind := .exception, target := "7.1(1)", targetEncoded := true, words := "that has not been increased under subsection 7.1(1) or (2)", note := "The deferral increases are excluded from the defined amount." },
-      { kind := .exception, target := "7.1(2)", targetEncoded := true, words := "that has not been increased under subsection 7.1(1) or (2)", note := "" },
-    ],
+    overrides := [],
     quote := "In this Act, a reference to the amount of a full monthly pension means the amount of a full monthly pension, as it is calculated in accordance with section 7, that has not been increased under subsection 7.1(1) or (2).",
     formula := none,
     amounts := [],
@@ -250,7 +247,7 @@ def rule_OAS_3_1a : Rule :=
     statement := "Subject to this Act and the regulations, a full monthly pension may be paid to every person who was a pensioner on July 1, 1977.",
     conditions := ["The person was a pensioner on July 1, 1977"],
     overrides := [
-      { kind := .subjectTo, target := "this Act and the regulations", targetEncoded := false, words := "Subject to this Act and the regulations, a full monthly pension may be paid to", note := "The chapeau of s. 3(1) governs paragraphs (a), (b) and (c)." },
+      { kind := .subjectTo, target := "this Act and the regulations", targetEncoded := false, words := "Subject to this Act and the regulations", note := "The chapeau of s. 3(1) governs paragraphs (a), (b) and (c)." },
     ],
     quote := "every person who was a pensioner on July 1, 1977;",
     formula := none,
@@ -266,7 +263,7 @@ def rule_OAS_3_1b : Rule :=
     statement := "Subject to this Act and the regulations, a full monthly pension may be paid to every person who on July 1, 1977 was not a pensioner but had attained 25 years of age and resided in Canada (or, if not residing in Canada, had resided in Canada for any period after attaining 18 years of age or possessed a valid immigration visa), who has attained 65 years of age, and who has resided in Canada for the ten years immediately preceding approval of the application or, failing that, was present in Canada after 18 and before those ten years for an aggregate period at least three times the aggregate absences during those ten years and has resided in Canada for at least one year immediately preceding approval.",
     conditions := ["On July 1, 1977: not a pensioner, had attained 25 years of age, and resided in Canada, or if not resident had resided in Canada for any period after 18 or possessed a valid immigration visa", "Has attained 65 years of age", "Resided in Canada for the ten years immediately preceding the day the application is approved; or, if not, after 18 was present in Canada before those ten years for an aggregate period at least three times the aggregate absences during those ten years, and resided in Canada for at least one year immediately preceding approval"],
     overrides := [
-      { kind := .subjectTo, target := "this Act and the regulations", targetEncoded := false, words := "Subject to this Act and the regulations, a full monthly pension may be paid to", note := "" },
+      { kind := .subjectTo, target := "this Act and the regulations", targetEncoded := false, words := "Subject to this Act and the regulations", note := "" },
     ],
     quote := "has resided in Canada for the ten years immediately preceding the day on which that person’s application is approved or, if that person has not so resided, has, after attaining eighteen years of age, been present in Canada prior to those ten years for an aggregate period at least equal to three times the aggregate periods of absence from Canada during those ten years, and has resided in Canada for at least one year immediately preceding the day on which that person’s application is approved; and",
     formula := none,
@@ -282,7 +279,7 @@ def rule_OAS_3_1c : Rule :=
     statement := "Subject to this Act and the regulations, a full monthly pension may be paid to every person who was not a pensioner on July 1, 1977, has attained 65 years of age, and has resided in Canada after attaining 18 years of age and before the day the application is approved for an aggregate period of at least forty years.",
     conditions := ["Was not a pensioner on July 1, 1977", "Has attained 65 years of age", "Resided in Canada after attaining 18 and before the day the application is approved for an aggregate period of at least 40 years"],
     overrides := [
-      { kind := .subjectTo, target := "this Act and the regulations", targetEncoded := false, words := "Subject to this Act and the regulations, a full monthly pension may be paid to", note := "" },
+      { kind := .subjectTo, target := "this Act and the regulations", targetEncoded := false, words := "Subject to this Act and the regulations", note := "" },
     ],
     quote := "has resided in Canada after attaining eighteen years of age and prior to the day on which that person’s application is approved for an aggregate period of at least forty years.",
     formula := none,
@@ -298,7 +295,7 @@ def rule_OAS_3_2 : Rule :=
     statement := "Subject to this Act and the regulations, a partial monthly pension may be paid for any month in a payment quarter to every person who is not eligible for a full monthly pension under subsection 3(1), has attained 65 years of age, and has resided in Canada after attaining 18 years of age and before the day the application is approved for an aggregate of at least ten but less than forty years; where that aggregate period is less than twenty years, the person must also have been resident in Canada on the day preceding the day the application is approved.",
     conditions := ["Not eligible for a full monthly pension under subsection 3(1)", "Has attained 65 years of age", "Resided in Canada after attaining 18 and before approval for an aggregate period of at least 10 years but less than 40 years", "Where that aggregate period is less than 20 years, resident in Canada on the day preceding the day the application is approved", "Paid for any month in a payment quarter"],
     overrides := [
-      { kind := .subjectTo, target := "this Act and the regulations", targetEncoded := false, words := "Subject to this Act and the regulations, a partial monthly pension may be paid", note := "" },
+      { kind := .subjectTo, target := "this Act and the regulations", targetEncoded := false, words := "Subject to this Act and the regulations", note := "" },
     ],
     quote := "a partial monthly pension may be paid for any month in a payment quarter to every person who is not eligible for a full monthly pension under subsection (1) and",
     formula := none,
@@ -310,7 +307,7 @@ def rule_OAS_3_3 : Rule :=
     provision := "3(3)",
     sectionLabel := "3",
     kind := .definition,
-    actor := "an applicant for a partial monthly pension",
+    actor := "the Act, for the s. 3(3) computation",
     statement := "Subject to subsection 7.1(3), the amount of a partial monthly pension for any month is the amount of the full monthly pension for that month multiplied by the aggregate period the applicant has resided in Canada after attaining 18 years of age and before the day the application is approved, determined under subsection 3(4), divided by 40 years. Formula: full x years / 40, where years is the rounded aggregate period.",
     conditions := ["The aggregate period is residence after attaining 18 years of age and before the day the application is approved", "The aggregate period is determined in accordance with subsection 3(4)", "The full monthly pension amount is the s. 2.1(1) amount"],
     overrides := [
@@ -358,7 +355,9 @@ def rule_OAS_4_1 : Rule :=
     statement := "A person who was not a pensioner on July 1, 1977 is eligible for a pension under Part I only if, on the day before the application is approved, the person is a Canadian citizen or legally resident in Canada, or, on the day before the person ceased to reside in Canada, the person was a Canadian citizen or legally resident in Canada. Legal residence is given meaning by regulations under s. 4(2), which are not encoded.",
     conditions := ["Applies to a person who was not a pensioner on July 1, 1977", "Branch (a): on the day preceding approval, a Canadian citizen or legally resident in Canada", "Branch (b): on the day preceding the day the person ceased to reside in Canada, a Canadian citizen or legally resident in Canada", "Either branch suffices"],
     overrides := [
-      { kind := .subjectTo, target := "this Part", targetEncoded := false, words := "is eligible for a pension under this Part only if", note := "Gates eligibility for every Part I pension." },
+      { kind := .subjectTo, target := "3(1)(b)", targetEncoded := true, words := "is eligible for a pension under this Part only if", note := "Gates the eligibility rules for persons who were not pensioners on July 1, 1977: ss. 3(1)(b), 3(1)(c) and 3(2)." },
+      { kind := .subjectTo, target := "3(1)(c)", targetEncoded := true, words := "is eligible for a pension under this Part only if", note := "" },
+      { kind := .subjectTo, target := "3(2)", targetEncoded := true, words := "is eligible for a pension under this Part only if", note := "" },
     ],
     quote := "A person who was not a pensioner on July 1, 1977 is eligible for a pension under this Part only if",
     formula := none,
@@ -384,7 +383,7 @@ def rule_OAS_4_1_PRES : Rule :=
     provision := "4.1",
     sectionLabel := "4.1",
     kind := .definition,
-    actor := "the Minister, intending to waive an application",
+    actor := "the Act",
     statement := "If the Minister intends to waive the requirement for an application under subsection 5(4) and the information available to the Minister includes the prescribed information, the person is presumed, in the absence of evidence to the contrary, to have met the residence requirements of subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b), or the legal residence requirements of paragraph 4(1)(a) or (b).",
     conditions := ["The Minister intends to waive the application requirement under subsection 5(4)", "The information available to the Minister under this Act includes the prescribed information", "The presumption yields to evidence to the contrary"],
     overrides := [
@@ -449,7 +448,9 @@ def rule_OAS_5_4 : Rule :=
     actor := "the Minister",
     statement := "The Minister may, on the day a person attains 65 years of age, waive the application requirement in subsection 5(1) if satisfied, based on information available under this Act, that the person is qualified under subsection 3(1) or (2) for payment of a pension.",
     conditions := ["Exercised on the day the person attains 65 years of age", "The Minister is satisfied, on information available under this Act, that the person is qualified under subsection 3(1) or (2)"],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "5(1)", targetEncoded := true, words := "waive the requirement referred to in subsection (1) for an application", note := "The waiver disapplies the application condition of s. 5(1)." },
+    ],
     quote := "The Minister may, on the day on which a person attains 65 years of age, waive the requirement referred to in subsection (1) for an application",
     formula := none,
     amounts := [("waiver age", ⟨65, 1⟩)],
@@ -504,7 +505,7 @@ def rule_OAS_5_8 : Rule :=
     kind := .power,
     actor := "the Minister",
     statement := "Even if the application requirement is intended to be waived under subsection 5(4), the Minister may, before the day the person attains 65 years of age, require the person to make an application, and must then notify the person in writing of that requirement.",
-    conditions := ["Before the day the person attains 65 years of age", "The Minister must notify the person in writing of the requirement"],
+    conditions := ["Before the day the person attains 65 years of age", "The requirement for an application is intended to be waived in respect of the person under subsection 5(4)"],
     overrides := [
       { kind := .notwithstanding, target := "5(4)", targetEncoded := true, words := "Even if the requirement for an application is intended to be waived in respect of a person under subsection (4)", note := "" },
     ],
@@ -534,7 +535,7 @@ def rule_OAS_5_1_2 : Rule :=
     kind := .prohibition,
     actor := "the Minister",
     statement := "An application withdrawn under subsection 5.1(1) must not afterwards be used to determine the applicant's eligibility for a pension.",
-    conditions := [],
+    conditions := ["The application for a pension has been withdrawn under subsection 5.1(1)"],
     overrides := [],
     quote := "the withdrawn application shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension.",
     formula := none,
@@ -548,7 +549,7 @@ def rule_OAS_6 : Rule :=
     kind := .power,
     actor := "the Minister",
     statement := "Subject to the conditions specified in the regulations, the Minister is entitled, to ascertain the age of a pensioner or applicant, to obtain from Statistics Canada on request any information about their age contained in census returns taken more than thirty years before the request.",
-    conditions := ["Subject to the conditions specified in the regulations", "For the purpose of ascertaining the age of a pensioner or applicant", "Only census returns taken more than thirty years before the date of the request"],
+    conditions := ["For the purpose of ascertaining the age of a pensioner or applicant", "Only census returns taken more than thirty years before the date of the request"],
     overrides := [
       { kind := .subjectTo, target := "the regulations", targetEncoded := false, words := "Subject to the conditions specified in the regulations", note := "" },
     ],
@@ -611,6 +612,7 @@ def rule_OAS_7_4 : Rule :=
     conditions := ["Triggered where the first adjustment quarter index is lower than the second adjustment quarter index", "Paragraph (a): no adjustment for that payment quarter", "Paragraph (b): no adjustment for subsequent payment quarters until the first adjustment quarter index exceeds the triggering payment quarter's second adjustment quarter index"],
     overrides := [
       { kind := .exception, target := "7(2)", targetEncoded := true, words := "no pension adjustment shall be made pursuant to subsection (2) in respect of that payment quarter; and", note := "Suspends the s. 7(2) indexation when the CPI falls." },
+      { kind := .exception, target := "7(2)", targetEncoded := true, words := "no pension adjustment shall be made pursuant to that subsection in respect of any subsequent payment quarter until", note := "Paragraph (b) carries the suspension forward to later payment quarters." },
       { kind := .deeming, target := "the second adjustment quarter relating to the subsequent payment quarter", targetEncoded := false, words := "shall be deemed to be the second adjustment quarter that relates to that subsequent payment quarter", note := "The base quarter carries forward so indexation resumes from the pre-decline index." },
     ],
     quote := "no pension adjustment shall be made pursuant to subsection (2) in respect of that payment quarter; and",
@@ -623,12 +625,12 @@ def rule_OAS_7_5 : Rule :=
     provision := "7(5)",
     sectionLabel := "7",
     kind := .definition,
-    actor := "a person who has attained 75 years of age",
-    statement := "Beginning in the payment quarter commencing July 1, 2022, for the period beginning in the month after the month a person attains 75 years of age, the full monthly pension as calculated under subsections 7(1) to (4) is increased by 10%. Formula: 110/100 x full.",
+    actor := "the Act, for a person who has attained 75 years of age",
+    statement := "Beginning in the payment quarter commencing July 1, 2022, for the period beginning in the month after the month a person attains 75 years of age, the full monthly pension as calculated under subsections 7(1) to (4) is increased by 10%. Formula: full + 10/100 x full.",
     conditions := ["Beginning in the payment quarter commencing on July 1, 2022", "For the period beginning in the month after the month the person attains 75 years of age", "Applies to the amount calculated under subsections 7(1) to (4)"],
     overrides := [],
     quote := "for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4), is increased by 10%.",
-    formula := some (Expr.rate ⟨110, 100⟩ (Expr.var "full")),
+    formula := some (Expr.add (Expr.var "full") (Expr.rate ⟨10, 100⟩ (Expr.var "full"))),
     amounts := [("age", ⟨75, 1⟩), ("increase rate", ⟨10, 100⟩)],
     defLinks := ["OAS-D-PAYQ"] }
 
@@ -637,7 +639,7 @@ def rule_OAS_7_1_1 : Rule :=
     provision := "7.1(1)",
     sectionLabel := "7.1",
     kind := .definition,
-    actor := "a person who applies after becoming qualified for a full monthly pension",
+    actor := "the Act, for a person who applies after becoming qualified for a full monthly pension",
     statement := "If a person applies after becoming qualified for a full monthly pension, the pension as calculated under subsections 7(1) to (4) is increased by 0.6% for each month from the month after the month the person becomes qualified to the month the application is approved. Formula: full x (1 + 0.6/100 x months), where months is the count of deferral months after the s. 7.1(4) limits.",
     conditions := ["The person applies after becoming qualified to receive a full monthly pension", "Months counted begin in the month after qualification and end in the month of approval", "Applies to the amount calculated under subsections 7(1) to (4)"],
     overrides := [],
@@ -651,7 +653,7 @@ def rule_OAS_7_1_2 : Rule :=
     provision := "7.1(2)",
     sectionLabel := "7.1",
     kind := .definition,
-    actor := "a person who applies after becoming qualified for a partial monthly pension",
+    actor := "the Act, for a person who applies after becoming qualified for a partial monthly pension",
     statement := "If a person applies after becoming qualified for a partial monthly pension, the pension as calculated under subsection 3(3), without regard to subsection 7(5), at the time the person becomes qualified, is increased by 0.6% for each month from the month after that time to the month the application is approved. Formula: partialAtQual x (1 + 0.6/100 x months).",
     conditions := ["The person applies after becoming qualified to receive a partial monthly pension", "The base amount is the s. 3(3) amount at the time the person becomes qualified, without regard to subsection 7(5)", "Months counted begin in the month after qualification and end in the month of approval"],
     overrides := [
@@ -667,7 +669,7 @@ def rule_OAS_7_1_3 : Rule :=
     provision := "7.1(3)",
     sectionLabel := "7.1",
     kind := .definition,
-    actor := "a person qualified to receive a monthly pension",
+    actor := "the Act, for a person qualified to receive a monthly pension",
     statement := "A person qualified to receive a monthly pension receives, unless they decide otherwise, the greatest of (a) the full monthly pension increased under s. 7.1(1), if qualified for a full pension, (b) the partial monthly pension increased under s. 7.1(2), and (c) the partial monthly pension calculated under s. 3(3) at the time the application is approved. Formula: greatest of fullDeferred, partialDeferred and partialAtApproval; an amount that does not apply to the person is supplied as zero.",
     conditions := ["Unless the person decides otherwise", "Amount (a) applies only if the person is qualified to receive a full monthly pension"],
     overrides := [],
@@ -698,12 +700,12 @@ def rule_OAS_7_1_5 : Rule :=
     provision := "7.1(5)",
     sectionLabel := "7.1",
     kind := .definition,
-    actor := "a person who has attained 75 years of age",
-    statement := "Beginning in the payment quarter commencing July 1, 2022, for the period beginning in the month after the month a person attains 75 years of age, the full monthly pension as increased under s. 7.1(1) is increased by 10%. Formula: 110/100 x fullDeferred.",
+    actor := "the Act, for a person who has attained 75 years of age",
+    statement := "Beginning in the payment quarter commencing July 1, 2022, for the period beginning in the month after the month a person attains 75 years of age, the full monthly pension as increased under s. 7.1(1) is increased by 10%. Formula: fullDeferred + 10/100 x fullDeferred.",
     conditions := ["Beginning in the payment quarter commencing on July 1, 2022", "For the period beginning in the month after the month the person attains 75 years of age", "Applies to the full monthly pension as increased under subsection 7.1(1)"],
     overrides := [],
     quote := "the amount of the full monthly pension, as it is increased under subsection (1), is increased by 10%.",
-    formula := some (Expr.rate ⟨110, 100⟩ (Expr.var "fullDeferred")),
+    formula := some (Expr.add (Expr.var "fullDeferred") (Expr.rate ⟨10, 100⟩ (Expr.var "fullDeferred"))),
     amounts := [("age", ⟨75, 1⟩), ("increase rate", ⟨10, 100⟩)],
     defLinks := ["OAS-7.1-1", "OAS-D-PAYQ"] }
 
@@ -712,12 +714,12 @@ def rule_OAS_7_1_6 : Rule :=
     provision := "7.1(6)",
     sectionLabel := "7.1",
     kind := .definition,
-    actor := "a person who has attained 75 years of age",
-    statement := "Beginning in the payment quarter commencing July 1, 2022, for the period beginning in the month after the month a person attains 75 years of age, the partial monthly pension as increased under s. 7.1(2) is increased by 10%. Formula: 110/100 x partialDeferred.",
+    actor := "the Act, for a person who has attained 75 years of age",
+    statement := "Beginning in the payment quarter commencing July 1, 2022, for the period beginning in the month after the month a person attains 75 years of age, the partial monthly pension as increased under s. 7.1(2) is increased by 10%. Formula: partialDeferred + 10/100 x partialDeferred.",
     conditions := ["Beginning in the payment quarter commencing on July 1, 2022", "For the period beginning in the month after the month the person attains 75 years of age", "Applies to the partial monthly pension as increased under subsection 7.1(2)"],
     overrides := [],
     quote := "the amount of the partial monthly pension, as it is increased under subsection (2), is increased by 10%.",
-    formula := some (Expr.rate ⟨110, 100⟩ (Expr.var "partialDeferred")),
+    formula := some (Expr.add (Expr.var "partialDeferred") (Expr.rate ⟨10, 100⟩ (Expr.var "partialDeferred"))),
     amounts := [("age", ⟨75, 1⟩), ("increase rate", ⟨10, 100⟩)],
     defLinks := ["OAS-7.1-2", "OAS-D-PAYQ"] }
 
@@ -728,7 +730,7 @@ def rule_OAS_8_1 : Rule :=
     kind := .duty,
     actor := "the Minister",
     statement := "Payment of a pension commences in the first month after the application has been approved; where an application is approved after the last day of the month in which it was received, the approval may be effective from a prescribed earlier date, not before the day the application was received.",
-    conditions := ["Payment commences in the first month after approval", "Retroactive effect only where approval is after the last day of the month of receipt", "The earlier effective date is prescribed by regulation and not before the day of receipt"],
+    conditions := ["Retroactive effect only where approval is after the last day of the month of receipt", "The earlier effective date is prescribed by regulation and not before the day of receipt"],
     overrides := [],
     quote := "Payment of pension to any person shall commence in the first month after the application therefor has been approved,",
     formula := none,
@@ -790,7 +792,7 @@ def rule_OAS_9_1 : Rule :=
     kind := .prohibition,
     actor := "the Minister, in respect of a pensioner outside Canada",
     statement := "Where a pensioner has remained outside Canada after becoming a pensioner for six consecutive months, excluding the month of leaving, payment of the pension is suspended for any further period of absence, and may resume with the month the pensioner returns to Canada.",
-    conditions := ["The pensioner left Canada before or after becoming a pensioner", "Remained outside Canada after becoming a pensioner for six consecutive months, exclusive of the month of leaving", "Payment may resume with the month of return"],
+    conditions := ["The pensioner left Canada before or after becoming a pensioner", "Remained outside Canada after becoming a pensioner for six consecutive months, exclusive of the month of leaving"],
     overrides := [],
     quote := "payment of the pension for any period the pensioner continues to be absent from Canada after those six months shall be suspended, but payment may be resumed with the month in which the pensioner returns to Canada.",
     formula := none,
@@ -820,7 +822,7 @@ def rule_OAS_9_3 : Rule :=
     kind := .prohibition,
     actor := "the Minister, in respect of a pensioner who ceases to reside in Canada",
     statement := "Where a pensioner ceases to reside in Canada, before or after becoming a pensioner, payment is suspended six months after the end of the month in which residence ceased, and may resume with the month the pensioner resumes residence in Canada.",
-    conditions := ["Ceasing to reside may occur before or after becoming a pensioner", "Suspension starts six months after the end of the month residence ceased", "Payment may resume with the month residence resumes"],
+    conditions := ["Ceasing to reside may occur before or after becoming a pensioner", "Suspension starts six months after the end of the month residence ceased"],
     overrides := [],
     quote := "payment of the pension shall be suspended six months after the end of the month in which the pensioner ceased to reside in Canada, but payment may be resumed with the month in which the pensioner resumes residence in Canada.",
     formula := none,
@@ -950,7 +952,7 @@ def rule_OAS_9_3_2 : Rule :=
     statement := "If a cancellation request is granted and every amount of pension and related supplement and allowance is repaid within the prescribed time, the application is deemed never to have been made and the pension is deemed for the purposes of this Act not to have been payable during the period in question.",
     conditions := ["The request is granted", "Every amount of pension and related supplement and allowance is repaid within the prescribed time"],
     overrides := [
-      { kind := .deeming, target := "the application for the pension", targetEncoded := false, words := "the application for that pension is deemed never to have been made; and", note := "First deeming: the application never existed (so a later application can earn the deferral increase)." },
+      { kind := .deeming, target := "the application for the pension", targetEncoded := false, words := "the application for that pension is deemed never to have been made; and", note := "First deeming: the application is treated as never made." },
       { kind := .deeming, target := "payability of the pension for the period", targetEncoded := false, words := "the pension is deemed for the purposes of this Act not to have been payable during the period in question.", note := "Second deeming: the pension was never payable in the period." },
     ],
     quote := "If the request is granted and the amount of any pension and related supplement and allowance is repaid within the prescribed time,",
