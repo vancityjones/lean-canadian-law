@@ -351,6 +351,9 @@ def main():
     ap.add_argument("--module", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--report")
+    ap.add_argument("--open", action="append", default=[],
+                    help="extra namespace to open (a slice that wraps "
+                         "its rules in a namespace); repeatable")
     args = ap.parse_args()
 
     data = json.load(open(args.rules))
@@ -362,6 +365,7 @@ def main():
         "-- Test artifact only: not imported by CaLaw.lean, not law.",
         f"import {args.module}",
         "open CaLaw.Rules",
+    ] + [f"open {ns}" for ns in args.open] + [
         "set_option maxRecDepth 8192",
         "set_option maxHeartbeats 0",
         "",

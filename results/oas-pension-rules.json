@@ -266,7 +266,14 @@
   "quote": "In this Act, a reference to the amount of a full monthly pension means the amount of a full monthly pension, as it is calculated in accordance with section 7, that has not been increased under subsection 7.1(1) or (2).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [
+   "OAS-7-1",
+   "OAS-7-2",
+   "OAS-7-3",
+   "OAS-7-5",
+   "OAS-7.1-1",
+   "OAS-7.1-2"
+  ]
  },
  {
   "id": "OAS-3-1a",
@@ -352,7 +359,8 @@
   ],
   "defLinks": [
    "OAS-D-PENSIONER",
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -397,7 +405,8 @@
   ],
   "defLinks": [
    "OAS-D-PENSIONER",
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -454,7 +463,8 @@
   ],
   "defLinks": [
    "OAS-D-PAYQ",
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -508,7 +518,9 @@
   ],
   "defLinks": [
    "OAS-D-FULLAMT",
-   "OAS-3-4"
+   "OAS-3-4",
+   "OAS-D-APPLICANT",
+   "OAS-D-APPLICATION"
   ]
  },
  {
@@ -1119,7 +1131,10 @@
    ]
   ],
   "defLinks": [
-   "OAS-D-PAYQ"
+   "OAS-D-PAYQ",
+   "OAS-7-1",
+   "OAS-7-2",
+   "OAS-7-3"
   ]
  },
  {
@@ -1166,7 +1181,10 @@
    ]
   ],
   "defLinks": [
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-7-1",
+   "OAS-7-2",
+   "OAS-7-3"
   ]
  },
  {
@@ -1181,15 +1199,7 @@
    "The base amount is the s. 3(3) amount at the time the person becomes qualified, without regard to subsection 7(5)",
    "Months counted begin in the month after qualification and end in the month of approval"
   ],
-  "overrides": [
-   {
-    "kind": "exception",
-    "target": "7(5)",
-    "words": "without regard to subsection 7(5)",
-    "note": "The age-75 increase is excluded from the base the deferral applies to.",
-    "targetEncoded": true
-   }
-  ],
+  "overrides": [],
   "quote": "the amount of that pension, as it is calculated in accordance with subsection 3(3) without regard to subsection 7(5), at the time that they become qualified for that pension, is increased by 0.6% for each month in the period that begins in the month after that time and that ends in the month in which the person’s application is approved.",
   "formula": {
    "mul": [
@@ -1222,7 +1232,8 @@
   ],
   "defLinks": [
    "OAS-3-3",
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-7-5"
   ]
  },
  {

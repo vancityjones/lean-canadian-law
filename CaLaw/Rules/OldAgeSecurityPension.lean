@@ -236,7 +236,7 @@ def rule_OAS_D_FULLAMT : Rule :=
     quote := "In this Act, a reference to the amount of a full monthly pension means the amount of a full monthly pension, as it is calculated in accordance with section 7, that has not been increased under subsection 7.1(1) or (2).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["OAS-7-1", "OAS-7-2", "OAS-7-3", "OAS-7-5", "OAS-7.1-1", "OAS-7.1-2"] }
 
 def rule_OAS_3_1a : Rule :=
   { id := "OAS-3-1a",
@@ -268,7 +268,7 @@ def rule_OAS_3_1b : Rule :=
     quote := "has resided in Canada for the ten years immediately preceding the day on which that person’s application is approved or, if that person has not so resided, has, after attaining eighteen years of age, been present in Canada prior to those ten years for an aggregate period at least equal to three times the aggregate periods of absence from Canada during those ten years, and has resided in Canada for at least one year immediately preceding the day on which that person’s application is approved; and",
     formula := none,
     amounts := [("age on July 1, 1977", ⟨25, 1⟩), ("adult residence age", ⟨18, 1⟩), ("pension age", ⟨65, 1⟩), ("residence period preceding approval in years", ⟨10, 1⟩), ("presence multiple of absences", ⟨3, 1⟩), ("minimum residence immediately preceding approval in years", ⟨1, 1⟩)],
-    defLinks := ["OAS-D-PENSIONER", "OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-APPLICATION", "OAS-D-PENSION"] }
 
 def rule_OAS_3_1c : Rule :=
   { id := "OAS-3-1c",
@@ -284,7 +284,7 @@ def rule_OAS_3_1c : Rule :=
     quote := "has resided in Canada after attaining eighteen years of age and prior to the day on which that person’s application is approved for an aggregate period of at least forty years.",
     formula := none,
     amounts := [("pension age", ⟨65, 1⟩), ("adult residence age", ⟨18, 1⟩), ("full pension residence years", ⟨40, 1⟩)],
-    defLinks := ["OAS-D-PENSIONER", "OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-APPLICATION", "OAS-D-PENSION"] }
 
 def rule_OAS_3_2 : Rule :=
   { id := "OAS-3-2",
@@ -300,7 +300,7 @@ def rule_OAS_3_2 : Rule :=
     quote := "a partial monthly pension may be paid for any month in a payment quarter to every person who is not eligible for a full monthly pension under subsection (1) and",
     formula := none,
     amounts := [("pension age", ⟨65, 1⟩), ("adult residence age", ⟨18, 1⟩), ("minimum residence years", ⟨10, 1⟩), ("full pension residence years", ⟨40, 1⟩), ("residence years below which residence at approval is required", ⟨20, 1⟩)],
-    defLinks := ["OAS-D-PAYQ", "OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-PAYQ", "OAS-D-APPLICATION", "OAS-D-PENSION"] }
 
 def rule_OAS_3_3 : Rule :=
   { id := "OAS-3-3",
@@ -316,7 +316,7 @@ def rule_OAS_3_3 : Rule :=
     quote := "the amount of a partial monthly pension, for any month, shall bear the same relation to the amount of the full monthly pension for that month as the aggregate period that the applicant has resided in Canada after attaining 18 years of age and before the day on which the application is approved, determined in accordance with subsection (4), bears to 40 years.",
     formula := some (Expr.mul (Expr.var "full") (Expr.rate ⟨1, 40⟩ (Expr.var "years"))),
     amounts := [("adult residence age", ⟨18, 1⟩), ("denominator in years", ⟨40, 1⟩)],
-    defLinks := ["OAS-D-FULLAMT", "OAS-3-4"] }
+    defLinks := ["OAS-D-FULLAMT", "OAS-3-4", "OAS-D-APPLICANT", "OAS-D-APPLICATION"] }
 
 def rule_OAS_3_4 : Rule :=
   { id := "OAS-3-4",
@@ -632,7 +632,7 @@ def rule_OAS_7_5 : Rule :=
     quote := "for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4), is increased by 10%.",
     formula := some (Expr.add (Expr.var "full") (Expr.rate ⟨10, 100⟩ (Expr.var "full"))),
     amounts := [("age", ⟨75, 1⟩), ("increase rate", ⟨10, 100⟩)],
-    defLinks := ["OAS-D-PAYQ"] }
+    defLinks := ["OAS-D-PAYQ", "OAS-7-1", "OAS-7-2", "OAS-7-3"] }
 
 def rule_OAS_7_1_1 : Rule :=
   { id := "OAS-7.1-1",
@@ -646,7 +646,7 @@ def rule_OAS_7_1_1 : Rule :=
     quote := "If a person applies for their pension after they become qualified to receive a full monthly pension, the amount of that pension, as it is calculated in accordance with subsections 7(1) to (4), is increased by 0.6% for each month in the period that begins in the month after the month in which the person becomes qualified for that pension and that ends in the month in which the person’s application is approved.",
     formula := some (Expr.mul (Expr.var "full") (Expr.add (Expr.lit ⟨1, 1⟩) (Expr.rate ⟨6, 1000⟩ (Expr.var "months")))),
     amounts := [("monthly deferral increase", ⟨6, 1000⟩)],
-    defLinks := ["OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-APPLICATION", "OAS-7-1", "OAS-7-2", "OAS-7-3"] }
 
 def rule_OAS_7_1_2 : Rule :=
   { id := "OAS-7.1-2",
@@ -656,13 +656,11 @@ def rule_OAS_7_1_2 : Rule :=
     actor := "the Act, for a person who applies after becoming qualified for a partial monthly pension",
     statement := "If a person applies after becoming qualified for a partial monthly pension, the pension as calculated under subsection 3(3), without regard to subsection 7(5), at the time the person becomes qualified, is increased by 0.6% for each month from the month after that time to the month the application is approved. Formula: partialAtQual x (1 + 0.6/100 x months).",
     conditions := ["The person applies after becoming qualified to receive a partial monthly pension", "The base amount is the s. 3(3) amount at the time the person becomes qualified, without regard to subsection 7(5)", "Months counted begin in the month after qualification and end in the month of approval"],
-    overrides := [
-      { kind := .exception, target := "7(5)", targetEncoded := true, words := "without regard to subsection 7(5)", note := "The age-75 increase is excluded from the base the deferral applies to." },
-    ],
+    overrides := [],
     quote := "the amount of that pension, as it is calculated in accordance with subsection 3(3) without regard to subsection 7(5), at the time that they become qualified for that pension, is increased by 0.6% for each month in the period that begins in the month after that time and that ends in the month in which the person’s application is approved.",
     formula := some (Expr.mul (Expr.var "partialAtQual") (Expr.add (Expr.lit ⟨1, 1⟩) (Expr.rate ⟨6, 1000⟩ (Expr.var "months")))),
     amounts := [("monthly deferral increase", ⟨6, 1000⟩)],
-    defLinks := ["OAS-3-3", "OAS-D-APPLICATION"] }
+    defLinks := ["OAS-3-3", "OAS-D-APPLICATION", "OAS-7-5"] }
 
 def rule_OAS_7_1_3 : Rule :=
   { id := "OAS-7.1-3",
@@ -973,12 +971,11 @@ theorem combo_edge_2 : edgeExists rules "OAS-7-3" "7(2)" .notwithstanding = true
 theorem combo_edge_3 : edgeExists rules "OAS-7-4" "7(2)" .exception = true := by decide
 theorem combo_edge_4 : edgeExists rules "OAS-7.1-4" "7.1(1)" .notwithstanding = true := by decide
 theorem combo_edge_5 : edgeExists rules "OAS-7.1-4" "7.1(2)" .notwithstanding = true := by decide
-theorem combo_edge_6 : edgeExists rules "OAS-7.1-2" "7(5)" .exception = true := by decide
-theorem combo_edge_7 : edgeExists rules "OAS-8-2" "8(1)" .notwithstanding = true := by decide
-theorem combo_edge_8 : edgeExists rules "OAS-8-2.1" "8(1)" .notwithstanding = true := by decide
-theorem combo_edge_9 : edgeExists rules "OAS-9-2" "9(1)" .exception = true := by decide
-theorem combo_edge_10 : edgeExists rules "OAS-9-4" "9(3)" .exception = true := by decide
-theorem combo_edge_11 : edgeExists rules "OAS-5-8" "5(4)" .notwithstanding = true := by decide
+theorem combo_edge_6 : edgeExists rules "OAS-8-2" "8(1)" .notwithstanding = true := by decide
+theorem combo_edge_7 : edgeExists rules "OAS-8-2.1" "8(1)" .notwithstanding = true := by decide
+theorem combo_edge_8 : edgeExists rules "OAS-9-2" "9(1)" .exception = true := by decide
+theorem combo_edge_9 : edgeExists rules "OAS-9-4" "9(3)" .exception = true := by decide
+theorem combo_edge_10 : edgeExists rules "OAS-5-8" "5(4)" .notwithstanding = true := by decide
 
 /-- Whole dollars as an amount, for the golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
