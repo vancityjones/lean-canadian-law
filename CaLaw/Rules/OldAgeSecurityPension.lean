@@ -236,7 +236,7 @@ def rule_OAS_D_FULLAMT : Rule :=
     quote := "In this Act, a reference to the amount of a full monthly pension means the amount of a full monthly pension, as it is calculated in accordance with section 7, that has not been increased under subsection 7.1(1) or (2).",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-7-1", "OAS-7-2", "OAS-7-3", "OAS-7-5", "OAS-7.1-1", "OAS-7.1-2"] }
+    defLinks := ["OAS-7-1", "OAS-7-2", "OAS-7-3", "OAS-7-5", "OAS-7.1-1", "OAS-7.1-2", "OAS-D-PENSION"] }
 
 def rule_OAS_3_1a : Rule :=
   { id := "OAS-3-1a",
@@ -344,7 +344,7 @@ def rule_OAS_3_5 : Rule :=
     quote := "Once a person’s application for a partial monthly pension has been approved, the amount of monthly pension payable to that person under this Part may not be increased on the basis of subsequent periods of residence in Canada.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-APPLICATION", "OAS-D-PENSION", "OAS-D-PENSIONER"] }
 
 def rule_OAS_4_1 : Rule :=
   { id := "OAS-4-1",
@@ -454,7 +454,7 @@ def rule_OAS_5_4 : Rule :=
     quote := "The Minister may, on the day on which a person attains 65 years of age, waive the requirement referred to in subsection (1) for an application",
     formula := none,
     amounts := [("waiver age", ⟨65, 1⟩)],
-    defLinks := ["OAS-D-MINISTER", "OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-MINISTER", "OAS-D-APPLICATION", "OAS-D-PENSION"] }
 
 def rule_OAS_5_5 : Rule :=
   { id := "OAS-5-5",
@@ -468,7 +468,7 @@ def rule_OAS_5_5 : Rule :=
     quote := "the Minister shall notify the person in writing of that intention and provide them with the information on which the Minister intends to rely to approve the payment of a pension.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-MINISTER"] }
+    defLinks := ["OAS-D-MINISTER", "OAS-D-APPLICATION", "OAS-D-PENSION"] }
 
 def rule_OAS_5_6 : Rule :=
   { id := "OAS-5-6",
@@ -496,7 +496,7 @@ def rule_OAS_5_7 : Rule :=
     quote := "The person may, before the day on which they attain 65 years of age, decline a waiver of the requirement for an application by notifying the Minister in writing of their decision to do so.",
     formula := none,
     amounts := [("age deadline", ⟨65, 1⟩)],
-    defLinks := ["OAS-D-MINISTER"] }
+    defLinks := ["OAS-D-MINISTER", "OAS-D-APPLICATION"] }
 
 def rule_OAS_5_8 : Rule :=
   { id := "OAS-5-8",
@@ -512,7 +512,7 @@ def rule_OAS_5_8 : Rule :=
     quote := "the Minister may, before the day on which the person attains 65 years of age, require that the person make an application for payment of a pension",
     formula := none,
     amounts := [("age deadline", ⟨65, 1⟩)],
-    defLinks := ["OAS-D-MINISTER", "OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-MINISTER", "OAS-D-APPLICATION", "OAS-D-PENSION"] }
 
 def rule_OAS_5_1_1 : Rule :=
   { id := "OAS-5.1-1",
@@ -526,7 +526,7 @@ def rule_OAS_5_1_1 : Rule :=
     quote := "An applicant may withdraw an application for a pension by giving a written notice of their withdrawal to the Minister at any time before payment of the pension commences.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-APPLICANT", "OAS-D-APPLICATION", "OAS-D-MINISTER"] }
+    defLinks := ["OAS-D-APPLICANT", "OAS-D-APPLICATION", "OAS-D-MINISTER", "OAS-D-PENSION"] }
 
 def rule_OAS_5_1_2 : Rule :=
   { id := "OAS-5.1-2",
@@ -540,7 +540,7 @@ def rule_OAS_5_1_2 : Rule :=
     quote := "the withdrawn application shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-APPLICATION", "OAS-D-APPLICANT"] }
+    defLinks := ["OAS-D-APPLICATION", "OAS-D-APPLICANT", "OAS-D-PENSION"] }
 
 def rule_OAS_6 : Rule :=
   { id := "OAS-6",
@@ -556,7 +556,7 @@ def rule_OAS_6 : Rule :=
     quote := "the Minister is entitled, for the purpose of ascertaining the age of any pensioner or any applicant for a pension, to obtain from Statistics Canada, on request, any information respecting the age of a pensioner or applicant that is contained in the returns of any census taken more than thirty years before the date of the request.",
     formula := none,
     amounts := [("census age in years", ⟨30, 1⟩)],
-    defLinks := ["OAS-D-MINISTER", "OAS-D-PENSIONER", "OAS-D-APPLICANT"] }
+    defLinks := ["OAS-D-MINISTER", "OAS-D-PENSIONER", "OAS-D-APPLICANT", "OAS-D-PENSION"] }
 
 def rule_OAS_7_1 : Rule :=
   { id := "OAS-7-1",
@@ -600,7 +600,7 @@ def rule_OAS_7_3 : Rule :=
     quote := "the amount of a full monthly pension that may be paid to a pensioner for any month in a payment quarter shall be not less than the amount of the full monthly pension that was or may be paid to a pensioner for any month in the three month period immediately before that payment quarter.",
     formula := some (Expr.greater (Expr.var "adjusted") (Expr.var "prev")),
     amounts := [],
-    defLinks := ["OAS-D-PAYQ", "OAS-D-PENSIONER"] }
+    defLinks := ["OAS-D-PAYQ", "OAS-D-PENSIONER", "OAS-D-PENSION"] }
 
 def rule_OAS_7_4 : Rule :=
   { id := "OAS-7-4",
@@ -618,7 +618,7 @@ def rule_OAS_7_4 : Rule :=
     quote := "no pension adjustment shall be made pursuant to subsection (2) in respect of that payment quarter; and",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-CPI", "OAS-D-FAQ", "OAS-D-SAQ", "OAS-D-PAYQ"] }
+    defLinks := ["OAS-D-CPI", "OAS-D-FAQ", "OAS-D-SAQ", "OAS-D-PAYQ", "OAS-D-PENSION"] }
 
 def rule_OAS_7_5 : Rule :=
   { id := "OAS-7-5",
@@ -674,7 +674,7 @@ def rule_OAS_7_1_3 : Rule :=
     quote := "A person who is qualified to receive a monthly pension shall, unless they decide otherwise, receive the greatest of the following amounts:",
     formula := some (Expr.greater (Expr.greater (Expr.var "fullDeferred") (Expr.var "partialDeferred")) (Expr.var "partialAtApproval")),
     amounts := [],
-    defLinks := ["OAS-7.1-1", "OAS-7.1-2", "OAS-3-3"] }
+    defLinks := ["OAS-7.1-1", "OAS-7.1-2", "OAS-3-3", "OAS-D-APPLICATION"] }
 
 def rule_OAS_7_1_4 : Rule :=
   { id := "OAS-7.1-4",
@@ -691,7 +691,7 @@ def rule_OAS_7_1_4 : Rule :=
     quote := "the amount of a pension is not increased for any month",
     formula := none,
     amounts := [("age after which no increase accrues", ⟨70, 1⟩)],
-    defLinks := ["OAS-D-PENSIONER"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-PENSION"] }
 
 def rule_OAS_7_1_5 : Rule :=
   { id := "OAS-7.1-5",
@@ -733,7 +733,7 @@ def rule_OAS_8_1 : Rule :=
     quote := "Payment of pension to any person shall commence in the first month after the application therefor has been approved,",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-APPLICATION", "OAS-D-PRESCRIBED"] }
+    defLinks := ["OAS-D-APPLICATION", "OAS-D-PRESCRIBED", "OAS-D-PENSION"] }
 
 def rule_OAS_8_2 : Rule :=
   { id := "OAS-8-2",
@@ -749,7 +749,7 @@ def rule_OAS_8_2 : Rule :=
     quote := "where a person who has applied to receive a pension attained the age of sixty-five years before the day on which the application was received, the approval of the application may be effective as of such earlier day, not before the later of",
     formula := none,
     amounts := [("pension age", ⟨65, 1⟩), ("maximum retroactivity in years", ⟨1, 1⟩)],
-    defLinks := ["OAS-D-APPLICATION", "OAS-D-PRESCRIBED"] }
+    defLinks := ["OAS-D-APPLICATION", "OAS-D-PRESCRIBED", "OAS-D-APPLICANT", "OAS-D-PENSION"] }
 
 def rule_OAS_8_2_1 : Rule :=
   { id := "OAS-8-2.1",
@@ -765,7 +765,7 @@ def rule_OAS_8_2_1 : Rule :=
     quote := "if the application by a person described in subsection 5(3) is approved while that person is incarcerated, payment of their pension shall commence in respect of the month in which they are released but only after they notify the Minister in writing before or after their release.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-RELEASE", "OAS-D-MINISTER", "OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-RELEASE", "OAS-D-MINISTER", "OAS-D-APPLICATION", "OAS-D-PENSION"] }
 
 def rule_OAS_8_3 : Rule :=
   { id := "OAS-8-3",
@@ -781,7 +781,7 @@ def rule_OAS_8_3 : Rule :=
     quote := "the pension shall continue to be paid during the lifetime of the pensioner and shall cease with the payment for the month in which the pensioner dies.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-PENSIONER"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_1 : Rule :=
   { id := "OAS-9-1",
@@ -795,7 +795,7 @@ def rule_OAS_9_1 : Rule :=
     quote := "payment of the pension for any period the pensioner continues to be absent from Canada after those six months shall be suspended, but payment may be resumed with the month in which the pensioner returns to Canada.",
     formula := none,
     amounts := [("consecutive months outside Canada", ⟨6, 1⟩)],
-    defLinks := ["OAS-D-PENSIONER"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_2 : Rule :=
   { id := "OAS-9-2",
@@ -811,7 +811,7 @@ def rule_OAS_9_2 : Rule :=
     quote := "payment of the pension may be continued without suspension for any period the pensioner remains outside Canada if the pensioner establishes that at the time the pensioner left Canada the pensioner had resided in Canada for at least twenty years after attaining the age of eighteen years.",
     formula := none,
     amounts := [("residence years", ⟨20, 1⟩), ("adult residence age", ⟨18, 1⟩)],
-    defLinks := ["OAS-D-PENSIONER"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_3 : Rule :=
   { id := "OAS-9-3",
@@ -825,7 +825,7 @@ def rule_OAS_9_3 : Rule :=
     quote := "payment of the pension shall be suspended six months after the end of the month in which the pensioner ceased to reside in Canada, but payment may be resumed with the month in which the pensioner resumes residence in Canada.",
     formula := none,
     amounts := [("months after ceasing residence", ⟨6, 1⟩)],
-    defLinks := ["OAS-D-PENSIONER"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_4 : Rule :=
   { id := "OAS-9-4",
@@ -841,7 +841,7 @@ def rule_OAS_9_4 : Rule :=
     quote := "payment of the pension may be continued without suspension if the pensioner establishes that at the time the pensioner ceased to reside in Canada the pensioner had resided in Canada for at least twenty years after attaining the age of eighteen years.",
     formula := none,
     amounts := [("residence years", ⟨20, 1⟩), ("adult residence age", ⟨18, 1⟩)],
-    defLinks := ["OAS-D-PENSIONER"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_5 : Rule :=
   { id := "OAS-9-5",
@@ -855,7 +855,7 @@ def rule_OAS_9_5 : Rule :=
     quote := "Where a pensioner fails to comply with any of the provisions of this Act or the regulations, payment of the pension may be suspended, and where a pension is so suspended, payment may be resumed when the pensioner has complied with those provisions.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-PENSIONER"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_1_1 : Rule :=
   { id := "OAS-9.1-1",
@@ -869,7 +869,7 @@ def rule_OAS_9_1_1 : Rule :=
     quote := "Any pensioner may make a request to the Minister in writing that their pension cease to be payable.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-PENSIONER", "OAS-D-MINISTER"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-MINISTER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_1_2 : Rule :=
   { id := "OAS-9.1-2",
@@ -883,7 +883,7 @@ def rule_OAS_9_1_2 : Rule :=
     quote := "A pension shall cease to be payable on the last day of the month in which the Minister approves a request under subsection (1).",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-MINISTER"] }
+    defLinks := ["OAS-D-MINISTER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_1_3 : Rule :=
   { id := "OAS-9.1-3",
@@ -897,7 +897,7 @@ def rule_OAS_9_1_3 : Rule :=
     quote := "A pensioner whose pension has ceased to be payable under subsection (2) may make a request in writing to the Minister that their pension be reinstated.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-9.1-2", "OAS-D-PENSIONER", "OAS-D-MINISTER"] }
+    defLinks := ["OAS-9.1-2", "OAS-D-PENSIONER", "OAS-D-MINISTER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_1_4 : Rule :=
   { id := "OAS-9.1-4",
@@ -911,7 +911,7 @@ def rule_OAS_9_1_4 : Rule :=
     quote := "A pension shall be reinstated and payment shall commence in the month following the month in which the Minister receives a request under subsection (3) or in the month chosen by the pensioner in the request, whichever is later.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-MINISTER"] }
+    defLinks := ["OAS-D-MINISTER", "OAS-D-PENSION", "OAS-D-PENSIONER"] }
 
 def rule_OAS_9_2_RES : Rule :=
   { id := "OAS-9.2-RES",
@@ -925,7 +925,7 @@ def rule_OAS_9_2_RES : Rule :=
     quote := "Payment of a pension that is suspended by virtue of subsection 5(3) shall resume in respect of the month in which a pensioner is released but only after they notify the Minister in writing before or after their release.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-RELEASE", "OAS-D-MINISTER", "OAS-D-PENSIONER"] }
+    defLinks := ["OAS-D-RELEASE", "OAS-D-MINISTER", "OAS-D-PENSIONER", "OAS-D-PENSION"] }
 
 def rule_OAS_9_3_1 : Rule :=
   { id := "OAS-9.3-1",
@@ -939,7 +939,7 @@ def rule_OAS_9_3_1 : Rule :=
     quote := "A pensioner may, in the prescribed manner and within the prescribed time after payment of a pension has commenced, request cancellation of that pension.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-PENSIONER", "OAS-D-PRESCRIBED"] }
+    defLinks := ["OAS-D-PENSIONER", "OAS-D-PRESCRIBED", "OAS-D-PENSION"] }
 
 def rule_OAS_9_3_2 : Rule :=
   { id := "OAS-9.3-2",
@@ -956,7 +956,7 @@ def rule_OAS_9_3_2 : Rule :=
     quote := "If the request is granted and the amount of any pension and related supplement and allowance is repaid within the prescribed time,",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-D-SUPPLEMENT", "OAS-D-ALLOWANCE", "OAS-D-PRESCRIBED", "OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-SUPPLEMENT", "OAS-D-ALLOWANCE", "OAS-D-PRESCRIBED", "OAS-D-APPLICATION", "OAS-D-PENSION"] }
 
 def rules : List Rule := [rule_OAS_D_ALLOWANCE, rule_OAS_D_APPLICANT, rule_OAS_D_APPLICATION, rule_OAS_D_BENEFIT, rule_OAS_D_CPI, rule_OAS_D_FAQ, rule_OAS_D_SAQ, rule_OAS_D_MINISTER, rule_OAS_D_PAYPERIOD, rule_OAS_D_PAYQ, rule_OAS_D_PENSION, rule_OAS_D_PENSIONER, rule_OAS_D_PRESCRIBED, rule_OAS_D_RELEASE, rule_OAS_D_SUPPLEMENT, rule_OAS_D_FULLAMT, rule_OAS_3_1a, rule_OAS_3_1b, rule_OAS_3_1c, rule_OAS_3_2, rule_OAS_3_3, rule_OAS_3_4, rule_OAS_3_5, rule_OAS_4_1, rule_OAS_4_2, rule_OAS_4_1_PRES, rule_OAS_5_1, rule_OAS_5_2, rule_OAS_5_3, rule_OAS_5_4, rule_OAS_5_5, rule_OAS_5_6, rule_OAS_5_7, rule_OAS_5_8, rule_OAS_5_1_1, rule_OAS_5_1_2, rule_OAS_6, rule_OAS_7_1, rule_OAS_7_2, rule_OAS_7_3, rule_OAS_7_4, rule_OAS_7_5, rule_OAS_7_1_1, rule_OAS_7_1_2, rule_OAS_7_1_3, rule_OAS_7_1_4, rule_OAS_7_1_5, rule_OAS_7_1_6, rule_OAS_8_1, rule_OAS_8_2, rule_OAS_8_2_1, rule_OAS_8_3, rule_OAS_9_1, rule_OAS_9_2, rule_OAS_9_3, rule_OAS_9_4, rule_OAS_9_5, rule_OAS_9_1_1, rule_OAS_9_1_2, rule_OAS_9_1_3, rule_OAS_9_1_4, rule_OAS_9_2_RES, rule_OAS_9_3_1, rule_OAS_9_3_2]
 
@@ -1026,10 +1026,24 @@ theorem golden_F5_partial_deferred : amountEq (partialDeferred (partial33 (d 700
 theorem golden_F5_partial_at_approval : amountEq (partial33 (d 700) (d 23)) ⟨40250, 100⟩ = true := by decide
 theorem golden_F5_greatest : amountEq (greatest713 (d 0) (partialDeferred (partial33 (d 700) (d 20)) (d 36)) (partial33 (d 700) (d 23))) ⟨42560, 100⟩ = true := by decide
 theorem golden_F6_cpi_up : amountEq (noDecrease (cpiAdjusted (d 700) ⟨1012, 1000⟩) (d 700)) ⟨70840, 100⟩ = true := by decide
+theorem golden_canada_ca_age75 : amountEq (full75 ⟨76250, 100⟩) ⟨83875, 100⟩ = true := by decide
+theorem golden_canada_ca_defer_12 : amountEq (fullDeferred ⟨76250, 100⟩ (d 12)) ⟨81740, 100⟩ = true := by decide
+theorem golden_canada_ca_defer_24 : amountEq (fullDeferred ⟨76250, 100⟩ (d 24)) ⟨87230, 100⟩ = true := by decide
+theorem golden_canada_ca_defer_36 : amountEq (fullDeferred ⟨76250, 100⟩ (d 36)) ⟨92720, 100⟩ = true := by decide
+theorem golden_canada_ca_defer_48 : amountEq (fullDeferred ⟨76250, 100⟩ (d 48)) ⟨98210, 100⟩ = true := by decide
+theorem golden_canada_ca_defer_60 : amountEq (fullDeferred ⟨76250, 100⟩ (d 60)) ⟨103700, 100⟩ = true := by decide
+theorem golden_canada_ca_defer_14_months : amountEq (fullDeferred ⟨76250, 100⟩ (d 14)) ⟨82655, 100⟩ = true := by decide
+theorem golden_canada_ca_partial_20_years : amountEq (partial33 ⟨76250, 100⟩ (d 20)) ⟨38125, 100⟩ = true := by decide
 theorem golden_F6_cpi_down_floor : amountEq (noDecrease (cpiAdjusted (d 700) ⟨99, 100⟩) (d 700)) (d 700) = true := by decide
 
 theorem combo_partial_40_years_is_full : amountEq (partial33 (d 700) (d 40)) (d 700) = true := by decide
 theorem combo_no_deferral_is_identity : amountEq (fullDeferred (d 700) (d 0)) (d 700) = true := by decide
+theorem edge_partial_10_years_minimum : amountEq (partial33 (d 700) (d 10)) (d 175) = true := by decide
+theorem edge_partial_39_years : amountEq (partial33 (d 700) (d 39)) ⟨1365, 2⟩ = true := by decide
+theorem edge_defer_14_months_is_8_4_percent : amountEq (fullDeferred (d 1000) (d 14)) (d 1084) = true := by decide
+theorem edge_age75_on_max_deferral : amountEq (fullDeferred75 (fullDeferred ⟨76250, 100⟩ (d 60))) ⟨114070, 100⟩ = true := by decide
+theorem edge_greatest_picks_partial_at_approval : amountEq (greatest713 (d 0) (partialDeferred (partial33 (d 700) (d 20)) (d 6)) (partial33 (d 700) (d 25))) ⟨875, 2⟩ = true := by decide
+theorem edge_greatest_full_only : amountEq (greatest713 ⟨103700, 100⟩ (d 0) (d 0)) ⟨103700, 100⟩ = true := by decide
 theorem combo_greatest_dominates_partial : amountLe (partial33 (d 700) (d 23)) (greatest713 (d 0) (partialDeferred (partial33 (d 700) (d 20)) (d 36)) (partial33 (d 700) (d 23))) = true := by decide
 
 end CaLaw.Rules.OldAgeSecurityPension

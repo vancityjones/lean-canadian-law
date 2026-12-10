@@ -272,7 +272,8 @@
    "OAS-7-3",
    "OAS-7-5",
    "OAS-7.1-1",
-   "OAS-7.1-2"
+   "OAS-7.1-2",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -556,7 +557,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-D-PENSION",
+   "OAS-D-PENSIONER"
   ]
  },
  {
@@ -769,7 +772,8 @@
   ],
   "defLinks": [
    "OAS-D-MINISTER",
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -788,7 +792,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "OAS-D-MINISTER"
+   "OAS-D-MINISTER",
+   "OAS-D-APPLICATION",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -837,7 +843,8 @@
    ]
   ],
   "defLinks": [
-   "OAS-D-MINISTER"
+   "OAS-D-MINISTER",
+   "OAS-D-APPLICATION"
   ]
  },
  {
@@ -871,7 +878,8 @@
   ],
   "defLinks": [
    "OAS-D-MINISTER",
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -892,7 +900,8 @@
   "defLinks": [
    "OAS-D-APPLICANT",
    "OAS-D-APPLICATION",
-   "OAS-D-MINISTER"
+   "OAS-D-MINISTER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -911,7 +920,8 @@
   "amounts": [],
   "defLinks": [
    "OAS-D-APPLICATION",
-   "OAS-D-APPLICANT"
+   "OAS-D-APPLICANT",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -946,7 +956,8 @@
   "defLinks": [
    "OAS-D-MINISTER",
    "OAS-D-PENSIONER",
-   "OAS-D-APPLICANT"
+   "OAS-D-APPLICANT",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1041,7 +1052,8 @@
   "amounts": [],
   "defLinks": [
    "OAS-D-PAYQ",
-   "OAS-D-PENSIONER"
+   "OAS-D-PENSIONER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1086,7 +1098,8 @@
    "OAS-D-CPI",
    "OAS-D-FAQ",
    "OAS-D-SAQ",
-   "OAS-D-PAYQ"
+   "OAS-D-PAYQ",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1270,7 +1283,8 @@
   "defLinks": [
    "OAS-7.1-1",
    "OAS-7.1-2",
-   "OAS-3-3"
+   "OAS-3-3",
+   "OAS-D-APPLICATION"
   ]
  },
  {
@@ -1311,7 +1325,8 @@
    ]
   ],
   "defLinks": [
-   "OAS-D-PENSIONER"
+   "OAS-D-PENSIONER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1423,7 +1438,8 @@
   "amounts": [],
   "defLinks": [
    "OAS-D-APPLICATION",
-   "OAS-D-PRESCRIBED"
+   "OAS-D-PRESCRIBED",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1463,7 +1479,9 @@
   ],
   "defLinks": [
    "OAS-D-APPLICATION",
-   "OAS-D-PRESCRIBED"
+   "OAS-D-PRESCRIBED",
+   "OAS-D-APPLICANT",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1493,7 +1511,8 @@
   "defLinks": [
    "OAS-D-RELEASE",
    "OAS-D-MINISTER",
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1517,7 +1536,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "OAS-D-PENSIONER"
+   "OAS-D-PENSIONER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1542,7 +1562,8 @@
    ]
   ],
   "defLinks": [
-   "OAS-D-PENSIONER"
+   "OAS-D-PENSIONER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1579,7 +1600,8 @@
    ]
   ],
   "defLinks": [
-   "OAS-D-PENSIONER"
+   "OAS-D-PENSIONER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1604,7 +1626,8 @@
    ]
   ],
   "defLinks": [
-   "OAS-D-PENSIONER"
+   "OAS-D-PENSIONER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1641,7 +1664,8 @@
    ]
   ],
   "defLinks": [
-   "OAS-D-PENSIONER"
+   "OAS-D-PENSIONER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1660,7 +1684,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "OAS-D-PENSIONER"
+   "OAS-D-PENSIONER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1679,7 +1704,8 @@
   "amounts": [],
   "defLinks": [
    "OAS-D-PENSIONER",
-   "OAS-D-MINISTER"
+   "OAS-D-MINISTER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1697,7 +1723,8 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "OAS-D-MINISTER"
+   "OAS-D-MINISTER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1717,7 +1744,8 @@
   "defLinks": [
    "OAS-9.1-2",
    "OAS-D-PENSIONER",
-   "OAS-D-MINISTER"
+   "OAS-D-MINISTER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1735,7 +1763,9 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
-   "OAS-D-MINISTER"
+   "OAS-D-MINISTER",
+   "OAS-D-PENSION",
+   "OAS-D-PENSIONER"
   ]
  },
  {
@@ -1756,7 +1786,8 @@
   "defLinks": [
    "OAS-D-RELEASE",
    "OAS-D-MINISTER",
-   "OAS-D-PENSIONER"
+   "OAS-D-PENSIONER",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1776,7 +1807,8 @@
   "amounts": [],
   "defLinks": [
    "OAS-D-PENSIONER",
-   "OAS-D-PRESCRIBED"
+   "OAS-D-PRESCRIBED",
+   "OAS-D-PENSION"
   ]
  },
  {
@@ -1813,7 +1845,8 @@
    "OAS-D-SUPPLEMENT",
    "OAS-D-ALLOWANCE",
    "OAS-D-PRESCRIBED",
-   "OAS-D-APPLICATION"
+   "OAS-D-APPLICATION",
+   "OAS-D-PENSION"
   ]
  }
 ]
