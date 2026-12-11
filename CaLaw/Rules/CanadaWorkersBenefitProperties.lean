@@ -7,27 +7,27 @@ Benefit properties, proved over the full input range
 
 Stage 1's combination findings (results/stage1-cwb-summary.json)
 were measured on a grid of 48,841 points. This file restates
-them as properties of the encoded formulas, proved for every
-input (amounts with positive denominators: genuine
-quantities), using the property layer in
-CaLaw.Rules.Properties. What is proved here replaces the grid
-as the evidence of record for those claims. The one claim
-that does not fully lift is named at the end of this file,
-with the exact lemma it waits on; for that claim the grid
-result stands, labelled as grid evidence.
+all four of them as properties of the encoded formulas, proved
+for every input (amounts with positive denominators: genuine
+quantities), using the property layer in CaLaw.Rules.Properties.
+What is proved here replaces the grid as the evidence of record
+for all four claims.
 
 The four findings, and their status here:
 
 1. The base and supplement phase-outs abut exactly at
    adjusted net income 32,244 (single) and 42,197 (family),
-   with maximal combined clawback 15 percent. The abutment
-   itself is proved (abuts_single, abuts_family, with the
-   meeting-point identities), and the no-stacking half of
-   the rate claim is proved (phaseouts_never_stack: at every
-   income, at least one of the two phase-out terms is zero
-   or the base is already exhausted). The rate bound as a
-   Lipschitz statement over arbitrary income pairs is NOT
-   proved; see the note at the end of this file.
+   with maximal combined clawback 15 percent. Proved in full:
+   abutment (abuts_single, abuts_family, with the meeting-point
+   identities), no-stacking (phaseouts_never_stack), and the
+   maximal 15 percent combined clawback rate over all income
+   pairs for single (clawback_single) and family in both the
+   s. 122.7(3)(b) branch (clawback_family, clawback_family_any,
+   clawback_family_any_aniS) and the s. 122.7(3)(c) spouse-DTC
+   branch (clawback_family_spouse_dtc_any,
+   clawback_family_spouse_dtc_any_aniS), closed via Machinery M1
+   (excess_lipschitz_right, excess_lipschitz_left,
+   clawback_phaseout, clawback_mono_rate, clawback_of_abuts).
 2. A supplement-only band exists, single: adjusted net
    income 32,244 to 37,044. Proved (band_single), with the
    top endpoint closed by decide (supp_zero_at_37044).
@@ -726,41 +726,441 @@ theorem cwb_not_exclusive :
       (show (0 : Int) ≤ 720 by omega)
     omega
 
-/-! ## What is not proved here: the 15 percent rate as a
-    Lipschitz bound
+/-! ## Combined 15 percent clawback bound (Finding 1, closed by Machinery M1)
 
-Finding 1's rate claim, in the property layer's form, is
-`ClawbackBound (fun ani => amountAdd (benefit2Single wi ani)
-(supp3Single wi ani)) ⟨15, 100⟩`: as adjusted net income
-rises from x to y, the combined amount falls by at most
-15 percent of the rise, for all x ≤ y. It is NOT proved in
-this run, and the grid measurement remains the evidence of
-record for it (stage 1 summary: maximal marginal clawback
-15 percent at every one of the 48,841 grid points).
+Built on `excess_lipschitz_right`, `excess_lipschitz_left`,
+`clawback_phaseout`, and `clawback_of_abuts` in `CaLaw.Rules.Properties`.
+Each individual component's clawback rate is bounded by its statutory
+phase-out rate (15 percent, or 7.5 percent for the s. 122.7(3)(c)
+spouse-DTC branch), and because the base and supplement phase-outs abut
+at 32,244 (single) and 42,197 (family), their combined sum has maximal
+clawback rate 15 percent over every income pair `x ≤ y` and every
+working income. -/
 
-Where the proof stops: the combined bound decomposes into
-the two components, and each component's bound needs the
-Lipschitz lemma for excess,
+/-- General family abutment helper: for any working incomes and any
+    combined adjusted net income `ani + aniS ≥ 42,197`, the family base
+    benefit is zero. -/
+theorem base_family_zero_of_sum_ge_42197 (wi wiS ani aniS : Amount)
+    (hani : Pos ani) (haniS : Pos aniS)
+    (h : ale (⟨42197, 1⟩ : Amount) (amountAdd ani aniS)) :
+    amountEq (benefit2Family wi wiS ani aniS) (Amount.ofInt 0) = true := by
+  rw [benefit2Family_eq]
+  apply excess_eq_zero
+  have hge := excess_ge_lit (t := 26177) (k := 16020) (pos_add hani haniS) h
+  have hmul := mul_mono_right r15_nonneg hge
+  have heq := ale_of_amountEq
+    (a := amountMul ⟨15, 100⟩ (⟨16020, 1⟩ : Amount)) (b := ⟨2403, 1⟩)
+    (by decide)
+  have hB : ale (⟨2403, 1⟩ : Amount)
+      (amountMul ⟨15, 100⟩
+        (amountExcess (amountAdd ani aniS) ⟨26177, 1⟩)) :=
+    ale_trans (pos_mul (pos_lit (by omega)) (pos_lit Nat.one_pos))
+      heq.2 hmul
+  exact ale_trans_lit 2403 min_le_left hB
 
-  ale b1 b2 →
-    ale (amountSub (amountExcess a b1) (amountExcess a b2))
-        (amountSub b2 b1),
+/-- General family abutment helper: for any working incomes and any
+    combined adjusted net income `ani + aniS ≤ 42,197`, the family
+    supplement stands at its full phase-in value. -/
+theorem supp_family_full_of_sum_le_42197 (wi wiS ani aniS : Amount)
+    (hwi : Pos wi) (hani : Pos ani) (haniS : Pos aniS)
+    (h : ale (amountAdd ani aniS) (⟨42197, 1⟩ : Amount)) :
+    ale (supp3Family wi wiS ani aniS)
+        (amountMin ⟨720, 1⟩
+          (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) ∧
+    ale (amountMin ⟨720, 1⟩
+          (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩)))
+        (supp3Family wi wiS ani aniS) := by
+  rw [supp3Family_eq]
+  have hB := phaseout_term_zero r15_nonneg (pos_lit (by omega)) h
+  exact full_of_phaseout_zero
+    (min_nonneg (ale_zero_lit (by omega))
+      (mul_nonneg r27_nonneg excess_nonneg))
+    (pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos))))
+    (pos_mul (pos_lit (by omega))
+      (pos_excess (pos_add hani haniS) (pos_lit Nat.one_pos)))
+    hB.1 hB.2
 
-(the drop of an excess is at most the drop of its
-subtrahend), and its mirror in the first argument. The
-four-case branch analysis of that lemma is the missing
-work; the case where both floors are inactive is an exact
-polynomial identity of degree four in the numerators and
-denominators, which the current lemma kit (built for degree
-three) does not yet close. What IS proved about the rate
-claim: the phase-out terms are exactly rate times excess
-(the encoded formulas, benefit2Single_eq and
-supp3Single_eq), each component is antitone, and the two
-phase-outs are never active at once
-(phaseouts_never_stack), which is the structural reason the
-combined rate cannot exceed either component's 15 percent.
-The Lipschitz lemma is the named next step for whoever
-takes the property layer further; the claim must not be
-quoted as proved until it lands. -/
+/-- Single base CWB has clawback rate at most 15 percent. -/
+theorem clawback_base_single (wi : Amount) (hwi : Pos wi) :
+    ClawbackBound (benefit2Single wi) ⟨15, 100⟩ := by
+  intro ani1 ani2 ha1 ha2 h
+  rw [benefit2Single_eq, benefit2Single_eq]
+  have hC : Pos (amountMin ⟨1395, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨3000, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  exact clawback_phaseout hC r15_nonneg (pos_lit (by omega)) (pos_lit Nat.one_pos)
+    ani1 ani2 ha1 ha2 h
+
+/-- Single disability supplement has clawback rate at most 15 percent. -/
+theorem clawback_supp_single (wi : Amount) (hwi : Pos wi) :
+    ClawbackBound (supp3Single wi) ⟨15, 100⟩ := by
+  intro ani1 ani2 ha1 ha2 h
+  rw [supp3Single_eq, supp3Single_eq]
+  have hC : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  exact clawback_phaseout hC r15_nonneg (pos_lit (by omega)) (pos_lit Nat.one_pos)
+    ani1 ani2 ha1 ha2 h
+
+/-- Finding 1 (single), fully proved over every working income and
+    every pair `x ≤ y`: the combined single CWB (base plus disability
+    supplement) falls by at most 15 percent of any rise in adjusted
+    net income. -/
+theorem clawback_single (wi : Amount) (hwi : Pos wi) :
+    ClawbackBound
+      (fun ani => amountAdd (benefit2Single wi ani) (supp3Single wi ani))
+      ⟨15, 100⟩ := by
+  have hCf : Pos (amountMin ⟨1395, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨3000, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  have hCg : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  have hab : Abuts (benefit2Single wi) (supp3Single wi)
+      (fun _ => amountMin ⟨720, 1⟩
+        (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩)))
+      (⟨32244, 1⟩ : Amount) :=
+    ⟨fun ani hani h => base_zero_of_ge_32244 wi ani hani h,
+     fun ani hani h => supp_full_of_le_32244 wi ani hwi hani h⟩
+  exact clawback_of_abuts
+    (fun ani hani => by
+      rw [benefit2Single_eq]
+      exact pos_excess hCf (pos_mul (pos_lit (by omega))
+        (pos_excess hani (pos_lit Nat.one_pos))))
+    (fun ani hani => by
+      rw [supp3Single_eq]
+      exact pos_excess hCg (pos_mul (pos_lit (by omega))
+        (pos_excess hani (pos_lit Nat.one_pos))))
+    hCg (pos_lit Nat.one_pos) r15_nonneg (pos_lit (by omega))
+    (clawback_base_single wi hwi) (clawback_supp_single wi hwi) hab
+
+/-- Family base CWB has clawback rate at most 15 percent in the
+    claimant's adjusted net income. -/
+theorem clawback_base_family_ani (wi wiS aniS : Amount)
+    (hwi : Pos wi) (hwiS : Pos wiS) (haniS : Pos aniS) :
+    ClawbackBound (fun ani => benefit2Family wi wiS ani aniS) ⟨15, 100⟩ := by
+  intro ani1 ani2 ha1 ha2 h
+  dsimp only
+  rw [benefit2Family_eq, benefit2Family_eq]
+  have hC : Pos (amountMin ⟨2403, 1⟩
+      (amountMul ⟨27, 100⟩
+        (amountExcess (amountAdd wi wiS) ⟨3000, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hwi hwiS) (pos_lit Nat.one_pos)))
+  exact clawback_phaseout_add_right hC r15_nonneg (pos_lit (by omega))
+    (pos_lit Nat.one_pos) haniS ani1 ani2 ha1 ha2 h
+
+/-- Family disability supplement (s. 122.7(3)(b)) has clawback rate
+    at most 15 percent in the claimant's adjusted net income. -/
+theorem clawback_supp_family_ani (wi wiS aniS : Amount)
+    (hwi : Pos wi) (haniS : Pos aniS) :
+    ClawbackBound (fun ani => supp3Family wi wiS ani aniS) ⟨15, 100⟩ := by
+  intro ani1 ani2 ha1 ha2 h
+  dsimp only
+  rw [supp3Family_eq, supp3Family_eq]
+  have hC : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  exact clawback_phaseout_add_right hC r15_nonneg (pos_lit (by omega))
+    (pos_lit Nat.one_pos) haniS ani1 ani2 ha1 ha2 h
+
+/-- Spouse-DTC disability supplement (s. 122.7(3)(c)) has clawback rate
+    at most 7.5 percent in the spouse's adjusted net income. -/
+theorem clawback_supp_spouse_dtc_aniS (wi wiS ani : Amount)
+    (hwi : Pos wi) (hani : Pos ani) :
+    ClawbackBound (fun aniS => supp3SpouseDTC wi wiS ani aniS) ⟨75, 1000⟩ := by
+  intro aniS1 aniS2 ha1 ha2 h
+  dsimp only
+  rw [supp3SpouseDTC_eq, supp3SpouseDTC_eq]
+  have hC : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  exact clawback_phaseout_add_left hC r75_nonneg (pos_lit (by omega))
+    (pos_lit Nat.one_pos) hani aniS1 aniS2 ha1 ha2 h
+
+/-- Helper: adding `aniS` to `42,197 - aniS` equals `42,197`. -/
+theorem add_sub_42197_eq (aniS : Amount) :
+    amountEq (amountAdd (amountSub ⟨42197, 1⟩ aniS) aniS) ⟨42197, 1⟩ = true := by
+  rw [amountEq_iff]
+  show (amountAdd (amountSub ⟨42197, 1⟩ aniS) aniS).num * (1 : Int)
+      = (42197 : Int) * ((amountAdd (amountSub ⟨42197, 1⟩ aniS) aniS).den : Int)
+  have hcast : ((1 : Nat) : Int) = 1 := rfl
+  simp only [amountAdd, amountSub, natCast_mul', hcast, Int.mul_one, Int.one_mul,
+    Int.sub_mul]
+  have e2 : (42197 : Int) * (aniS.den : Int) * (aniS.den : Int)
+      = (42197 : Int) * ((aniS.den : Int) * (aniS.den : Int)) := by ac_rfl
+  omega
+
+/-- Finding 1 (family), fully proved over every working income pair
+    `(wi, wiS)`, every spouse adjusted net income `aniS`, and every
+    pair `ani1 ≤ ani2`: the combined family CWB (base plus s. 122.7(3)(b)
+    disability supplement) falls by at most 15 percent of any rise in
+    adjusted net income. -/
+theorem clawback_family_any (wi wiS aniS : Amount)
+    (hwi : Pos wi) (hwiS : Pos wiS) (haniS : Pos aniS) :
+    ClawbackBound
+      (fun ani => amountAdd (benefit2Family wi wiS ani aniS)
+                            (supp3Family wi wiS ani aniS))
+      ⟨15, 100⟩ := by
+  have hCf : Pos (amountMin ⟨2403, 1⟩
+      (amountMul ⟨27, 100⟩
+        (amountExcess (amountAdd wi wiS) ⟨3000, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hwi hwiS) (pos_lit Nat.one_pos)))
+  have hCg : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  let pt : Amount := amountSub ⟨42197, 1⟩ aniS
+  have hptP : Pos pt := pos_sub (pos_lit Nat.one_pos) haniS
+  have hptEq := ale_of_amountEq (add_sub_42197_eq aniS)
+  have hab : Abuts (fun ani => benefit2Family wi wiS ani aniS)
+      (fun ani => supp3Family wi wiS ani aniS)
+      (fun _ => amountMin ⟨720, 1⟩
+        (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩)))
+      pt :=
+    ⟨fun ani hani h =>
+      base_family_zero_of_sum_ge_42197 wi wiS ani aniS hani haniS
+        (ale_trans (pos_add hptP haniS) hptEq.2 (add_mono_left h)),
+     fun ani hani h =>
+      supp_family_full_of_sum_le_42197 wi wiS ani aniS hwi hani haniS
+        (ale_trans (pos_add hptP haniS) (add_mono_left h) hptEq.1)⟩
+  exact clawback_of_abuts
+    (fun ani hani => by
+      rw [benefit2Family_eq]
+      exact pos_excess hCf (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hani haniS) (pos_lit Nat.one_pos))))
+    (fun ani hani => by
+      rw [supp3Family_eq]
+      exact pos_excess hCg (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hani haniS) (pos_lit Nat.one_pos))))
+    hCg hptP r15_nonneg (pos_lit (by omega))
+    (clawback_base_family_ani wi wiS aniS hwi hwiS haniS)
+    (clawback_supp_family_ani wi wiS aniS hwi haniS)
+    hab
+
+/-- Family base CWB has clawback rate at most 15 percent in the
+    spouse's adjusted net income. -/
+theorem clawback_base_family_aniS (wi wiS ani : Amount)
+    (hwi : Pos wi) (hwiS : Pos wiS) (hani : Pos ani) :
+    ClawbackBound (fun aniS => benefit2Family wi wiS ani aniS) ⟨15, 100⟩ := by
+  intro aniS1 aniS2 ha1 ha2 h
+  dsimp only
+  rw [benefit2Family_eq, benefit2Family_eq]
+  have hC : Pos (amountMin ⟨2403, 1⟩
+      (amountMul ⟨27, 100⟩
+        (amountExcess (amountAdd wi wiS) ⟨3000, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hwi hwiS) (pos_lit Nat.one_pos)))
+  exact clawback_phaseout_add_left hC r15_nonneg (pos_lit (by omega))
+    (pos_lit Nat.one_pos) hani aniS1 aniS2 ha1 ha2 h
+
+/-- Family disability supplement (s. 122.7(3)(b)) has clawback rate
+    at most 15 percent in the spouse's adjusted net income. -/
+theorem clawback_supp_family_aniS (wi wiS ani : Amount)
+    (hwi : Pos wi) (hani : Pos ani) :
+    ClawbackBound (fun aniS => supp3Family wi wiS ani aniS) ⟨15, 100⟩ := by
+  intro aniS1 aniS2 ha1 ha2 h
+  dsimp only
+  rw [supp3Family_eq, supp3Family_eq]
+  have hC : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  exact clawback_phaseout_add_left hC r15_nonneg (pos_lit (by omega))
+    (pos_lit Nat.one_pos) hani aniS1 aniS2 ha1 ha2 h
+
+/-- Spouse-DTC disability supplement (s. 122.7(3)(c)) has clawback rate
+    at most 7.5 percent in the claimant's adjusted net income. -/
+theorem clawback_supp_spouse_dtc_ani (wi wiS aniS : Amount)
+    (hwi : Pos wi) (haniS : Pos aniS) :
+    ClawbackBound (fun ani => supp3SpouseDTC wi wiS ani aniS) ⟨75, 1000⟩ := by
+  intro ani1 ani2 ha1 ha2 h
+  dsimp only
+  rw [supp3SpouseDTC_eq, supp3SpouseDTC_eq]
+  have hC : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  exact clawback_phaseout_add_right hC r75_nonneg (pos_lit (by omega))
+    (pos_lit Nat.one_pos) haniS ani1 ani2 ha1 ha2 h
+
+/-- Helper: adding `ani` on the left to `42,197 - ani` equals `42,197`. -/
+theorem add_left_sub_42197_eq (ani : Amount) :
+    amountEq (amountAdd ani (amountSub ⟨42197, 1⟩ ani)) ⟨42197, 1⟩ = true := by
+  rw [amountEq_iff]
+  show (amountAdd ani (amountSub ⟨42197, 1⟩ ani)).num * (1 : Int)
+      = (42197 : Int) * ((amountAdd ani (amountSub ⟨42197, 1⟩ ani)).den : Int)
+  have hcast : ((1 : Nat) : Int) = 1 := rfl
+  simp only [amountAdd, amountSub, natCast_mul', hcast, Int.mul_one, Int.one_mul,
+    Int.sub_mul]
+  have e2 : (42197 : Int) * (ani.den : Int) * (ani.den : Int)
+      = (42197 : Int) * ((ani.den : Int) * (ani.den : Int)) := by ac_rfl
+  omega
+
+/-- Finding 1 (family, s. 122.7(3)(b) branch, varying spouse's `aniS`). -/
+theorem clawback_family_any_aniS (wi wiS ani : Amount)
+    (hwi : Pos wi) (hwiS : Pos wiS) (hani : Pos ani) :
+    ClawbackBound
+      (fun aniS => amountAdd (benefit2Family wi wiS ani aniS)
+                             (supp3Family wi wiS ani aniS))
+      ⟨15, 100⟩ := by
+  have hCf : Pos (amountMin ⟨2403, 1⟩
+      (amountMul ⟨27, 100⟩
+        (amountExcess (amountAdd wi wiS) ⟨3000, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hwi hwiS) (pos_lit Nat.one_pos)))
+  have hCg : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  let pt : Amount := amountSub ⟨42197, 1⟩ ani
+  have hptP : Pos pt := pos_sub (pos_lit Nat.one_pos) hani
+  have hptEq := ale_of_amountEq (add_left_sub_42197_eq ani)
+  have hab : Abuts (fun aniS => benefit2Family wi wiS ani aniS)
+      (fun aniS => supp3Family wi wiS ani aniS)
+      (fun _ => amountMin ⟨720, 1⟩
+        (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩)))
+      pt :=
+    ⟨fun aniS haniS h =>
+      base_family_zero_of_sum_ge_42197 wi wiS ani aniS hani haniS
+        (ale_trans (pos_add hani hptP) hptEq.2 (add_mono_right h)),
+     fun aniS haniS h =>
+      supp_family_full_of_sum_le_42197 wi wiS ani aniS hwi hani haniS
+        (ale_trans (pos_add hani hptP) (add_mono_right h) hptEq.1)⟩
+  exact clawback_of_abuts
+    (fun aniS haniS => by
+      rw [benefit2Family_eq]
+      exact pos_excess hCf (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hani haniS) (pos_lit Nat.one_pos))))
+    (fun aniS haniS => by
+      rw [supp3Family_eq]
+      exact pos_excess hCg (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hani haniS) (pos_lit Nat.one_pos))))
+    hCg hptP r15_nonneg (pos_lit (by omega))
+    (clawback_base_family_aniS wi wiS ani hwi hwiS hani)
+    (clawback_supp_family_aniS wi wiS ani hwi hani)
+    hab
+
+/-- Finding 1 (family, s. 122.7(3)(c) spouse-DTC branch, varying `ani`):
+    combined base (15 percent) plus spouse-DTC supplement (7.5 percent ≤
+    15 percent) falls by at most 15 percent of any rise in `ani`. -/
+theorem clawback_family_spouse_dtc_any (wi wiS aniS : Amount)
+    (hwi : Pos wi) (hwiS : Pos wiS) (haniS : Pos aniS) :
+    ClawbackBound
+      (fun ani => amountAdd (benefit2Family wi wiS ani aniS)
+                            (supp3SpouseDTC wi wiS ani aniS))
+      ⟨15, 100⟩ := by
+  have hCf : Pos (amountMin ⟨2403, 1⟩
+      (amountMul ⟨27, 100⟩
+        (amountExcess (amountAdd wi wiS) ⟨3000, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hwi hwiS) (pos_lit Nat.one_pos)))
+  have hCg : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  let pt : Amount := amountSub ⟨42197, 1⟩ aniS
+  have hptP : Pos pt := pos_sub (pos_lit Nat.one_pos) haniS
+  have hptEq := ale_of_amountEq (add_sub_42197_eq aniS)
+  have hab : Abuts (fun ani => benefit2Family wi wiS ani aniS)
+      (fun ani => supp3SpouseDTC wi wiS ani aniS)
+      (fun _ => amountMin ⟨720, 1⟩
+        (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩)))
+      pt :=
+    ⟨fun ani hani h =>
+      base_family_zero_of_sum_ge_42197 wi wiS ani aniS hani haniS
+        (ale_trans (pos_add hptP haniS) hptEq.2 (add_mono_left h)),
+     fun ani hani h =>
+      supp3c_full_of_le_42197 wi wiS ani aniS hwi hani haniS
+        (ale_trans (pos_add hptP haniS) (add_mono_left h) hptEq.1)⟩
+  have h75le15 : ale (⟨75, 1000⟩ : Amount) (⟨15, 100⟩ : Amount) := by
+    show (75 : Int) * (100 : Int) ≤ (15 : Int) * (1000 : Int)
+    omega
+  exact clawback_of_abuts
+    (fun ani hani => by
+      rw [benefit2Family_eq]
+      exact pos_excess hCf (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hani haniS) (pos_lit Nat.one_pos))))
+    (fun ani hani => by
+      rw [supp3SpouseDTC_eq]
+      exact pos_excess hCg (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hani haniS) (pos_lit Nat.one_pos))))
+    hCg hptP r15_nonneg (pos_lit (by omega))
+    (clawback_base_family_ani wi wiS aniS hwi hwiS haniS)
+    (clawback_mono_rate (pos_lit (by omega)) h75le15
+      (clawback_supp_spouse_dtc_ani wi wiS aniS hwi haniS))
+    hab
+
+/-- Finding 1 (family, s. 122.7(3)(c) spouse-DTC branch, varying `aniS`):
+    combined base (15 percent) plus spouse-DTC supplement (7.5 percent ≤
+    15 percent) falls by at most 15 percent of any rise in `aniS`. -/
+theorem clawback_family_spouse_dtc_any_aniS (wi wiS ani : Amount)
+    (hwi : Pos wi) (hwiS : Pos wiS) (hani : Pos ani) :
+    ClawbackBound
+      (fun aniS => amountAdd (benefit2Family wi wiS ani aniS)
+                             (supp3SpouseDTC wi wiS ani aniS))
+      ⟨15, 100⟩ := by
+  have hCf : Pos (amountMin ⟨2403, 1⟩
+      (amountMul ⟨27, 100⟩
+        (amountExcess (amountAdd wi wiS) ⟨3000, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hwi hwiS) (pos_lit Nat.one_pos)))
+  have hCg : Pos (amountMin ⟨720, 1⟩
+      (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩))) :=
+    pos_min (pos_lit Nat.one_pos)
+      (pos_mul (pos_lit (by omega)) (pos_excess hwi (pos_lit Nat.one_pos)))
+  let pt : Amount := amountSub ⟨42197, 1⟩ ani
+  have hptP : Pos pt := pos_sub (pos_lit Nat.one_pos) hani
+  have hptEq := ale_of_amountEq (add_left_sub_42197_eq ani)
+  have hab : Abuts (fun aniS => benefit2Family wi wiS ani aniS)
+      (fun aniS => supp3SpouseDTC wi wiS ani aniS)
+      (fun _ => amountMin ⟨720, 1⟩
+        (amountMul ⟨27, 100⟩ (amountExcess wi ⟨1150, 1⟩)))
+      pt :=
+    ⟨fun aniS haniS h =>
+      base_family_zero_of_sum_ge_42197 wi wiS ani aniS hani haniS
+        (ale_trans (pos_add hani hptP) hptEq.2 (add_mono_right h)),
+     fun aniS haniS h =>
+      supp3c_full_of_le_42197 wi wiS ani aniS hwi hani haniS
+        (ale_trans (pos_add hani hptP) (add_mono_right h) hptEq.1)⟩
+  have h75le15 : ale (⟨75, 1000⟩ : Amount) (⟨15, 100⟩ : Amount) := by
+    show (75 : Int) * (100 : Int) ≤ (15 : Int) * (1000 : Int)
+    omega
+  exact clawback_of_abuts
+    (fun aniS haniS => by
+      rw [benefit2Family_eq]
+      exact pos_excess hCf (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hani haniS) (pos_lit Nat.one_pos))))
+    (fun aniS haniS => by
+      rw [supp3SpouseDTC_eq]
+      exact pos_excess hCg (pos_mul (pos_lit (by omega))
+        (pos_excess (pos_add hani haniS) (pos_lit Nat.one_pos))))
+    hCg hptP r15_nonneg (pos_lit (by omega))
+    (clawback_base_family_aniS wi wiS ani hwi hwiS hani)
+    (clawback_mono_rate (pos_lit (by omega)) h75le15
+      (clawback_supp_spouse_dtc_aniS wi wiS ani hwi hani))
+    hab
+
+/-- Finding 1 (family, combined-income specialization at `aniS = 0`). -/
+theorem clawback_family (wi wiS : Amount) (hwi : Pos wi) (hwiS : Pos wiS) :
+    ClawbackBound
+      (fun s => amountAdd (benefit2Family wi wiS s (d 0))
+                          (supp3Family wi wiS s (d 0)))
+      ⟨15, 100⟩ :=
+  clawback_family_any wi wiS (d 0) hwi hwiS (pos_ofInt 0)
 
 end CaLaw.Rules

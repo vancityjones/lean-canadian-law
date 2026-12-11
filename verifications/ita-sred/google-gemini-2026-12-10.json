@@ -1,0 +1,3089 @@
+{
+  "block": "ita-sred",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-92c024c0",
+  "layer": "second-reading",
+  "layerNote": "Filed as second-reading because ita-sred's writer model family is not recorded in docs/rules-blocks.json; if ita-sred was not drafted by Google Gemini, this run qualifies as cross-family-judge and may be relabelled.",
+  "who": "independent blind bilingual judge (2 sittings: rules 1-30 and 31-60, EN and FR), Google Gemini (Antigravity; contributed run by muzammilrahimi)",
+  "model": "google/gemini",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+  "scope": "60 of 60 rules, 480 of 480 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 60,
+    "rulesAllOk": 20,
+    "fieldsTotal": 480,
+    "countsByVerdict": {
+      "ok": 399,
+      "wrong": 17,
+      "missing": 42,
+      "contestable": 22
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 59,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 45,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 13
+      },
+      "statement": {
+        "ok": 47,
+        "wrong": 9,
+        "missing": 3,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 43,
+        "wrong": 2,
+        "missing": 15,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 51,
+        "wrong": 1,
+        "missing": 7,
+        "contestable": 1
+      },
+      "formula": {
+        "ok": 59,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "overrides": {
+        "ok": 50,
+        "wrong": 0,
+        "missing": 7,
+        "contestable": 3
+      },
+      "defLinks": {
+        "ok": 45,
+        "wrong": 3,
+        "missing": 10,
+        "contestable": 2
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 50,
+      "diverge-shared-meaning": 9,
+      "diverge-escalate": 1
+    },
+    "escalationsTotal": 1
+  },
+  "notChecked": [
+    "Case law",
+    "Guidance divergence (CRA SR&ED Policies / Guidelines)",
+    "Provisions outside the closure (e.g. ss. 13(26)-(32), 78(4), 125(7), 127(8)/(10.31)-(10.5)/(18)-(26)/(28)/(33)/(35), 149, 181.2-181.3, 248(1), 256)",
+    "Versions after the pinned consolidation date",
+    "Whether this run is cross-family: the block's writer model family is not recorded in docs/rules-blocks.json"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-37-1",
+      "provision": "37(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN and FR agree on the core deduction rule and pool mechanics. Minor wording nuances: EN chapeau says 'such amount as the taxpayer claims not exceeding...' whereas FR says 'peut déduire... un montant qui ne dépasse pas...' (same discretionary cap); in (f.1)(ii) EN says 'amount claimed' vs FR 'montant déduit' (shared meaning since claimed within the limit equals deducted); FR XML for (e)(i) is truncated at 'à un montant de remplacement visé par' (source XML extraction artifact, not an encoding error)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'permission' ('there may be deducted' / 'peut déduire').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately captures 'a taxpayer who carried on a business in Canada in a taxation year'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Two substantive inaccuracies: (1) for paragraph (e)(ii), the statement says 'to qualified expenditures' without the crucial 'of a current nature' qualifier (37(1)(e)(ii) reduces the pool only for ITCs attributable to current-nature qualified expenditures, not capital ones); (2) for paragraph (f.1), the statement cites 'subsection 61.3' instead of 'section 61.3'.",
+          "anchor": "an expenditure of a current nature incurred in a preceding taxation year that was a qualified expenditure"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits operative statutory conditions written inside 37(1), notably the entitlement-to-exploit-results condition for third-party payments under subparagraphs (a)(i.1) and (a)(ii) and the corporate-taxpayer and basic/applied-research conditions of subparagraph (a)(iii).",
+          "anchor": "only where the taxpayer is entitled to exploit the results of that scientific research and experimental development"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the statutory multiplier 'twice' (2/1) in paragraph 37(1)(g) ('au double' in FR), which is neither carried in the typed formula (since paragraphs (d)-(h) are abstracted into 'red') nor recorded in amounts.",
+          "anchor": "an amount equal to twice the amount claimed under subparagraph 194(2)(a)(ii)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, excess(incl, red)) accurately encodes the outer statutory cap ('such amount as the taxpayer claims not exceeding the amount, if any, by which the total of [a..c.3] exceeds the total of [d..h]'), with the zero floor (excess) and cap comparator (lesser) both in the right direction; abstracting multi-year sums into incl/red is disclosed in the statement.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph 37(1)(f) contains an explicit exception carve-out ('except amounts described in subsection 37(6)' / 'à l’exception des montants visés au paragraphe (6)') pointing to encoded rule ITA-37-6, which sits in 37(1)'s text and requires an 'exception' override edge targeting '37(6)'.",
+          "anchor": "except amounts described in subsection 37(6)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Drops in-block definition-kind rules directly consumed by 37(1): ITA-37-6-1 (explicitly cited in paragraph (1)(h) as the computed amount under subsection (6.1)), ITA-37-8 (defines 'expenditures on or in respect of SR&ED', 'SR&ED related to a business', and 'expenditures of a current nature' for s. 37), and the 37(1)-scoped deeming rules (ITA-37-1-1, ITA-37-1-2, ITA-37-1-3, ITA-37-1-4, ITA-37-6).",
+          "anchor": "the amount determined for the year under subsection (6.1) with respect to the taxpayer"
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-1",
+      "provision": "37(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree in structure and meaning ('Notwithstanding paragraph 37(8)(c)' / 'malgré l’alinéa (8)c)', 'shall be considered to be related to a business of the taxpayer at that time' / 'sont considérées comme étant exercées en rapport avec une entreprise du contribuable à ce moment')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/interpretive rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act' (as ITA-37-9-4 does for a deeming rule in this same block), whereas this rule sets actor to 'a corporation'; while accurately naming the affected taxpayer class, it departs from the rule-shape convention.",
+          "anchor": "where a taxpayer is a corporation"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures all elements of subsection 37(1.1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures corporate status, relatedness otherwise than via paragraph 251(5)(b), and active engagement at the time the expenditure or payment is made.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Both the 'notwithstanding' edge and the 'deeming' edge are present with verbatim words, but the 'notwithstanding' edge targets '37(8)(c)' leaving targetEncoded=false even though paragraph 37(8)(c) is encoded inside ITA-37-8 (provision '37(8)'), disconnecting this in-block override from kernel resolution.",
+          "anchor": "Notwithstanding paragraph 37(8)(c)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links ITA-37-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-2",
+      "provision": "37(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely ('available for use' / 'prêt à être mis en service', 'shall be deemed not to have been made before' / 'est réputée ne pas avoir été faite avant')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'a taxpayer who made an expenditure in respect of property'.",
+          "anchor": "an expenditure made by a taxpayer in respect of property"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(1.2).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the property expenditure scope and purpose ('paragraph 37(1)(b)').",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single 'deeming' edge with exact verbatim words; 'considered to have become available for use' refers to s. 13(26)-(32), not a second deeming by 37(1.2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms used directly.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-3",
+      "provision": "37(1.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the EEZ, airspace above, and seabed or subsoil below."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Beyond departing from 'the Act' for a definition rule, 'a taxpayer who made an expenditure in the exclusive economic zone of Canada' is substantively inaccurate: the expenditure is made in the course of a business carried on in Canada, while the SR&ED is prosecuted in the EEZ, the airspace above it, or the seabed or subsoil below it.",
+          "anchor": "made for the prosecution of scientific research and experimental development in the exclusive economic zone of Canada, within the meaning of the Oceans Act , or in the airspace above that zone or the seabed or subsoil below that zone"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(1.3), including the Oceans Act reference, airspace, seabed, and subsoil.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states both conditions (a) and (b).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single 'deeming' edge with verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms used directly.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-4",
+      "provision": "37(1.4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'a taxpayer with salary or wages expenditures for SR&ED carried on outside Canada'.",
+          "anchor": "the amount of a taxpayer’s expenditure for a taxation year determined under subsection (1.5)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(1.4).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the operative tie to subsection 37(1.5).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single 'deeming' edge with exact verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links ITA-37-1-5.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-5",
+      "provision": "37(1.5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the 10% cap, the lesser-of comparator ('the lesser of' / 'la moins élevée des sommes suivantes'), the post-February 25, 2008 date, and all four conditions of paragraph (a) and the counterfactual base of paragraph (b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'a taxpayer with salary or wages expenditures for SR&ED carried on outside Canada'.",
+          "anchor": "The amount of a taxpayer’s expenditure for a taxation year determined under this subsection"
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Omits the requirement in both paragraphs (a) and (b) that the expenditure be 'in respect of an expense incurred in the taxation year' (saying only 'made by the taxpayer in the year') and omits 'paid to an employee' in paragraph (b).",
+          "anchor": "in respect of an expense incurred in the taxation year for salary or wages paid to the taxpayer’s employee"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits multiple statutory conditions from paragraphs (a) and (b): that the expense was incurred in the taxation year, that salary/wages were paid to the taxpayer's employee, that the SR&ED was directly undertaken by the taxpayer and related to a business of the taxpayer, and that paragraph (b) is read without reference to subsection 37(1.4).",
+          "anchor": "in respect of an expense incurred in the taxation year for salary or wages paid to the taxpayer’s employee"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately records 10/100 (10 per cent).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(salaryOut, rate(10/100, salaryCan)) accurately encodes the lesser-of comparator and 10% rate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'without reference to subsection (1.4)' wording in paragraph (b) is an anti-circularity counterfactual in the calculation base rather than an override of another rule.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Empty defLinks drops ITA-37-1-4 (explicitly cited in paragraph (1.5)(b)), ITA-37-9 (paragraph 37(9)(b) directly restricts what is included in paragraph (1.5)(a) salaryOut), and ITA-37-8 (defines 'related to a business').",
+          "anchor": "if this Act were read without reference to subsection (1.4)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-2",
+      "provision": "37(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely ('there may be deducted' / 'Sont déductibles', the 37(1.4) carve-out, and the entitlement to exploit results)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'permission'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'a taxpayer computing income from a business'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states paragraphs (a) and (b) and notes the 37(8)(a)(i) reading rules.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures current nature, made in year, outside Canada, related to business, 37(1.4) exclusion, and entitlement to exploit results.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph 37(2)(a) contains an explicit exception carve-out ('except to the extent that subsection (1.4) deems the expenditures to have been made in Canada' / 'sauf dans la mesure où les dépenses sont réputées par le paragraphe (1.4) avoir été effectuées au Canada') pointing to encoded provision 37(1.4), but overrides is empty (Error Pattern 18).",
+          "anchor": "except to the extent that subsection (1.4) deems the expenditures to have been made in Canada"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Drops ITA-37-8 even though ITA-37-2's own statement notes that 37(8)(a)(i) governs references to SR&ED expenditures in subsection 37(2) and 37(8)(d) defines 'expenditures of a current nature' (Error Pattern 17).",
+          "anchor": "expenditures of a current nature made by the taxpayer in the year (a) on scientific research and experimental development"
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-3",
+      "provision": "37(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN refers to agencies/departments 'carrying on activities in the field of scientific research', whereas FR says 'qui se livre à des activités de recherche scientifique et de développement expérimental' (adding experimental development). Under R. v. Daoust, this is a minor legacy terminology discrepancy harmonized with the rest of s. 37."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'power' ('The Minister may obtain the advice...').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies 'the Minister'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(3).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attached by the provision.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-4",
+      "provision": "37(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely ('No deduction may be made under this section' / 'Aucune déduction n’est permise en vertu du présent article')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'prohibition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'a taxpayer claiming a deduction under section 37'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(4).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the triggering condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Subsection 37(4) displaces the deductions otherwise permitted under subsections 37(1) and 37(2) ('No deduction may be made under this section'). Consistent with Error Pattern 18 and this block's own treatment of identical prohibition language in ITA-37-5 and ITA-37-11-1, it requires 'exception' override edge(s) targeting 37(1) and 37(2).",
+          "anchor": "No deduction may be made under this section"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms used directly.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-5",
+      "provision": "37(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on barring deductions under s. 110.1 or s. 118.1 where an amount is otherwise deductible under s. 37."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'prohibition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the affected taxpayer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(5).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the dual-deductibility condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records the 'exception' edge targeting external 'section 110.1 or 118.1' with verbatim words and an informative note.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms used directly.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-6",
+      "provision": "37(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'an amount claimed under subsection (1)' while FR says 'la somme déduite en application du paragraphe (1)' ('deducted'). Shared meaning applies since an amount claimed within the 37(1) cap is deducted. Notably, FR splits the two deemings into two separate sentences."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'a taxpayer who claimed an amount under subsection 37(1) in respect of a paragraph 37(1)(b) property'.",
+          "anchor": "an amount claimed under subsection (1) that may reasonably be considered to be in respect of a property described in paragraph (1)(b)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both deemings of subsection 37(6) and notes paragraph 37(1)(f).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the nexus to a paragraph 37(1)(b) property.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Classic Error Pattern 15 ('A second deeming in one provision missed'): subsection 37(6) contains TWO distinct deemings—(1) the amount is deemed allowed under paragraph 20(1)(a) regulations, AND (2) 'the property is deemed to be of a separate prescribed class' (a separate sentence in FR)—yet only one deeming edge is encoded, targeting only the first deeming.",
+          "anchor": "and for that purpose the property is deemed to be of a separate prescribed class"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms used directly.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-6-1",
+      "provision": "37(6.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the nested 'amount, if any, by which ... exceeds ...' ('excédent éventuel') structure, the pre-LRE pool components, and the post-LRE business-income streaming rules."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'a taxpayer who was subject to a loss restriction event'.",
+          "anchor": "If a taxpayer was, at any time (in this subsection referred to as “that time”) before the end of a taxation year of the taxpayer, last subject to a loss restriction event"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes the nested excess formula and components (a) and (b).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the key operative streaming condition in subparagraph (b)(i) that the business was carried on by the taxpayer for profit or with a reasonable expectation of profit throughout the year (which gates whether subparagraph (b)(i) enters the calculation at all).",
+          "anchor": "if the business to which the amounts described in any of clauses (a)(i)(A) to (C) can reasonably be considered to have been related was carried on by the taxpayer for profit or with a reasonable expectation of profit throughout the year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(excess(i1, i2), b) accurately nests both statutory zero-floored excesses ('the amount, if any, by which ... exceeds ...').",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override triggers in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Cites paragraphs of 37(1) (permission, not definition); no in-block defined terms used directly.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-7-APPR",
+      "provision": "37(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the definition of 'approved' / 'agréé' and the 1996 repeal of the SR&ED definition in this subsection."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the definition of 'approved' and explicitly marks the repealed SR&ED definition / s. 248(1) gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditions needed beyond the definition statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-8",
+      "provision": "37(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree across paragraphs (a) through (e), including the 1/2 ('la moitié') lease fraction, 'for greater certainty' ('il est entendu que'), 'shall not be considered to be' ('n’est pas considéré comme'), and 'despite paragraph (a)' ('malgré l’alinéa a)')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Interpretation provision properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Misdescribes proxy-method clause 37(8)(a)(ii)(B) as 'the listed current expenditures', when subclause (a)(ii)(B)(III) explicitly includes capital expenditures described in subclause (A)(III); it also omits subclauses (I) and (II), the general-purpose office equipment/furniture carve-out in (I)/(III)/(VI), and the all-or-substantially-all deeming in (IV) without marking them as gaps.",
+          "anchor": "(III) an expenditure described in subclause (A)(III), other than an expenditure in respect of general purpose office equipment or furniture"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits major carve-outs and conditions written inside subsection 37(8): the non-election condition for clause (a)(ii)(A), the general-purpose office equipment/furniture exclusions in (a)(ii)(B)(I)/(III)/(VI), the all-or-substantially-all SR&ED-revenue carve-out in paragraph (c), the capital-property exclusions in paragraph (d), and the prescribed special-purpose building carve-outs in paragraph (e)(i)-(ii).",
+          "anchor": "other than an expenditure in respect of general purpose office equipment or furniture"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately records the 1/2 fraction from subclause (a)(ii)(B)(VI).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Classification rules appropriately kept in prose as disclosed in the statement.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Misses the negative deeming in paragraph 37(8)(c) ('shall not be considered to be a business of the taxpayer...' / 'n’est pas considéré comme...', contrasting with ITA-37-1-1 encoding 'shall be considered to be' as a deeming edge—Error Pattern 15) and its 'except' carve-out; also classifies paragraph (e)'s 'despite paragraph (a)' ('malgré l’alinéa a)') as 'exception' rather than 'notwithstanding'.",
+          "anchor": "the prosecution of scientific research and experimental development shall not be considered to be a business of the taxpayer to which scientific research and experimental development is related"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links ITA-37-7-APPR for 'approved' in paragraph (e).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9",
+      "provision": "37(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on both paragraph (a) (specified employee profit-based remuneration/bonus exclusion) and paragraph (b) (outside-Canada salary/wages foreign-tax condition)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Expenditure inclusion/exclusion rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "In addition to departing from 'the Act' for a definition rule, naming 'a taxpayer paying remuneration to a specified employee' is substantively wrong because paragraph 37(9)(b) applies to salary or wages paid to ANY employee for outside-Canada SR&ED under 37(1.5)(a), not only specified employees.",
+          "anchor": "an amount paid in respect of an expense incurred for salary or wages paid to an employee"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Falsely asserts '(only the head of paragraph (b) is encoded; the balance of the paragraph is not)' when the statement in fact encodes the entirety of paragraph 37(9)(b) and no further text exists in paragraph (b) in either EN or FR.",
+          "anchor": "only if the taxpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed, because of the employee’s presence or activity in a country other than Canada, by a government of that other country."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Completely omits the operative condition of paragraph 37(9)(b) (the taxpayer's reasonable belief that the salary or wages is not subject to a foreign income or profits tax because of the employee's presence or activity there), as well as the purpose scopes of paragraphs (a) and (b).",
+          "anchor": "only if the taxpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed, because of the employee’s presence or activity in a country other than Canada, by a government of that other country"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Definitional inclusion/exclusion wording ('does not include' / 'includes ... only if') carries no statutory override trigger.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links ITA-37-1-5 for paragraph (b) but drops ITA-37-8, which paragraph 37(9)(a) explicitly cites ('for the purposes of clauses (8)(a)(ii)(A) and (B)') (Error Pattern 17).",
+          "anchor": "for the purposes of clauses (8)(a)(ii)(A) and (B)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-1",
+      "provision": "37(9.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the A × B/365 formula, A = 5 × YMPE, and B = days in the taxation year as a specified employee (with no 365 cap on B in 37(9.1))."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation/limitation rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'a taxpayer with a specified employee'.",
+          "anchor": "expenditures incurred by a taxpayer in a taxation year"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the exclusion of excess salary/wages over A × B/365 and marks the external CPP YMPE gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the clause 37(8)(a)(ii)(A)/(B) scope and excess-only extent limit.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately records 5/1 and 365/1.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "mul(rate(5/1, ympe), rate(1/365, days)) accurately computes the statutory formula A × B/365 (faithfully omitting any 365 cap on B, which appears in 37(9.3) but not 37(9.1)).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override triggers.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Empty defLinks drops ITA-37-8, explicitly cited in the opening clause 'For the purposes of clauses (8)(a)(ii)(A) and (B)' (Error Pattern 17).",
+          "anchor": "For the purposes of clauses (8)(a)(ii)(A) and (B)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-2",
+      "provision": "37(9.2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN explicitly refers to 'each associated corporation' and 'the corporation and all of the associated corporations', whereas FR uses singular 'une autre société qui lui est associée' and 'elles'. Under R. v. Daoust, the shared meaning harmonized with 37(9.3) ('un groupe de sociétés associées') covers all associated corporations in the group."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Expenditure exclusion rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act'; moreover, subsection 37(9.5) extends 37(9.2) beyond corporations to related individuals and certain partnerships deemed to be associated corporations.",
+          "anchor": "the expenditures incurred by the corporation in its taxation year or years that end in the calendar year"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(9.2) and marks the s. 256 association gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures paragraphs (a), (b), (c) and the subsection 37(9.3) agreement carve-out.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override triggers.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Both a surplus link (Error Pattern 19) and dropped links (Error Pattern 17): ITA-37-9-1 is surplus because 37(9.2) neither cites nor uses 37(9.1); meanwhile, it drops ITA-37-8 (explicitly cited 'for the purposes of clauses (8)(a)(ii)(A) and (B)') and ITA-37-9-5 (deeming rule explicitly governing 'associated corporation' for subsections 37(9.2) and 37(9.3)).",
+          "anchor": "for the purposes of clauses (8)(a)(ii)(A) and (B)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-3",
+      "provision": "37(9.3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'maximum amount that may be claimed' while FR says 'montant maximum qui peut être déduit' ('deducted'), and EN says 'all of the members' vs FR 'les membres'. Shared meaning applies; both versions carry the identical A × B/365 formula with B = lesser of 365 and days."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Allocation cap computation rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'the members of a group of associated corporations that share a specified employee'.",
+          "anchor": "all of the members of a group of associated corporations of which an individual is a specified employee"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(9.3) and clarifies that the typed formula computes the allocation cap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures filing by all members, the A × B/365 cap, and the 37(9.4) filing requirements.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately records 5/1 and 365/1.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "mul(rate(5/1, ympe), rate(1/365, lesser(365, days))) accurately encodes A × B/365 with B = lesser(365, days).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override triggers.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Both a surplus link (Error Pattern 19) and dropped links (Error Pattern 17): ITA-37-9-1 is surplus because 37(9.3) states its own cap formula (with lesser(365, days)) and never cites 37(9.1); meanwhile, it drops ITA-37-8 ('for the purposes of clauses (8)(a)(ii)(A) and (B)') and ITA-37-9-5 (deeming rule explicitly operating for subsections 37(9.2) and 37(9.3)).",
+          "anchor": "for the purposes of clauses (8)(a)(ii)(A) and (B)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-4",
+      "provision": "37(9.4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('is deemed not to have been filed ... unless') and FR ('n’est considérée comme présentée au ministre que si') express the identical deeming precondition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly carries 'the Act' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states paragraphs (a) and (b)(i)-(ii).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states both filing conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single 'deeming' edge with exact verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links ITA-37-9-3.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-5",
+      "provision": "37(9.5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on all three classes deemed associated corporations (noting the EN XML concatenation typo 'particularcorporation', rendered cleanly in FR as 'à une société')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'an individual related to a corporation, and certain partnerships' (the objects of the deeming rather than the norm-bearer).",
+          "anchor": "is deemed to be a corporation associated with the particularcorporation"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states paragraphs (a), (b), and (c) and the deeming consequence.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Records only the purpose clause ('applies for the purposes of subsections 37(9.2) and 37(9.3) and subsection 37(9.5) itself') and omits the substantive qualifying conditions of paragraphs (a) (individual related to the particular corporation), (b) (majority-interest partner test), and (c) (unlimited-liability member of a limited partnership test).",
+          "anchor": "partnership of which a majority-interest partner is (i) an individual related to a particular corporation, or (ii) a corporation associated with a particular corporation"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single 'deeming' edge with exact verbatim words (including helpful note on the XML typo 'particularcorporation').",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links ITA-37-9-2 and ITA-37-9-3.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-10",
+      "provision": "37(10)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree ('shall be filed ... on the day on which the taxpayer first files' / 'présente le formulaire indiquant le choix ... le jour où il présente pour la première fois')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory filing timing rule properly encoded as 'duty'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'a taxpayer who elects under clause 37(8)(a)(ii)(B)'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(10).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the filing-day condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override triggers.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links ITA-37-8 (ITA-37-11 is kind 'duty', not 'definition').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-11",
+      "provision": "37(11)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the post-1995 scope, the s. 78(4) counterfactual, the 12-month deadline after filing-due date, and paragraphs (a) and (b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory filing requirement properly encoded as 'duty'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'a taxpayer claiming a deduction under section 37'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(11), including the 78(4) counterfactual and paragraphs (a) and (b).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the 12-month deadline and prescribed/claim-preparer information requirements.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately records 12/1 (12 months).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula beyond the 12-month deadline.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override triggers (the reference to s. 78(4) is a timing counterfactual for identifying the filing year).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Subsection 162(5.3) ('claim preparer information') is external to this block.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-11-1",
+      "provision": "37(11.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely ('Subject to subsection (12)' / 'Sous réserve du paragraphe (12)', 'no amount ... may be deducted under subsection (1)' / 'aucun montant n’est déductible ... en application du paragraphe (1)')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'prohibition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the affected taxpayer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(11.1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the missing prescribed information condition and subject-to-37(12) qualification.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both the 'exception' edge to 37(1) and the 'subjectTo' edge to 37(12) are encoded with exact verbatim words and targetEncoded=true.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Subsection 37(12) is linked via the subjectTo override edge; no defined term is consumed from 37(12).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-12",
+      "provision": "37(12)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'a taxpayer who has not filed a subsection 37(11) form for an expenditure'.",
+          "anchor": "If a taxpayer has not filed a prescribed form in respect of an expenditure in accordance with subsection 37(11)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(12).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the non-filing condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single 'deeming' edge with exact verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Subsection 37(11) is kind 'duty', not 'definition'; no in-block defined terms used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-13",
+      "provision": "37(13)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on non-arm's-length contract work deemed to be SR&ED."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, definition rules carry 'the Act', whereas this rule names 'a taxpayer who performs work for a non-arm’s-length person or partnership'.",
+          "anchor": "work is performed by a taxpayer for a person or partnership at a time when the person or partnership does not deal at arm’s length with the taxpayer"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subsection 37(13).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both conditions (a) and (b).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single 'deeming' edge with exact verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms used directly.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-GA",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR opens with 'Aide reçue d’un gouvernement' ('assistance received'), while EN says 'assistance from a government' without 'received'. Under R. v. Daoust and read with 37(1)(d) and 127(18) ('has received, is entitled to receive or can reasonably be expected to receive'), the shared meaning covers assistance from a government generally; all excluded subsections (including 127.491(2) and 12(11)) match exactly."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately reproduces the full definition of 'government assistance', including the excluded loan carve-out and clean-economy deemed-payment exclusions.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Glossary definition carrying its exclusions in statement, consistent with rule-shape.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override triggers.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External definitions (12(11), 127.44-127.491) are outside this block; subsections 127(5)/(6) are not definition-kind.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-NGA",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the definition of 'non-government assistance' / 'aide non gouvernementale'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately reproduces the definition.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Glossary definition carrying its carve-out in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override triggers.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Paragraph 12(1)(x) is external to this block.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-CP",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree in legal scope (FR specifies 'le gouvernement fédéral, un gouvernement provincial' where EN says 'a Canadian government', with identical meaning)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "In paragraph (b), omits the statutory qualifier 'on all or part of the person’s taxable income' ('sur tout ou partie de son revenu imposable'), which is legally material because s. 149 includes entities exempt on only part of their taxable income.",
+          "anchor": "from tax under this Part on all or part of the person’s taxable income"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Glossary definition carrying its terms in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override triggers.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links ITA-127-9-TS ('taxable supplier').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-TS",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In flattened EN XML, the postamble 'in the course of carrying on a business through a permanent establishment (as defined by regulation) in Canada' runs directly onto subparagraph (b)(ii), creating syntactic ambiguity as to whether it modifies (b)(i). FR removes all ambiguity by attaching the Canadian PE requirement explicitly to BOTH payable and receivable ('par qui le montant était payable dans le cadre de l’exploitation d’une entreprise par l’entremise d’un établissement stable... au Canada, ou par qui ou pour qui le montant était à recevoir dans ce cadre'). Under R. v. Daoust, the unambiguous FR reading governs."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "By reproducing the flattened EN text inline without setting off the postamble, the statement reads as if the Canadian permanent-establishment requirement applies only to (b)(ii) (receivable) and not to (b)(i) (payable), whereas the unambiguous FR text confirms it applies to both.",
+          "anchor": "par qui le montant était payable dans le cadre de l’exploitation d’une entreprise par l’entremise d’un établissement stable, au sens du Règlement de l’impôt sur le revenu , au Canada, ou par qui ou pour qui le montant était à recevoir dans ce cadre."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Glossary definition carrying its criteria in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override triggers.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined terms used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-QE",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree substantively across paragraphs (a)-(h), including the 80% rate in (a)(ii) and the 2026 repeal of (d) with (a)(iii)-(iv) in force. Minor source XML truncation in FR paragraph (c) ('une dépense prévue par r contribuable', source artifact)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "In paragraph (f), the statement says 'performed by another person or partnership with which the taxpayer does not deal at arm's length', which misidentifies the non-arm's-length party: the statute tests whether the taxpayer deals at arm's length with 'the person or partnership to which the expenditure is paid or payable' (the payee, not necessarily the performer), and the statement also drops the extent limit 'to the extent that', the timing test 'at a time when', and 'of the taxpayer' on 'employee'.",
+          "anchor": "to the extent that it is performed by another person or partnership at a time when the taxpayer and the person or partnership to which the expenditure is paid or payable do not deal with each other at arm’s length"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "While listing two summary conditions, omits the specific extent limits ('to the extent that' in (f), 'to the extent of any reduction' in (h)) and carve-outs ('other than an expenditure that is salary or wages of an employee of the taxpayer' in (f); 'other than an expenditure in respect of scientific research and experimental development directly undertaken by the taxpayer' in (g)) required under docs/rule-shape.md.",
+          "anchor": "other than an expenditure in respect of scientific research and experimental development directly undertaken by the taxpayer"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately records 80/100 (80%) for subparagraph (a)(ii).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Multi-branch classification definition appropriately carried in prose with 80/100 in amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Definitional exclusion wording ('but does not include') carries no statutory override trigger.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links ITA-127-9-TS ('taxable supplier') and explicitly names the unencoded shared-use-equipment, prescribed-proxy, and 127(18)-(20) gaps.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-POOL",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the formula A + B - C, the components A (qualified expenditure), B (127(13)(e) with prescribed form filed by/au plus tard 12 months after filing-due date), and C (127(13)(d)), with no floor words in either version."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 127(9).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states A + B - C and the 12-month prescribed-form filing requirement for B.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the 12-month prescribed-form filing condition on B.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the statutory 12-month filing deadline in variable B (unlike other rules in the block such as ITA-127-13, which record day/time deadlines in amounts).",
+          "anchor": "by the day that is 12 months after the taxpayer’s filing-due date for the year"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "sub(add(a, b), c) matches A + B - C with no 'if any' / 'éventuel' floor in EN or FR.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming language in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-QE and ITA-127-13, matching all in-block definitions used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-SAB",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on (A - B) × C, the definitions of A, B, and both branches of C (including the < $200,000 / inférieur à 200 000 $ assumption); FR uses 'plafond des dépenses' for 'expenditure limit' with identical meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 127(9).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Fabricates a nonexistent 'variable B's own two-branch computation (including the 0.1 factor in the paragraph (b) branch)'. Variable B has only one branch and no 0.1 factor; variable C has two branches (a) and (b), neither of which contains a 0.1 factor.",
+          "anchor": "B is the amount by which the amount of the expenditure exceeds the total of all amounts that would be required by subsections (18) to (20) to reduce the corporation’s qualified expenditures otherwise determined under this section if the definitions government assistance and non-government assistance did not apply to assistance provided under that law"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records corporation/province scope and the expenditure-limit dependence of C.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "Misattributes the $200,000 taxable income assumption to 'the subsection 127(11.1) rate computation for variable C'; it actually appears in subparagraph (b)(ii) of variable C in the s. 127(9) definition itself (s. 127(11.1) contains no such computation).",
+          "anchor": "(ii) its taxable income for the year were less than $200,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "mul(sub(a, b), c) matches (A - B) × C with no floor words in EN or FR.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Counterfactual assumptions in B and C(b) do not override other provisions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-10-2, ITA-127-10-6, ITA-127-9-QE, ITA-127-9-GA, and ITA-127-9-NGA.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-ITC",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN omits an explicit conjunction between closing paragraphs (l) and (m) ('if (l) ..., (m) ...'), whereas FR explicitly writes 'si, selon le cas : l) ...; m) ...'. Under R. v. Daoust, the unambiguous FR text confirms the disjunctive ('or') shared meaning; rates, year windows, and the 'amount, if any' / 'excédent éventuel' floor agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 127(9).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Misdescribes paragraphs (a.2) to (a.4) as 'flow-through amounts', whereas (a.3) is pre-production mining expenditure and (a.4) is apprenticeship expenditure; also omits the deeming rule in paragraph (e.2).",
+          "anchor": "(a.4) the total of all amounts each of which is an apprenticeship expenditure of the taxpayer for the taxation year in respect of an eligible apprentice"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The first condition truncates the closing proviso before 'if (l) ... (m) ...', falsely stating unconditionally that no outlay/expense/expenditure is included in the earning total, and applies the (l)/(m) limits only to paragraph (b) in the second condition.",
+          "anchor": "except that no amount shall be included in the total determined under any of paragraphs (a) to (e.2) in respect of an outlay, expense or expenditure that would, if this Act were read without reference to subsections 127(26) and 78(4), be made or incurred by the taxpayer in the course of earning income in a particular taxation year"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Records 15% (a.2), 30% (a.21), and 1/4 (e.2), but omits the carryforward/carryback year counts (10 preceding, 3 following, 2 following in (f), 9 preceding in (g)) and the 1-year filing deadline in paragraph (m).",
+          "anchor": "on or before the day that is one year after the taxpayer’s filing-due date for the particular year"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(earnTotal, consumeTotal) accurately captures the top-level 'amount, if any, by which ... exceeds' / 'excédent éventuel' floor.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Omits the explicit deeming edge in paragraph (e.2) (early repayment on shared-use equipment deemed incurred in the first taxation year ending with the first or second period) as well as the 'except that' exception proviso.",
+          "anchor": "a repayment made by the taxpayer in any taxation year preceding the first taxation year that ends coincidentally with the first period or the second period in respect of first term shared-use-equipment or second term shared-use-equipment, respectively, is deemed to have been incurred by the taxpayer in that first taxation year"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-127-10-1, an in-block definition-kind rule directly consumed by paragraph (e) of this definition (error pattern 17).",
+          "anchor": "(e) the total of all amounts each of which is an amount required by subsection 127(10.1) to be added in computing the taxpayer’s investment tax credit"
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-ITC-A1",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on 15% of the excess of the SR&ED qualified expenditure pool over the total provincial super-allowance benefit amounts, with no 'if any' / 'éventuel' floor in paragraph (a.1)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Paragraph (a.1) of the s. 127(9) definition of 'investment tax credit'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Carries 'a taxpayer with an SR&ED qualified expenditure pool' rather than 'the Act', diverging from docs/rule-shape.md ('Definition rules carry \"the Act\"') and from every other s. 127(9) definition rule in the slice.",
+          "anchor": "15% of the amount by which the taxpayer’s SR&ED qualified expenditure pool at the end of the year exceeds"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states paragraph (a.1) and explains why the floor sits on the companion chapeau rule ITA-127-9-ITC.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions inside paragraph (a.1).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 15% (15/100).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "rate(15/100, sub(pool, super)) matches the statutory text without an 'if any' / 'éventuel' floor.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in paragraph (a.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-POOL and ITA-127-9-SAB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-ECPC",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on all four conditions in (a)(i)-(iv) and the alternative branch (b) ('an eligible subsidiary' / 'une filiale admissible'; minor FR drafting slip 'b) est une filiale admissible' has identical meaning)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 127(9).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes (a)(i)-(iv) and (b), and marks 'eligible subsidiary' as not separately encoded.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definitional branches are carried in statement consistently with other pure definitions in the slice.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in this definition (the 90% threshold sits in the unencoded 'eligible subsidiary' definition).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational status definition; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subparagraph (a)(ii) is a counterfactual test, not an override of s. 89(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block encoded definitions are used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-5",
+      "provision": "127(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the permissive deduction ('may be deducted' / 'Est déductible'), the lesser-of cap, subparagraphs (a)(i) and (a)(ii)(A)-(B), and the Division E.1 / AMT branch in (b), including 'if any' / 'éventuel' floors."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permissive tax deduction ('There may be deducted' / 'Est déductible').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a taxpayer with an investment tax credit.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states paragraphs (a) and (b) and discloses that (b) applies only when Division E.1 applies and that (a)(ii) is in prose.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the lesser-of cap, the Division E.1 applicability condition on (b), and the internal lesser-of in (a)(ii).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals in s. 127(5).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Encodes lesser(a5, b5) unconditionally even though paragraph (b) applies only where Division E.1 (AMT) applies; passing b5 = 0 for a corporation not subject to Division E.1 evaluates to 0 rather than a5. Also collapses expressible internal add/lesser/excess operations in (a)(ii)(B) and (b) into opaque variables.",
+          "anchor": "where Division E.1 applies to the taxpayer for the year, the amount, if any, by which (i) the taxpayer’s tax otherwise payable under this Part for the year exceeds (ii) the taxpayer’s minimum amount for the year determined under section 127.51."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 127(5).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-ITC and ITA-127-9-POOL (other referenced expenditure types are unencoded).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-6",
+      "provision": "127(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the cooperative corporation remittance deduction, the floored excess (a) over (b)+(c), the mandatory ITC reduction in (d), and the deemed remittance to the Receiver General in (e)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permissive deduction ('may deduct' / 'peut déduire') with consequent ITC reduction and deeming.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a cooperative corporation that has deducted or withheld under s. 135(3).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes paragraphs (a) through (e) and explains inclusion in the SR&ED block.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures cooperative corporation status under s. 136(2) and s. 135(3) remittance scope.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals in s. 127(6).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(credit, add(dedB, dedC)) matches 'the amount, if any, by which (a) ... exceeds the total of (b) ... and (c)' / 'l’excédent éventuel'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures the single deeming edge in paragraph (e) with exact verbatim words and targetEncoded = false.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-ITC.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-7",
+      "provision": "127(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the trust's power to designate ITC portions under paragraphs (a), (a.1), (a.4), (b) or (e.1) to a beneficiary, adding to the beneficiary's ITC and deducting from the trust's ITC."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorizes a trust to make a legal designation reallocating ITC between trust and beneficiary ('power').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a graduated rate estate or s. 143 trust.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures eligible trusts, eligible ITC paragraphs, return-of-income designation, attribution, and mutual add/deduct effects.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures trust eligibility, reasonable attribution, and non-duplication across beneficiaries.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals in s. 127(7).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Qualitative attribution power; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The reference to s. 143 describes s. 143's deeming, not a deeming enacted by s. 127(7).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-ITC and ITA-127-9-ITC-A1.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-1",
+      "provision": "127(10.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on 20% of the least of (a) claimed amount, (b) excess of SR&ED pool over provincial super-allowance benefit amounts (no floor words in either language), and (c) expenditure limit, for a corporation that was throughout the year a CCPC or ECPC."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision feeding paragraph (e) of the ITC definition, carried as 'definition' under rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a corporation that was throughout the year a CCPC or ECPC.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 127(10.1), marks CCPC (s. 125(7)) as an unencoded gap, and notes the absence of floor words in (b).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures throughout-the-year CCPC/ECPC status and paragraph (e) purpose.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 20% (20/100).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "rate(20/100, lesser(lesser(claim, sub(pool, super)), limit)) matches 20% of the least of (a), (b), and (c) with plain subtraction in (b).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 127(10.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-POOL, ITA-127-9-SAB, ITA-127-10-2, ITA-127-10-6, ITA-127-9-ECPC, and ITA-127-9-ITC.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-2",
+      "provision": "127(10.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on $6M × [($60M − A) ÷ $60M], threshold <= $15M ('less than or equal to' / 'égale ou inférieure à'), and lesser of $60M and excess over $15M."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation rule fixing a CCPC's expenditure limit, carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a particular CCPC.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the formula, both branches of A, the 1/10 simplification, and names ss. 181.2/181.3 as unencoded gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the <= $15M nil threshold and associated-group aggregation.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records $6,000,000, $60,000,000, and $15,000,000.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "rate(1/10, sub(60000000, lesser(60000000, excess(tcec, 15000000)))) is algebraically identical to $6M × [($60M − A) ÷ $60M] across all values of tcec.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 127(10.2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block encoded definitions are consumed (ss. 181.2/181.3 and CCPC are external).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-21",
+      "provision": "127(10.21)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on 'Notwithstanding subsection (10.2)' / 'Malgré le paragraphe (10.2)', the nil expenditure limit for associated CCPCs, and 'except as otherwise provided in this section' / 'sauf disposition contraire du présent article'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The statement characterizes this subsection as an application gate carried as 'definition' with strain, contradicting error pattern 13 and ITA-127.1-2-3 in the same slice (which uses kind 'applicationGate'); substantively it sets a default nil value ('definition'), making the statement's strained-gate rationale internally inconsistent.",
+          "anchor": "Notwithstanding subsection (10.2), the expenditure limit for a taxation year of a corporation that is associated in the taxation year with one or more other Canadian-controlled private corporations is, except as otherwise provided in this section, nil."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a corporation associated with one or more other CCPCs.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the rule's legal effect (subject to the kind-strain note above).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures association with other CCPCs and the 'except as otherwise provided' qualification.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No non-zero numeric literals in s. 127(10.21).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nil default value; null formula is acceptable.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Records the 'Notwithstanding subsection (10.2)' edge, but omits an 'exception' override edge for 'except as otherwise provided in this section' (FR: 'sauf disposition contraire du présent article'), contrary to docs/rule-shape.md.",
+          "anchor": "except as otherwise provided in this section"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Includes ITA-127-10-3 even though s. 127(10.21) does not cite s. 127(10.3) in its text (and s. 127(10.3) is only one of several provisions in s. 127 that 'otherwise provide'); potential surplus link (error pattern 19).",
+          "anchor": "except as otherwise provided in this section"
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-22",
+      "provision": "127(10.22)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on association solely via s. 256(1.2)(a), common share issuance, existence of a non-common shareholder on either side ('or one shareholder of the other...' / 'ou inversement'), and the deeming of non-association for s. 127(10.2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule carried as 'definition' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a particular CCPC.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all prongs of s. 127(10.22).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the second statutory prerequisite of s. 127(10.22) itself: that the particular corporation has issued shares to one or more persons who have been issued shares by the other corporation.",
+          "anchor": "the particular corporation has issued shares to one or more persons who have been issued shares by the other corporation"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative threshold amounts in s. 127(10.22).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational deeming rule; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures the single deeming edge with exact verbatim words and targetEncoded = false.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-10-2.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-3",
+      "provision": "127(10.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on unanimous filing in prescribed form, allocation of the expenditure limit, and the cap under (a) s. 127(10.2) unless s. 127(10.32) applies or (b) s. 127(10.32)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes each associated corporation's expenditure limit upon filing an allocation agreement, carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the associated CCPCs in the taxation year.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 127(10.3) and names ss. 127(10.31), (10.32), (10.4), and (10.5) as unencoded gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures unanimous prescribed-form filing and the cap on total allocated amounts.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals in s. 127(10.3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Agreement-based allocation cap; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Overrides is empty, omitting both the explicit exception/deferral in paragraph (a) ('unless subsection (10.32) applies' / 'sauf si le paragraphe (10.32) s’applique') and any displacement edge reflecting that this allocation replaces s. 127(10.21)'s nil limit (error pattern 18).",
+          "anchor": "unless subsection (10.32) applies"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-10-2 and ITA-127-10-21.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-6",
+      "provision": "127(10.6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on $6M × [($60M − A) ÷ $60M], <= $15M threshold, 3-fiscal-year average revenue from financial statements or consolidated financial statements, and lesser of $60M and excess over $15M."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation rule fixing an ECPC's expenditure limit, carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a particular eligible Canadian public corporation.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the formula and both branches of A.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the <= $15M nil threshold and the 3-fiscal-year revenue average basis.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Records $6M, $60M, and $15M, but omits the 3-fiscal-year averaging period specified in subparagraphs (a)(i) and (a)(ii).",
+          "anchor": "over the period of three fiscal years immediately preceding and ending before the particular taxation year"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "rate(1/10, sub(60000000, lesser(60000000, excess(avgrev, 15000000)))) is algebraically identical to $6M × [($60M − A) ÷ $60M] across all values of avgrev.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 127(10.6).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-ECPC.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-13",
+      "provision": "127(13)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the least of (a), (b), and (c), both 180-day payment conditions in (c)(ii) and (c)(iii)(A)(II), the cascading-transfer branch in (c)(iii)(B), the dual deemings in (d) and (e), and the closing over-allocation nil deeming."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation rule carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the transferor and transferee filing a transfer agreement.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Omits both the transferor's own 180-day payment requirement in clause (c)(iii)(A)(II) (and the (c)(iii)(A)(I) disregard of ss. 127(26) and 78(4)) and the cascading-transfer alternative in clause (c)(iii)(B).",
+          "anchor": "is paid by the transferor on or before the day that is 180 days after the end of the particular year, or (B) an amount added because of this subsection to the transferor’s SR&ED qualified expenditure pool at the end of the particular year"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the transferor's 180-day payment requirement under (c)(iii)(A)(II), the (c)(iii)(B) cascading-transfer alternative, and the over-allocation nil-deeming condition.",
+          "anchor": "is paid by the transferor on or before the day that is 180 days after the end of the particular year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 180-day deadline.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(lesser(spec, pool), contracts) accurately computes the least of (a), (b), and (c).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures all three deeming edges (paragraph (d), paragraph (e), and the closing nil deeming) with exact verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-POOL, ITA-127-9-CP, and ITA-127-9-QE.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-27",
+      "provision": "127(27)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on all conditions (a)-(d), the lesser-of addition to Part I tax in (e) and (f), and the 100%/25%/50% shared-use-equipment proceeds/FMV rules."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory addition to tax payable ('there shall be added' / 'Un montant est ajouté').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the taxpayer converting or disposing of qualified-expenditure property.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes paragraphs (a) through (f) and notes prose handling of internal computations.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits cumulative prerequisites (b) (cost was a qualified expenditure ignoring s. 127(26)), (c) (included in an amount a percentage of which is in ITC), and the 'without having previously converted to commercial use' restriction on dispositions in (d).",
+          "anchor": "disposes of without having previously converted to commercial use, the particular property or another property that incorporates the particular property"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Records 25% and 50%, but omits the 10-preceding-taxation-years acquisition lookback in paragraph (a) (subject to s. 127(36)).",
+          "anchor": "in a taxation year of the taxpayer or in any of the 10 preceding taxation years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(e27, f27) accurately captures the closing lesser-of computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The counterfactual 'if this Act were read without reference to subsection (26)' is a computational hypothesis, not an override of s. 127(26).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-QE and ITA-127-9-ITC.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-29",
+      "provision": "127(29)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on all four conditions (a)-(d), the lesser-of addition in (e) and (f), and the formula A × B - C (with no floor words on A × B - C)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory addition to tax payable ('there shall be added' / 'Un montant est ajouté').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the allocating taxpayer under a s. 127(13) agreement.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes paragraphs (a) through (f) and discloses prose handling of internal variables.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits paragraph (a) (property acquired in the year or any of the 10 preceding taxation years), paragraph (b) (cost was a qualified expenditure to the taxpayer), and the 'without having previously converted to commercial use' restriction in (d).",
+          "anchor": "a taxpayer acquired a particular property from a person or partnership in a taxation year or in any of the 10 preceding taxation years"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the 10-preceding-taxation-years lookback in paragraph (a).",
+          "anchor": "in a taxation year or in any of the 10 preceding taxation years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(e29, sub(mul(a29, b29), c29)) matches the lesser of (e) and A × B - C.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 127(29).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-QE, ITA-127-13, and ITA-127-9-ITC (s. 127(27) is duty-kind, not definition-kind).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-30",
+      "provision": "127(30)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN states 'the amount, if any, by which (a) ... exceeds (b)' (explicit floor at zero), whereas FR states 'l’excédent de la somme visée à l’alinéa a) sur la somme visée à l’alinéa b)' without 'éventuel'. Under R. v. Daoust, the shared meaning consistent with the recapture scheme and EN text is floored at zero (excess)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory addition to partner's tax payable ('there shall be added' / 'est ajoutée').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a taxpayer who is a member of a partnership at the end of a fiscal period.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 127(30) and names unencoded ss. 127(28) and (35) as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures partnership membership at the end of the fiscal period.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals in s. 127(30).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "mul(share, excess(a30, b30)) accurately captures the partner's share of the floored excess.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 127(30).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Referenced ss. 127(8), (28), and (35) are not encoded in this block.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-34",
+      "provision": "127(34)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on non-partnership purchaser, s. 127(33) acquisition, non-arm's-length original user, 10-preceding-year/fiscal-period window, and the lesser of (c) and (d)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory addition to purchaser's tax payable ('there shall be added' / 'doit être ajouté').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a non-partnership purchaser converting or disposing of property acquired from a non-arm's-length original user.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes paragraphs (a) through (d) and names s. 127(33) as an unencoded gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits paragraph (a) (property acquired in circumstances described in s. 127(33) or incorporating such property) and the 'without having previously converted to commercial use' restriction on dispositions.",
+          "anchor": "that was acquired by the purchaser in circumstances described in subsection (33) or that is another property that incorporates a property acquired in such circumstances"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the 10-preceding-taxation-years-or-fiscal-periods lookback in paragraph (b).",
+          "anchor": "in any of the original user’s 10 preceding taxation years or fiscal periods"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(c34, d34) accurately states the closing lesser-of computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 127(34).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127-9-ITC (ss. 127(8) and 127(33) are unencoded).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-1",
+      "provision": "127.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the s. 149 exclusion, excluded return types in (a), prescribed form filing in (a)/(b), and the deemed payment on balance-due day equal to the lesser of RITC and the designated amount."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule carried as 'definition' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a non-s. 149 taxpayer who files the required form.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all elements of s. 127.1(1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory carve-out in paragraph (a) excluding returns filed under s. 70(2), s. 104(23), para. 128(2)(f), or s. 150(4) (docs/rule-shape.md requires carve-outs written in the provision's text to be carried in conditions).",
+          "anchor": "other than a return of income filed under subsection 70(2) or 104(23), paragraph 128(2)(f) or subsection 150(4)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals in s. 127.1(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(ritc, desig) matches 'equal to the lesser of (c) ... and (d)' / 'égale à ... ou, s’il est inférieur'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures the deeming edge with exact verbatim words and targetEncoded = false.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links ITA-127.1-2-RITC but omits ITA-127.1-2-01, which defines 'refundable investment tax credit' for non-qualifying CCPCs and ECPCs (error pattern 17).",
+          "anchor": "(c) the taxpayer’s refundable investment tax credit for the year"
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-EC",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on 'at any time in the year', direct or indirect control by s. 149 exempt persons, provincial Crown/municipality/public authority, or any combination thereof, and paragraph (b) relation to any person in (a)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 127.1(2).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately and completely states the definition.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definitional prongs are carried in statement consistently with other pure definitions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals in this definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational status definition; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block encoded definitions are used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-QC",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on CCPC status in the year, prior-year taxable income combined with associated corporations' taxable income (before specified future tax consequences), and the '<=' comparator ('does not exceed' / 'ne dépasse pas') against the qualifying income limit, if any."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 127.1(2).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the definition, names CCPC (s. 125(7)) and association (s. 256) as unencoded gaps, and notes s. 127.1(4).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures CCPC status and the qualifying income limit test.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals in this definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational status test; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127.1-2-QIL.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-QIL",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('if $15 million is greater than or equal to the amount') and FR ('si la somme ... est égale ou inférieure à 15 000 000 $') are mathematically identical, and match on $500,000, $60M, $15M, and the lesser-of grind."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 127.1(2).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the formula, both branches of A, and the 1/120 simplification.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the <= $15M nil condition on A.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records $500,000, $60,000,000, and $15,000,000.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "rate(1/120, sub(60000000, lesser(60000000, excess(tcap, 15000000)))) is algebraically identical to $500,000 × [($60M − A) ÷ $60M] across all values of tcap.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block encoded definitions are consumed (ss. 181.2/181.3 are external).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-RITC",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match substantively on eligible taxpayers, 40% of floored excess ((d)-(e) in EN; (a)-(b) in FR), plus for a non-excluded qualifying corporation the floored excess ((f)-(g) in EN; (c)-(d) in FR); paragraph lettering differs purely structurally."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 127.1(2).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Describes paragraphs (e)(i) and (g)(i) as 'prior subsection 127(5) deductions', wrongly dropping current-year s. 127(5) deductions ('for the year') and omitting the critical anti-circularity carve-out '(other than an amount deemed by subsection 127.1(3) to be so deducted for the year)'.",
+          "anchor": "the portion of the total of all amounts deducted under subsection 127(5) for the year or a preceding taxation year (other than an amount deemed by subsection 127.1(3) to be so deducted for the year)"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory carve-outs in paragraphs (e)(i) and (g)(i) excluding amounts deemed deducted by s. 127.1(3) (and the carve-outs in (d)).",
+          "anchor": "(other than an amount deemed by subsection 127.1(3) to be so deducted for the year)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 40% (40/100).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(rate(40/100, excess(d, e)), excess(f, g)) accurately encodes both floored branches with the second branch zero when the taxpayer is not a non-excluded qualifying corporation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-127.1-3, an in-block definition-kind rule explicitly invoked in paragraphs (e)(i) and (g)(i) (error pattern 17).",
+          "anchor": "(other than an amount deemed by subsection 127.1(3) to be so deducted for the year)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-01",
+      "provision": "127.1(2.01)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Direct substantive contradiction in variable A(a): EN covers 'qualified expenditures (other than expenditures of a current nature)' (capital expenditures at 40%), whereas C(a) covers '(other than expenditures of a capital nature)' (current expenditures at 100%). FR states '(sauf une dépense en capital)' in BOTH A(a) and C(a), excluding capital expenditures entirely (0%) and double-counting current expenditures at 140%. Under R. v. Daoust there is no shared meaning between these exact opposites; requires escalation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation rule fixing RITC for non-qualifying CCPCs and ECPCs, carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a CCPC or ECPC that is neither a qualifying corporation nor an excluded corporation.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Describes B(a) and D(a) as 'prior subsection 127(5) deductions', wrongly dropping current-year s. 127(5) deductions ('for the year') and omitting the carve-out '(other than an amount deemed by subsection (3) to have been so deducted for the year)'. Also silently follows the EN text of A(a) without noting the direct EN/FR contradiction.",
+          "anchor": "the portion of the total of all amounts deducted by the taxpayer under subsection 127(5) for the year or a preceding taxation year (other than an amount deemed by subsection (3) to have been so deducted for the year)"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory carve-out in B(a) and D(a) excluding amounts deemed deducted by s. 127.1(3).",
+          "anchor": "(other than an amount deemed by subsection (3) to have been so deducted for the year)"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "Labels 40% as '40% of (A − B), the capital-expenditure branch', which holds only under the EN version and contradicts the enacted FR text of A(a) ('sauf une dépense en capital').",
+          "anchor": "au titre d’une dépense admissible (sauf une dépense en capital)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(rate(40/100, sub(a, b)), sub(c, d)) matches (40% × (A − B)) + (C − D) as written in both EN and FR with no floor words.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Applies to a taxpayer class disjoint from s. 127.1(2) ('not a qualifying corporation') and contains no override or deeming words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-127-9-ECPC (expressly used in the chapeau), ITA-127.1-3 (expressly used in B(a) and D(a)), and ITA-127-9-ITC (referenced throughout A-D) (error pattern 17).",
+          "anchor": "a Canadian-controlled private corporation or an eligible Canadian public corporation"
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-1",
+      "provision": "127.1(2.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('The definitions in subsection 127(9) apply to this section.') and FR ('Les définitions figurant au paragraphe 127(9) s’appliquent au présent article.') are exact equivalents."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition-scope rule carried as 'definition' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exact restatement of s. 127.1(2.1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional application rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational scope rule; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all 10 encoded s. 127(9) definition rules.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-2",
+      "provision": "127.1(2.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on association solely via s. 256(1.2)(a), common share issuance, a non-common shareholder on either side, and direct non-association (without a deeming verb in either language) for calculating the qualified-expenditure portion of RITC."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Non-association status rule carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a particular CCPC.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 127.1(2.2), notes the contrast with s. 127(10.22)'s deeming verb, and notes the s. 127.1(2.3) gate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the s. 256(1.2)(a) condition, common and non-common shareholder requirements, qualified-expenditure RITC scope, and s. 127.1(2.3) gate.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative threshold amounts in s. 127.1(2.2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational status rule; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Overrides is empty because the text omits a deeming verb, yet directing that associated corporations are 'not associated' substantively displaces s. 256(1.2)(a) for RITC calculation (cf. error pattern 18).",
+          "anchor": "the particular corporation is not associated with the other corporation for the purpose of calculating that portion of the particular corporation’s refundable investment tax credit that is in respect of qualified expenditures."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links ITA-127-9-QE and ITA-127.1-2-RITC, but omits ITA-127.1-2-01, which also defines RITC for CCPCs.",
+          "anchor": "the particular corporation’s refundable investment tax credit that is in respect of qualified expenditures"
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-3",
+      "provision": "127.1(2.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on Ministerial satisfaction as a gate on s. 127.1(2.2) requiring (a) no other association under the Act and (b) that the existence of one or more non-common shareholders ('ou inversement') is not for the purpose of satisfying s. 127.1(2.2) or s. 127(10.22)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly encoded as 'applicationGate' per error pattern 13.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the Minister whose satisfaction gates s. 127.1(2.2).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Misstates paragraph (b) as 'the cross-shareholding described in subsection (2.2) is not for the purpose of satisfying...', whereas the statute tests the existence of the non-common shareholder(s) (one or more shareholders of one corporation who is not a shareholder of the other) — the opposite of cross-shareholding.",
+          "anchor": "the existence of one or more shareholders of the particular corporation who is not a shareholder of the other corporation, or the existence of one or more shareholders of the other corporation who is not a shareholder of the particular corporation, is not for the purpose of satisfying the requirements of subsection (2.2) or 127(10.22)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Repeats the same misstatement in the second condition ('the cross-shareholding is not for the purpose of satisfying...'), inverting the statutory test on non-common shareholders.",
+          "anchor": "the existence of one or more shareholders of the particular corporation who is not a shareholder of the other corporation, or the existence of one or more shareholders of the other corporation who is not a shareholder of the particular corporation, is not for the purpose of satisfying the requirements of subsection (2.2) or 127(10.22)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative threshold amounts in s. 127.1(2.3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational application gate; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the subjectTo edge targeting 127.1(2.2) with targetEncoded = true and exact verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links ITA-127.1-2-2 but omits ITA-127-10-22, an in-block definition-kind rule explicitly cited in paragraph (b) (error pattern 17).",
+          "anchor": "is not for the purpose of satisfying the requirements of subsection (2.2) or 127(10.22)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-3",
+      "provision": "127.1(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on deeming the amount deemed paid under s. 127.1(1) to have been deducted under s. 127(5) for the year for the purposes of the Act."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule carried as 'definition' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a taxpayer with an amount deemed paid under s. 127.1(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exact restatement of s. 127.1(3).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational deeming rule; null formula is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures the deeming edge with exact verbatim words and targetEncoded = false.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-127.1-1 (s. 127(5) is permission-kind, not definition-kind).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-4",
+      "provision": "127.1(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on scope ('definition of qualifying corporation in subsection (2)' / 'définition de société admissible au paragraphe (2)'), the < 51 weeks short-year threshold, and the 365 / days gross-up ratio."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation rule for the definition 'qualifying corporation', carried as 'definition'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a CCPC with a short taxation year.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 127.1(4) and explicitly records why variable-denominator division stays in prose.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the < 51 weeks threshold and the 'qualifying corporation' scope.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 51 weeks and 365.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null formula is properly justified because CaLaw.Rules.Expr has no division by a variable.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 127.1(4).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Includes surplus link ITA-127.1-2-QIL (error pattern 19, likely induced by the non-enacted marginal note 'Qualifying income limit determined in certain cases', error pattern 10). Enacted s. 127.1(4) applies solely to the definition 'qualifying corporation' and grosses up taxable income, not the qualifying income limit.",
+          "anchor": "For the purpose of the definition of qualifying corporation in subsection (2)"
+        }
+      }
+    }
+  ]
+}

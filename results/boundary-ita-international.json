@@ -1,0 +1,77 @@
+{
+ "rules": {
+  "ITA-212-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-212-2": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-212-5": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-212-5-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-212.1-1-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-218.3-2": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-91-4": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-91-5": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-113-1-A1": {
+   "cases": 18,
+   "comparators": [
+    {
+     "path": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "op": "sub",
+     "value": "1/2",
+     "flip_discriminated": false,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "ITA-113-1-B": {
+   "cases": 13,
+   "comparators": [
+    {
+     "path": [
+      0,
+      1
+     ],
+     "op": "sub",
+     "value": "1",
+     "flip_discriminated": false,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "ITA-113-1-C": {
+   "cases": 2,
+   "comparators": []
+  }
+ },
+ "theorems": 49
+}

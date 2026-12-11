@@ -1,0 +1,2106 @@
+{
+ "run": {
+  "role": "lawyer agent, independent verification run (judge only; no drafting, no fixes)",
+  "layer": "second-reading",
+  "layerNote": "The registry does not record which model family drafted this block, so this run cannot be shown to be cross-family and is labelled second-reading. If the drafter was not an Anthropic model, the run is a cross-family judging.",
+  "modelFamily": "Anthropic",
+  "model": "anthropic/claude-fable-5-2",
+  "via": "Claude Code (Claude Agent SDK), single agent, one sitting",
+  "date": "2026-12-09",
+  "block": "pilot-cc",
+  "statementHash": "stmt-6334193b",
+  "repoCommit": "fb9d8ec",
+  "sourceVersion": "Criminal Code (C-46) as consolidated to 2026-07-18 (lims:pit-date 2026-07-18, lims:current-date 2026-07-21, English and French), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16). The block's registry entry records no source version; the pin is this run's, and the block's 32 quotes and 14 edge-word strings all verify as verbatim substrings of this text.",
+  "packet": "Assembled mechanically for this run from src-data/laws-lois-xml: the 32 rule records (results/f6-rules.json, C-46); the full English and French text of ss. 8, 9, 19, 21, 22, 25, 34, 46, 47, 235, 264, 380, 718 and of the three s. 2 definitions; the s. 2 definitions of every s. 2 term appearing in those provisions, in both languages; the Part-level definition sections 214, 379 and 716 (no term of theirs is used); each rule's edges and the rules they point to; docs/error-patterns.md. No golden cases exist for this block and no case extracts were in the packet.",
+  "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each judged against the full provision text in English and French. The pilot record has no amounts, formula or defLinks field; those three were judged against what docs/rule-shape.md and docs/lawyer-agent.md require of a prose rule.",
+  "blindness": "No earlier run is recorded for this block. The pilot's published summary (results/f6-summary.json: counts and defect classes of its sampled second reading) was read before judging; no raw verdicts of any earlier reading were read."
+ },
+ "mechanicalPrePass": {
+  "layer0": {
+   "status": "clean, with one staleness note",
+   "output": [
+    "python3 tools/rules_pilot.py -> C-46: 32 rules, 14 override edges, rendered CriminalCode.lean / all quote, override-words and section checks pass",
+    "lake build CaLaw -> Build completed successfully (10 jobs).",
+    "lake env lean Rules/CriminalCode.lean -> exit 0, no output (committed slice, and the slice as re-rendered today)",
+    "grep -rnE '\\bsorry\\b|native_decide' CaLaw Rules --include='*.lean' -> no match",
+    "python3 tools/check_golden.py --committed-only -> GOLDEN CHECK PASSED (committed-only)",
+    "python3 tools/check_counts.py -> COUNTS CHECK PASSED"
+   ],
+   "stalenessNote": "The committed Rules/CriminalCode.lean is not what tools/rules_pilot.py renders today. The rule data is identical; the sectionLabels list differs: the committed file carries 7 combined labels ('157 and 158', '594 to 596', '614 to 619', '636 and 637', '668 and 669', '672.65 and 672.66', '796 and 797', 1,696 labels) where a fresh render carries the 19 split labels (1,708 labels). The committed Rules/IncomeTaxAct.lean likewise carries a stray label '“85' that a fresh render does not. The slices predate the generator's label-splitting fix and were not re-rendered. No slice section is affected and the kernel theorems pass on both forms. The re-rendered files were not kept in this change."
+  },
+  "layer1": {
+   "status": "no artifact of record for this block; an exploratory run raised 1 item",
+   "detail": "The block has no accounting vars file and its registry entry records no accounting run. tools/accounting.py was run over a scratch copy of the 32 rules (empty formula, amounts and defLinks fields added so the tool would load them): 'CC-380-11 [defLinks/D1] defined term 'indictment' is used in the provision text but its definition (CC-2-IND) is not linked' / 'accounting: 32 rules, 1 unaccounted items'. The item is returned as raised under CC-380-11 defLinks and not re-decided. Trigger accounting raised nothing. tools/comparators.py and tools/boundary.py apply only to typed formulas; the block has none.",
+   "decisionToProceed": "docs/lawyer-agent.md step 2 says to stop on unaccounted items; docs/judge-prompt.md step 3 says to include them as accounting-layer findings and judge. The one item comes from a field the pilot record does not have at all, on a block with no Layer 1 of record, so this run followed the judge prompt and judged. A reader who holds to step 2 should treat everything below as provisional on that item."
+  },
+  "layer2": {
+   "status": "no artifact for this block",
+   "detail": "No golden fact pattern touches a pilot-cc rule; the golden corpus that passes is the structural layer's. The block has no formulas, so there are no formula boundaries; the only numeric thresholds are the s. 380 value tiers, evaluated by hand at the boundary in the amounts verdicts."
+  }
+ },
+ "totals": {
+  "rulesJudged": 32,
+  "rulesTotal": 32,
+  "fieldsJudged": 256,
+  "ok": 231,
+  "wrong": 3,
+  "missing": 17,
+  "contestable": 5,
+  "rawFieldNonOkRatePercent": 9.8,
+  "rulesWithAnyNonOkField": 21,
+  "rulesWithNonOkFieldOtherThanDefLinks": 10,
+  "rulesWithNonOkFieldOtherThanDefLinksList": [
+   "CC-8-3",
+   "CC-9",
+   "CC-21-2",
+   "CC-22-1",
+   "CC-22-3",
+   "CC-25-3",
+   "CC-34-3",
+   "CC-46-2",
+   "CC-46-3",
+   "CC-47-3"
+  ],
+  "byField": {
+   "kind": {
+    "ok": 30,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 2
+   },
+   "actor": {
+    "ok": 31,
+    "wrong": 1,
+    "missing": 0,
+    "contestable": 0
+   },
+   "statement": {
+    "ok": 28,
+    "wrong": 2,
+    "missing": 0,
+    "contestable": 2
+   },
+   "conditions": {
+    "ok": 31,
+    "wrong": 0,
+    "missing": 1,
+    "contestable": 0
+   },
+   "amounts": {
+    "ok": 32,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 0
+   },
+   "formula": {
+    "ok": 32,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 0
+   },
+   "overrides": {
+    "ok": 30,
+    "wrong": 0,
+    "missing": 1,
+    "contestable": 1
+   },
+   "defLinks": {
+    "ok": 17,
+    "wrong": 0,
+    "missing": 15,
+    "contestable": 0
+   }
+  },
+  "byClass": [
+   {
+    "field": "actor",
+    "verdict": "wrong",
+    "class": "actor not updated when the kind was corrected",
+    "count": 1
+   },
+   {
+    "field": "conditions",
+    "verdict": "missing",
+    "class": "missing main condition",
+    "count": 1
+   },
+   {
+    "field": "defLinks",
+    "verdict": "missing",
+    "class": "accounting layer D1",
+    "count": 1
+   },
+   {
+    "field": "defLinks",
+    "verdict": "missing",
+    "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)",
+    "count": 12
+   },
+   {
+    "field": "defLinks",
+    "verdict": "missing",
+    "class": "dropped definition link, target encoded in the slice (pattern 17)",
+    "count": 2
+   },
+   {
+    "field": "kind",
+    "verdict": "contestable",
+    "class": "kind taxonomy: negative application gate carried as prohibition (pattern 13)",
+    "count": 1
+   },
+   {
+    "field": "kind",
+    "verdict": "contestable",
+    "class": "kind taxonomy: two structurally identical continuation provisions carried under different kinds",
+    "count": 1
+   },
+   {
+    "field": "overrides",
+    "verdict": "contestable",
+    "class": "override kind: concessive clause carried as a notwithstanding edge",
+    "count": 1
+   },
+   {
+    "field": "overrides",
+    "verdict": "missing",
+    "class": "missing override edge (pattern 18)",
+    "count": 1
+   },
+   {
+    "field": "statement",
+    "verdict": "contestable",
+    "class": "bilingual divergence, shared meaning contestable",
+    "count": 2
+   },
+   {
+    "field": "statement",
+    "verdict": "wrong",
+    "class": "omitted operative limit; omitted operative branch",
+    "count": 1
+   },
+   {
+    "field": "statement",
+    "verdict": "wrong",
+    "class": "over-compressed paraphrase (source qualifier dropped)",
+    "count": 1
+   }
+  ],
+  "anchorsVerified": 41,
+  "anchorCheck": "Every anchor and every escalation basis was checked as a verbatim substring of the section's official XML text in the stated language (marginal and historical notes removed, whitespace collapsed)."
+ },
+ "blockFindings": [
+  {
+   "id": "B1",
+   "title": "The registry entry does not show what 'done' requires",
+   "detail": "docs/lawyer-agent.md: a block may be marked done when Layers 0 to 3 are recorded clean and Layer 4 is recorded or waived with a stated reason. pilot-cc is 'done' with an empty verifications array, no source version, no accounting record and no golden record. The pilot's second reading is published in results/f6-summary.json but not in the registry, and it sampled 10 of the block's 32 rules on 4 fields (results/f6-sample.csv), so 22 rules had no recorded second reading before this run."
+  },
+  {
+   "id": "B2",
+   "title": "The definition closure is neither encoded nor named",
+   "detail": "The pilot record has no defLinks field and the block names no definition gaps, where docs/rule-shape.md asks that definitions a block uses but does not encode be named. 15 rules carry a defLinks 'missing' verdict: 3 where the target definition is already a rule in the slice (CC-22-1 to CC-22-3, CC-264-1 to CC-264-6, CC-380-11 to CC-2-IND, the last as raised by the accounting layer) and 12 where a s. 2 definition is used but unencoded. s. 2 terms used and unencoded: Act, bodily harm, Canadian Forces, count, justice, military, offender, peace officer, property, provincial court judge, public officer, railway equipment, testamentary instrument, valuable security, victim. One block-level gap list would answer the 12; they are one class, not 12 independent errors."
+  },
+  {
+   "id": "B3",
+   "title": "Gap call: 'every one', 'person' and similar expressions",
+   "detail": "s. 2: 'every one, person and owner, and similar expressions, include Her Majesty and an organization'. Nearly every rule in the block turns on one of these expressions. Recorded once here rather than as a defLinks verdict on each rule; it extends who the rules reach and is neither encoded nor named."
+  },
+  {
+   "id": "B4",
+   "title": "Gap call: provisions inside the 14 sections that are not encoded and not named",
+   "detail": "The registry scope reads '14 sections'. Not encoded, and not named by any statement: ss. 22(2), 25(2), 46(4), 47(2), 47(4), 235(2), 264(4), 264(5), 380(2). Named or summarised by a statement: s. 34(2) (CC-34-1), s. 264(2) (CC-264-1), s. 718(a) to (f) (CC-718), s. 46(2)(b) to (e) (CC-46-2, with the defects recorded there). Consequences inside the slice: treason (CC-46-2) has no penalty rule though high treason has one (s. 47(2) is the missing provision), and the life sentences of CC-47-1 and CC-235-1 are not marked as minimum punishments (ss. 47(4), 235(2))."
+  },
+  {
+   "id": "B5",
+   "title": "Irrelevance clauses are treated two ways",
+   "detail": "One concessive clause is an override edge (CC-22-1); three 'whether or not' clauses of the same function are dropped from their statements with no edge (CC-46-1, CC-380-1 twice). See the CC-22-1 overrides verdict."
+  },
+  {
+   "id": "B6",
+   "title": "Layer 0 staleness",
+   "detail": "See mechanicalPrePass.layer0.stalenessNote."
+  }
+ ],
+ "againstPriorRuns": {
+  "registryRuns": "none recorded for this block",
+  "pilotSampledSecondReading": "results/f6-summary.json reports 20 of 20 agreement after its fix cycle on a 20-rule sample, 10 of them Criminal Code rules, over kind, statement, conditions and overrides. This run disagrees with that result on 3 of those 40 Criminal Code fields: CC-9 statement (wrong here), CC-25-3 overrides (missing here), CC-34-3 kind (contestable here). The CC-46-3 actor defect is on a sampled rule but in a field that reading did not judge. All other non-ok verdicts outside defLinks are on rules the sample did not include (CC-8-3, CC-21-2, CC-22-1, CC-22-3, CC-46-2, CC-47-3)."
+ },
+ "notChecked": [
+  "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+  "guidance divergence: no guidance was in the packet and none was used",
+  "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+  "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+ ],
+ "perRule": {
+  "CC-2-MD": {
+   "rule": "CC-2-MD",
+   "provision": "2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (EN 'a disease of the mind'; FR 'Toute maladie mentale').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-2-MV": {
+   "rule": "CC-2-MV",
+   "provision": "2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The definition turns on 'railway equipment', itself a defined term of s. 2; the block neither encodes that definition nor names it as a gap.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "but does not include railway equipment"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree (FR 'À l’exception du matériel ferroviaire').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-2-IND": {
+   "rule": "CC-2-IND",
+   "provision": "2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "Paragraph (a) uses 'count', a defined term of s. 2; no definition rule, no link, no named gap.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "information or a count therein"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree in substance (EN 'includes'; FR 'Sont assimilés à un acte d’accusation'; FR (c) 'tout procès-verbal ou dossier' for 'any record').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-8-1": {
+   "rule": "CC-8-1",
+   "provision": "8(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Operative-phrase accounting: the extent limit 'in so far as they are inconsistent with' is carried by the three exception edges and the statement, not by conditions; accepted as carried."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Each edge sits on the provision that contains its words and points the way the words point; no further override words in the provision."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (FR 'en tant qu’elles sont incompatibles avec').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-8-2": {
+   "rule": "CC-8-2",
+   "provision": "8(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the date April 1, 1955 is carried in the statement."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Each edge sits on the provision that contains its words and points the way the words point; no further override words in the provision."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree in substance (EN four verbs 'altered, varied, modified or affected'; FR three, 'changé, modifié ou atteint').",
+   "gapCalls": [
+    {
+     "missing": "The meaning of 'province' in 'in force in a province' (whether it reaches the territories) is not fixed by any text in the packet.",
+     "whereItLives": "Outside the Criminal Code text carried in the packet (general interpretation legislation); not consulted.",
+     "limits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-8-3": {
+   "rule": "CC-8-3",
+   "provision": "8(3)",
+   "fields": {
+    "kind": {
+     "verdict": "contestable",
+     "reason": "The block carries s. 8(2), whose operative words are 'continues in force', as a definition under the scope convention, and carries s. 8(3), whose operative words are the same continuation, as a permission. Reading A: permission, because the continued rules are justifications, excuses and defences. Reading B: the same kind as s. 8(2), because the provision continues a body of law and permits no act itself.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "continues in force and applies in respect of proceedings for an offence"
+      },
+      {
+       "lang": "en",
+       "quote": "continues in force in the province"
+      }
+     ],
+     "class": "kind taxonomy: two structurally identical continuation provisions carried under different kinds"
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Follows from the kind call; if the kind moves to the s. 8(2) convention the actor becomes 'the Act'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Each edge sits on the provision that contains its words and points the way the words point; no further override words in the provision."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (FR 'demeurent en vigueur et s’appliquent').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-9": {
+   "rule": "CC-9",
+   "provision": "9",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "wrong",
+     "reason": "Paragraph (c) is paraphrased as 'an offence under a law in force in a province, territory or place'. The text limits the class to offences under 'an Act or ordinance'; 'a law' is wider than the source's words. Low severity; same class as the pilot's recorded ITA-241-3 over-compression.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "of an offence under an Act or ordinance in force in any province, territory or place"
+      }
+     ],
+     "class": "over-compressed paraphrase (source qualifier dropped)"
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the date April 1, 1955 is carried in the statement and in the saving edge's words."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Each edge sits on the provision that contains its words and points the way the words point; no further override words in the provision."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The notwithstanding clause reaches 'any other Act', and 'Act' is a defined term of s. 2 (it includes provincial Acts and pre-Confederation Acts or ordinances), which fixes the reach of the override; the saving uses 'justice' and 'provincial court judge', both defined in s. 2. None is encoded, linked, or named as a gap.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "Notwithstanding anything in this Act or any other Act"
+      },
+      {
+       "lang": "en",
+       "quote": "a court, judge, justice or provincial court judge had"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree (FR 'Nonobstant toute autre disposition de la présente loi ou de quelque autre loi').",
+   "gapCalls": [
+    {
+     "missing": "Section 730 (discharge), which the prohibition names.",
+     "whereItLives": "Criminal Code s. 730, outside the slice and outside the packet.",
+     "limits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-19": {
+   "rule": "CC-19",
+   "provision": "19",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The provision denies an excuse; none of the seven kinds fits exactly and the statement records the strain in words ('the prohibition is on relying on that excuse'). Accepted under the typology as it stands."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (FR 'n’excuse pas la perpétration de l’infraction').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-21-1": {
+   "rule": "CC-21-1",
+   "provision": "21(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree in substance (FR (c) 'encourage' for 'abets').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-21-2": {
+   "rule": "CC-21-2",
+   "provision": "21(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions list the common intention and the knowledge limb, but not the triggering event: that one of them, in carrying out the common purpose, commits an offence. The statement carries it only obliquely. The block lists the parallel trigger as a condition in CC-22-1, and the pilot's own second reading held CC-34-3's conditions incomplete without its trigger.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "any one of them, in carrying out the common purpose, commits an offence"
+      }
+     ],
+     "class": "missing main condition"
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (FR 'l’une d’entre elles commet une infraction en réalisant cette fin commune').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-22-1": {
+   "rule": "CC-22-1",
+   "provision": "22(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "contestable",
+     "reason": "The edge treats a concessive clause about facts as an override. Reading A: every 'notwithstanding' is a trigger and gets an edge (the edge note says it overrides a fact, not a provision). Reading B: an override edge needs an overridden norm; this clause only says a factual difference does not matter, which the French text confirms with 'même si' where it uses 'Nonobstant' for true overrides (ss. 9, 46(3)). On reading B the clause belongs in the statement, where it already is, and the block's edge count is overstated by one. The block drops three comparable 'whether or not' clauses (ss. 46(1)(c), 380(1)) with no edge.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "notwithstanding that the offence was committed in a way different from that which was counselled"
+      },
+      {
+       "lang": "fr",
+       "quote": "même si l’infraction a été commise d’une manière différente de celle qui avait été conseillée"
+      }
+     ],
+     "class": "override kind: concessive clause carried as a notwithstanding edge"
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The rule turns on 'counsels'; s. 22(3) fixes what counsel includes 'For the purposes of this Act' and is encoded in the slice as CC-22-3. No link.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "Where a person counsels another person to be a party to an offence"
+      },
+      {
+       "lang": "en",
+       "quote": "For the purposes of this Act, counsel includes procure, solicit or incite."
+      }
+     ],
+     "class": "dropped definition link, target encoded in the slice (pattern 17)"
+    }
+   },
+   "bilingual": "versions agree on the rule; the FR renders the EN 'notwithstanding that' as 'même si' (see overrides).",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-22-3": {
+   "rule": "CC-22-3",
+   "provision": "22(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "contestable",
+     "reason": "The statement follows the English: an open definition ('includes') with three verbs. The French is closed in form ('s’entend de'), names two verbs, and defines the noun as well as the verb. Whether the shared meaning is the open English list or the closed French one is not settled by the packet.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "counsel includes procure, solicit or incite"
+      },
+      {
+       "lang": "fr",
+       "quote": "conseiller s’entend d’amener et d’inciter, et conseil s’entend de l’encouragement visant à amener ou à inciter"
+      }
+     ],
+     "class": "bilingual divergence, shared meaning contestable"
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions diverge; shared meaning contestable; escalated.",
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "Is the s. 22(3) definition of counsel open (as encoded) or closed?",
+     "readingA": {
+      "reading": "Open: counsel includes, without being limited to, procuring, soliciting and inciting.",
+      "basis": "EN: 'counsel includes procure, solicit or incite'"
+     },
+     "readingB": {
+      "reading": "Closed: counselling means bringing about and inciting, and the noun means encouragement aimed at those.",
+      "basis": "FR: 'conseiller s’entend d’amener et d’inciter, et conseil s’entend de l’encouragement visant à amener ou à inciter'"
+     },
+     "turnsOn": "Whether conduct outside the listed verbs can be counselling for ss. 22(1) and 22(2)."
+    }
+   ],
+   "guidanceNotes": [],
+   "notes": [
+    "Contrary-intention check: s. 2 separately defines the noun 'counsel' (a barrister or solicitor). The two senses do not collide inside this rule; a future defLinks field must not resolve the s. 22(1) verb to the s. 2 noun."
+   ],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-25-1": {
+   "rule": "CC-25-1",
+   "provision": "25(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "Paragraphs (b) and (c) use 'peace officer' and 'public officer', both defined in s. 2; the reach of the justification depends on them. Not encoded, linked, or named.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "as a peace officer or public officer"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree (FR 's’il agit en s’appuyant sur des motifs raisonnables').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-25-3": {
+   "rule": "CC-25-3",
+   "provision": "25(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "missing",
+     "reason": "The two subjectTo edges are right in words and direction. Missing: the edge from s. 25(3) to s. 25(1). The words that take lethal force out of the s. 25(1) justification sit in s. 25(3) and name subsection (1); s. 25(1) is encoded (CC-25-1), so the edge would resolve. The block draws exactly this edge for the parallel carve-out in s. 34(3) (CC-34-3, exception to 34(1)). As encoded, nothing machine-followable connects CC-25-1 to its own limit.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "a person is not justified for the purposes of subsection (1) in using force that is intended or is likely to cause death or grievous bodily harm"
+      }
+     ],
+     "class": "missing override edge (pattern 18)"
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "'grievous bodily harm' builds on 'bodily harm', a defined term of s. 2. Not encoded, linked, or named.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "likely to cause death or grievous bodily harm"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree (FR 'Sous réserve des paragraphes (4) et (5)'; 'à moins qu’elle n’estime, pour des motifs raisonnables').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-25-4": {
+   "rule": "CC-25-4",
+   "provision": "25(4)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "Uses 'peace officer' and 'bodily harm' (s. 2). Not encoded, linked, or named.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "A peace officer, and every person lawfully assisting the peace officer"
+      },
+      {
+       "lang": "en",
+       "quote": "from imminent or future death or grievous bodily harm"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree (FR 'si les conditions suivantes sont réunies'; five paragraphs match).",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-25-5": {
+   "rule": "CC-25-5",
+   "provision": "25(5)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Operative-phrase accounting: the phrase fixing what a penitentiary is, by reference to another Act, is carried by the quote only; judged under defLinks, once."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The provision fixes 'penitentiary' by cross-reference to another Act; the statement and conditions drop the reference and no gap is named. It also uses 'peace officer' and 'bodily harm' (s. 2).",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "a penitentiary within the meaning of subsection 2(1) of the Corrections and Conditional Release Act"
+      },
+      {
+       "lang": "en",
+       "quote": "poses a threat of death or grievous bodily harm"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree in substance (EN 'is escaping'; FR 'tente de s’évader'; EN 'any of the inmates of the penitentiary'; FR 'ce détenu ou tout autre détenu').",
+   "gapCalls": [
+    {
+     "missing": "The definition of penitentiary.",
+     "whereItLives": "Corrections and Conditional Release Act, s. 2(1); another Act, not in the packet.",
+     "limits": [
+      "statement",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-34-1": {
+   "rule": "CC-34-1",
+   "provision": "34(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree in substance (EN (c) 'the act committed is reasonable'; FR 'agit de façon raisonnable').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-34-3": {
+   "rule": "CC-34-3",
+   "provision": "34(3)",
+   "fields": {
+    "kind": {
+     "verdict": "contestable",
+     "reason": "The provision's text fixes when another provision applies. docs/error-patterns.md pattern 13 and docs/rule-shape.md direct that such a provision is a gate, carried as a definition of the gated rule's reach with the strain recorded, until a gate kind exists. Reading A (as encoded): prohibition, since the effect is to deny the defence. Reading B: definition of the reach of s. 34(1) under the gate convention, as the block's sister slice does for ITA s. 245(4). The exception edge itself is right on either reading.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "Subsection (1) does not apply if"
+      }
+     ],
+     "class": "kind taxonomy: negative application gate carried as prohibition (pattern 13)"
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Each edge sits on the provision that contains its words and points the way the words point; no further override words in the provision."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (FR 'Le paragraphe (1) ne s’applique pas si').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-46-1": {
+   "rule": "CC-46-1",
+   "provision": "46(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Operative-phrase accounting: the closing clause of paragraph (c), 'whether or not a state of war exists', is dropped from the statement; it removes a limit the statement does not suggest, so the meaning is unchanged. Noted, not counted."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "Uses 'bodily harm' and 'Canadian Forces', both defined in s. 2. Not encoded, linked, or named.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "does her any bodily harm tending to death or destruction"
+      },
+      {
+       "lang": "en",
+       "quote": "any armed forces against whom Canadian Forces are engaged in hostilities"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-46-2": {
+   "rule": "CC-46-2",
+   "provision": "46(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "wrong",
+     "reason": "The statement says it summarises paragraphs (b) to (e). Two operative parts are lost. (1) Paragraph (b) is given as passing military or scientific information to a foreign agent without lawful authority; the knowledge and prejudice limit that confines the offence is dropped and no condition carries it. (2) Paragraph (e)'s conspiracy branch is dropped: the statement's conspiracy limb reaches only high treason and the force offence.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "that he knows or ought to know may be used by that state for a purpose prejudicial to the safety or defence of Canada"
+      },
+      {
+       "lang": "en",
+       "quote": "conspires with any person to do anything mentioned in paragraph (b)"
+      }
+     ],
+     "class": "omitted operative limit; omitted operative branch"
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The in-Canada condition is right. The dropped paragraph (b) limit is counted once, under statement."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "Paragraph (b) uses 'military', which s. 2 directs be construed as relating to the Canadian Forces; that fixes what information the offence covers. Not encoded, linked, or named.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "military or scientific information"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree (FR (b) 'un agent d’un État étranger' for 'an agent of a state other than Canada').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-46-3": {
+   "rule": "CC-46-3",
+   "provision": "46(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The actor is 'the Act', the convention for definition rules. The rule is a prohibition (its own statement records the move from definition in the fix cycle), and the persons who bear it are named in the text. CC-46-1 and CC-46-2, the same operative kind, carry 'every one'. A fix-cycle residue.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "a Canadian citizen or a person who owes allegiance to Her Majesty in right of Canada"
+      }
+     ],
+     "class": "actor not updated when the kind was corrected"
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Each edge sits on the provision that contains its words and points the way the words point; no further override words in the provision."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (FR 'Nonobstant les paragraphes (1) ou (2)'; 'se trouvant au Canada ou à l’étranger').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-47-1": {
+   "rule": "CC-47-1",
+   "provision": "47(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: imprisonment for life is carried in the statement."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree.",
+   "gapCalls": [
+    {
+     "missing": "Section 47(4), which makes the life sentence of s. 47(1) a minimum punishment for the purposes of Part XXIII, is in the slice's section but is not encoded and not named.",
+     "whereItLives": "Criminal Code s. 47(4) (in the packet); Part XXIII (outside it).",
+     "limits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-47-3": {
+   "rule": "CC-47-3",
+   "provision": "47(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "contestable",
+     "reason": "The statement follows the English, which covers high treason and treason. The French corroboration rule names high treason only. The versions diverge on whether a treason conviction needs corroboration; the packet does not settle which meaning is shared.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "No person shall be convicted of high treason or treason on the evidence of only one witness"
+      },
+      {
+       "lang": "fr",
+       "quote": "Nul ne peut être déclaré coupable de haute trahison sur la déposition d’un seul témoin"
+      }
+     ],
+     "class": "bilingual divergence, shared meaning contestable"
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the one-witness count is carried in the statement."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions diverge (FR omits treason); shared meaning contestable; escalated.",
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "Does the s. 47(3) corroboration requirement apply to treason, or to high treason only?",
+     "readingA": {
+      "reading": "Both offences (as encoded).",
+      "basis": "EN: 'No person shall be convicted of high treason or treason on the evidence of only one witness'"
+     },
+     "readingB": {
+      "reading": "High treason only.",
+      "basis": "FR: 'Nul ne peut être déclaré coupable de haute trahison sur la déposition d’un seul témoin'"
+     },
+     "turnsOn": "Whether a person can be convicted of treason under s. 46(2) on one uncorroborated witness. The narrower common wording (FR) is the less protective reading for the accused, so the shared-meaning step and the purpose step may pull apart; that needs authority the packet does not carry."
+    }
+   ],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-235-1": {
+   "rule": "CC-235-1",
+   "provision": "235(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: imprisonment for life is carried in the statement."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree.",
+   "gapCalls": [
+    {
+     "missing": "What first degree murder and second degree murder are; and s. 235(2), which makes the life sentence a minimum punishment for the purposes of Part XXIII, is in the slice's section but is not encoded and not named.",
+     "whereItLives": "Criminal Code Part VIII (classification of murder), outside the slice and the packet; s. 235(2) (in the packet).",
+     "limits": [
+      "statement",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-264-1": {
+   "rule": "CC-264-1",
+   "provision": "264(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Matches the current text (the reasonable-expectation test). 'Criminal harassment' as the offence's name comes from the marginal note, not the enacted words ('commits an offence'); acceptable in a statement in our words. 'in all the circumstances' is not carried; noted, not counted."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The offence turns on the other person's 'safety'. Section 264(6) fixes, for the purposes of the section, that safety includes psychological safety, and is encoded in the slice as CC-264-6. No link; and CC-264-6's own edge targets the whole section, unencoded, so nothing machine-followable joins the two rules although s. 264(1) is the only place in the section that uses the word.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "the other person’s safety, or the safety of anyone known to the other person, is threatened"
+      },
+      {
+       "lang": "en",
+       "quote": "a person’s safety includes their psychological safety"
+      }
+     ],
+     "class": "dropped definition link, target encoded in the slice (pattern 17)"
+    }
+   },
+   "bilingual": "versions agree (FR 'dans le cas où il est raisonnable de s’attendre, compte tenu du contexte'; 'sans se soucier').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-264-3": {
+   "rule": "CC-264-3",
+   "provision": "264(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: 10 years with its comparator ('not more than') is carried in the statement."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (FR 'emprisonnement maximal de dix ans').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-264-6": {
+   "rule": "CC-264-6",
+   "provision": "264(6)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Kind and words are right and the edge sits on the provision that contains them. The target follows the words ('this section'); see CC-264-1 defLinks for the consequence."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (FR 'Il est entendu que'; 'vise également sa sécurité psychologique').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-380-1": {
+   "rule": "CC-380-1",
+   "provision": "380(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Two 'whether or not' clauses ('whether or not it is a false pretence within the meaning of this Act', 'whether ascertained or not') are dropped; they remove limits the statement does not suggest. Noted, not counted."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the chapeau states no amount; the tiers are in CC-380-1A and CC-380-1B."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The subject-matter list uses 'property' and 'valuable security', both defined in s. 2. Not encoded, linked, or named.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "of any property, money or valuable security or any service"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree (FR 'par supercherie, mensonge ou autre moyen dolosif').",
+   "gapCalls": [
+    {
+     "missing": "The meaning of 'false pretence within the meaning of this Act', which the chapeau names.",
+     "whereItLives": "Elsewhere in the Criminal Code, outside the slice and the packet.",
+     "limits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-380-1A": {
+   "rule": "CC-380-1A",
+   "provision": "380(1)(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: fourteen years ('not exceeding') and five thousand dollars ('exceeds') are both carried with the text's comparators. Boundary: a value of exactly 5,000 dollars does not exceed it and falls to CC-380-1B, as the text has it."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "Uses 'testamentary instrument', defined in s. 2. Not encoded, linked, or named.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "where the subject-matter of the offence is a testamentary instrument"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree (FR 'dépasse cinq mille dollars'; 'emprisonnement maximal de quatorze ans').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-380-1B": {
+   "rule": "CC-380-1B",
+   "provision": "380(1)(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Mirrors the text. Boundary note: the text's paragraph (b) condition does not exclude a testamentary instrument worth 5,000 dollars or less, which paragraph (a) also catches; the overlap is the statute's and the encoding reproduces it without resolving it."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: two years ('not exceeding') and five thousand dollars ('does not exceed') are both carried with the text's comparators. Boundary: exactly 5,000 dollars is inside this tier."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses no term defined in the packet's closure beyond the block-level gap for 'every one / person' (see blockFindings)."
+    }
+   },
+   "bilingual": "versions agree (FR 'ne dépasse pas cinq mille dollars').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-380-11": {
+   "rule": "CC-380-11",
+   "provision": "380(1.1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Every condition the provision attaches is listed, or is carried in the statement where the provision states none separately."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: two years (a minimum) and one million dollars ('exceeds') are carried with the text's comparators. Boundary: a total of exactly 1,000,000 dollars does not trigger the minimum."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "Finding of the accounting layer (tools/accounting.py, check D1), returned as raised and not re-decided: the defined term 'indictment' is used in the provision text and its definition is encoded in the slice (CC-2-IND) but not linked.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "When a person is prosecuted on indictment"
+      }
+     ],
+     "class": "accounting layer D1: dropped definition link, target encoded in the slice (pattern 17)"
+    }
+   },
+   "bilingual": "versions agree (FR 'après avoir été poursuivie par acte d’accusation'; 'dépasse un million de dollars').",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [
+    "Contrary-intention question for whoever decides the accounting flag: 'prosecuted on indictment' names a mode of prosecution, while s. 2's 'indictment' is an inclusive definition of a document ('includes information or a count therein'). This run does not answer it."
+   ],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  },
+  "CC-718": {
+   "rule": "CC-718",
+   "provision": "718",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches the text and the kinds of docs/rule-shape.md."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Names who bears the norm, as the text does."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Compared against the full provision; every operative phrase is carried."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The provision attaches no separate condition; an empty list is right."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The pilot record has no amounts field; docs/rule-shape.md keeps a prose rule's amounts in the statement or conditions. Judged there: the provision states no amount."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The pilot record has no typed formula and the provision states no computation."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in the provision; an empty list is right."
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "Paragraphs (a) to (f), which the statement summarises, use 'offender' and 'victim', both defined in s. 2. Not encoded, linked, or named. Low weight: the paragraphs are carried by label only.",
+     "anchors": [
+      {
+       "lang": "en",
+       "quote": "to deter the offender and other persons from committing offences"
+      },
+      {
+       "lang": "en",
+       "quote": "the harm done to victims or to the community"
+      }
+     ],
+     "class": "closure gap: s. 2 definition used, not encoded in the block and not named as a gap (pattern 17 at block level; the pilot record has no defLinks field)"
+    }
+   },
+   "bilingual": "versions agree on the encoded chapeau. Outside the statement's detail: FR (f) 'notamment par la reconnaissance' reads acknowledgment as a means, EN 'and acknowledgment' as a second object.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notes": [],
+   "notChecked": [
+    "case law: the packet carries no case extracts; mental elements, 'reasonable grounds', the 'ought to have known' limbs of ss. 21(2) and 46(2)(b), and the resolution of both bilingual escalations all need it",
+    "guidance divergence: no guidance was in the packet and none was used",
+    "provisions outside the closure: s. 730; the classification of murder in Part VIII; Part XXIII; the meaning of false pretence; the Corrections and Conditional Release Act s. 2(1); the Yukon Act, Northwest Territories Act and Nunavut Act; general interpretation legislation (for 'province', 'Her Majesty', 'Act of Parliament')",
+    "versions after the pinned date: the text judged is the consolidation with lims:pit-date 2026-07-18; nothing later was checked"
+   ]
+  }
+ }
+}

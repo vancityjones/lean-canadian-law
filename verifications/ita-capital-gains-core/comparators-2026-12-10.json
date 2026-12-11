@@ -1,0 +1,95 @@
+{
+ "rules": 46,
+ "rules_with_formulas": 18,
+ "rules_out_of_scope": [
+  "ITA-248-DISP",
+  "ITA-248-PROP",
+  "ITA-248-CG",
+  "ITA-248-CL",
+  "ITA-248-ACL",
+  "ITA-248-ABIL",
+  "ITA-248-ACB",
+  "ITA-248-CP",
+  "ITA-248-LPP",
+  "ITA-248-PUP",
+  "ITA-248-TNG",
+  "ITA-257",
+  "ITA-54-ACB",
+  "ITA-54-CP",
+  "ITA-54-LPP",
+  "ITA-54-PUP",
+  "ITA-54-PR",
+  "ITA-54-POD",
+  "ITA-54-SL",
+  "ITA-54.1-1",
+  "ITA-54.1-2",
+  "ITA-38-A1",
+  "ITA-38-A2",
+  "ITA-39-1A",
+  "ITA-39-1B",
+  "ITA-40-2A",
+  "ITA-40-2G",
+  "ITA-46-5"
+ ],
+ "flags": [
+  {
+   "rule": "ITA-39-1.1B",
+   "lang": "en",
+   "check": "C3",
+   "evidence": "the formula's top operation is excess (floored at zero) but no floor words were found in the en provision text"
+  },
+  {
+   "rule": "ITA-39-1.1C",
+   "lang": "en",
+   "check": "C3",
+   "evidence": "the formula's top operation is excess (floored at zero) but no floor words were found in the en provision text"
+  },
+  {
+   "rule": "ITA-40-1B",
+   "lang": "en",
+   "check": "C3",
+   "evidence": "the formula's top operation is excess (floored at zero) but no floor words were found in the en provision text"
+  },
+  {
+   "rule": "ITA-40-2B",
+   "lang": "en",
+   "check": "C3",
+   "evidence": "the formula's top operation is excess (floored at zero) but no floor words were found in the en provision text"
+  },
+  {
+   "rule": "ITA-39-1.1B",
+   "lang": "fr",
+   "check": "C3",
+   "evidence": "the formula's top operation is excess (floored at zero) but no floor words were found in the fr provision text"
+  },
+  {
+   "rule": "ITA-39-1.1C",
+   "lang": "fr",
+   "check": "C3",
+   "evidence": "the formula's top operation is excess (floored at zero) but no floor words were found in the fr provision text"
+  },
+  {
+   "rule": "ITA-40-2B",
+   "lang": "fr",
+   "check": "C3",
+   "evidence": "the formula's top operation is excess (floored at zero) but no floor words were found in the fr provision text"
+  },
+  {
+   "rule": "ITA-46-1A",
+   "lang": "fr",
+   "check": "C1",
+   "evidence": "formula uses amount 1000 as 'floor-value' but no comparator phrase attaches to that amount in the fr provision text",
+   "value": "1000",
+   "kind": "floor-value"
+  },
+  {
+   "rule": "ITA-46-1B",
+   "lang": "fr",
+   "check": "C1",
+   "evidence": "formula uses amount 1000 as 'floor-value' but no comparator phrase attaches to that amount in the fr provision text",
+   "value": "1000",
+   "kind": "floor-value"
+  }
+ ],
+ "unaccounted": 9
+}

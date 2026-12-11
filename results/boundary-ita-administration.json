@@ -1,0 +1,69 @@
+{
+ "rules": {
+  "ITA-162-1": {
+   "cases": 8,
+   "comparators": [
+    {
+     "path": [
+      1,
+      1
+     ],
+     "op": "lesser",
+     "value": "12",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "ITA-162-2": {
+   "cases": 8,
+   "comparators": [
+    {
+     "path": [
+      1,
+      1
+     ],
+     "op": "lesser",
+     "value": "20",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "ITA-162-7": {
+   "cases": 5,
+   "comparators": [
+    {
+     "path": [],
+     "op": "greater",
+     "value": "100",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    },
+    {
+     "path": [
+      1,
+      1
+     ],
+     "op": "lesser",
+     "value": "100",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "ITA-163-1-1": {
+   "cases": 2,
+   "comparators": []
+  }
+ },
+ "theorems": 23
+}

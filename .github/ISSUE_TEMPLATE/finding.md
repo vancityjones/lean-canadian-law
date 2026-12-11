@@ -61,3 +61,14 @@ labels: ["finding"]
 <!-- Link the draft pull request marked as awaiting the independent
      determination, or say that the fix is large and you will
      register the claim under the 7 day reporter window instead. -->
+
+## How it was found (Design Plan v2, rule 5)
+
+<!-- One of: lean-decide, m2, m3, audit. A finding that rests on a
+     Lean counterexample (a decide proof, an M2 invariant probe, an
+     M3 cross-Act witness) names the method and links the Lean file
+     or proof. A finding from reading and comparing texts says
+     audit. The site labels the two kinds differently. -->
+
+- Found by:
+- Lean counterexample (file and theorem, or "none, audit finding"):

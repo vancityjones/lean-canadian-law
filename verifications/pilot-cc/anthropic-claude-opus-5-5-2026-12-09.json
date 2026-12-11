@@ -1,0 +1,2774 @@
+{
+ "header": {
+  "agentRole": "lawyer agent (independent verification run, judging only), three blind sittings of 12, 11 and 9 rules run in parallel; each sitting saw only its packets, the provision texts, docs/lawyer-agent.md, docs/rule-shape.md and docs/error-patterns.md",
+  "modelFamily": "Anthropic Claude",
+  "modelVersion": "claude-opus-5-5",
+  "date": "2026-12-09",
+  "statementHash": "stmt-6334193b",
+  "sourceVersion": "Criminal Code (C-46), Justice Canada XML snapshot 855cdfc (Laws Site Update 2026-11-16), lims current-date 2026-07-21, point-in-time date 2026-07-18, English and French",
+  "packet": "one packet per rule: the rule record from results/f6-rules.json, the full text of the rule's section in English (eng/acts/C-46.xml) and French (fra/lois/C-46.xml) with tags stripped, except s. 2 where only the three encoded definitions were carried; quote location; override neighbourhood; the Layer 1 accounting flags for the rule; docs/error-patterns.md at commit fb9d8ec",
+  "packetDefect": "the packet builder listed incoming edges by provision prefix, so the s. 2 packets also showed CC-25-3's edges to 25(4) and 25(5) and CC-264-6's edge to 264; sitting A noticed and recorded it in a guidance note; no verdict rests on it",
+  "writerFamily": "not recorded in the registry (project maintainers, F6 pilot); this run cannot say whether it is cross-family",
+  "anchorCheck": "every wrong and contestable verdict carries a verbatim anchor; every anchor and every operative phrase was checked mechanically as a whitespace-normalized substring of the rule's own English or French text"
+ },
+ "mechanical": [
+  "C-46: 32 rules, 14 override edges, rendered CriminalCode.lean",
+  "I-3.3: 31 rules, 15 override edges, rendered IncomeTaxAct.lean",
+  "all quote, override-words and section checks pass",
+  "Rules/CriminalCode.lean: lake env lean exits clean",
+  "no sorry/native_decide in CaLaw/ or Rules/",
+  "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+  "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+ ],
+ "accounting": {
+  "rules": 32,
+  "unaccounted": 1,
+  "flags": [
+   {
+    "rule": "CC-380-11",
+    "field": "defLinks",
+    "check": "D1",
+    "evidence": "defined term 'indictment' is used in the provision text but its definition (CC-2-IND) is not linked",
+    "target": "CC-2-IND"
+   }
+  ],
+  "comparators": "not applicable: no rule in this block carries a typed formula",
+  "note": "the one unaccounted item is a definition link (D1), not arithmetic; it is reported as a finding on CC-380-11 and the other 31 rules were judged"
+ },
+ "aggregate": {
+  "rules": 32,
+  "fields": 256,
+  "okOnEveryField": [
+   "CC-2-MD",
+   "CC-2-MV",
+   "CC-2-IND",
+   "CC-8-1",
+   "CC-8-2",
+   "CC-9",
+   "CC-21-1",
+   "CC-25-1",
+   "CC-25-4",
+   "CC-34-1",
+   "CC-47-1",
+   "CC-235-1",
+   "CC-264-3",
+   "CC-264-6",
+   "CC-380-1A",
+   "CC-380-1B"
+  ],
+  "byField": {
+   "kind": {
+    "ok": 29,
+    "wrong": 3
+   },
+   "actor": {
+    "ok": 29,
+    "wrong": 2,
+    "contestable": 1
+   },
+   "statement": {
+    "ok": 25,
+    "wrong": 5,
+    "contestable": 2
+   },
+   "conditions": {
+    "ok": 29,
+    "wrong": 2,
+    "missing": 1
+   },
+   "amounts": {
+    "ok": 32
+   },
+   "formula": {
+    "ok": 32
+   },
+   "overrides": {
+    "ok": 31,
+    "missing": 1
+   },
+   "defLinks": {
+    "ok": 28,
+    "missing": 4
+   }
+  },
+  "escalations": 3,
+  "gapCalls": 32
+ },
+ "rules": [
+  {
+   "rule": "CC-2-MD",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "A s. 2 term definition is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry \"the Act\".",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful to \"mental disorder means a disease of the mind\"; \"means\" (exhaustive) is kept.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The definition attaches no condition or carve-out.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The provision contains no subject-to, notwithstanding, except, for-greater-certainty or deeming words; an empty list is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The definition uses no other defined term.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "mental disorder means a disease of the mind",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: EN \"a disease of the mind\" and FR \"Toute maladie mentale\" share the meaning of a disease of the mind; FR \"Toute\" (any) matches the exhaustive EN \"means\".",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "The content of \"disease of the mind\" (which conditions qualify) is not fixed by the text.",
+     "where": "Case law on s. 16 / s. 2; outside the packet.",
+     "limits": "statement (the definition is circular at the text level: it names the concept without fixing its extent)"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [
+    "Packet artifact, not a rule defect: the incoming override neighbourhood lists CC-25-3 edges to 25(4)/25(5) and the CC-264-6 edge to 264 as incoming to s. 2 rules; these target ss. 25 and 264, so the neighbourhood builder appears to prefix-match provision \"2\". Same on CC-2-MV and CC-2-IND."
+   ],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-2-MV",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "A s. 2 term definition is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry \"the Act\".",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful paraphrase of \"a vehicle that is drawn, propelled or driven by any means other than muscular power\" with the railway-equipment exclusion kept.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The carve-out \"does not include railway equipment\" is written inside the definition and is carried as a condition, as rule-shape.md requires for carve-outs.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The provision contains no subject-to, notwithstanding, except, for-greater-certainty or deeming words; an empty list is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The definition uses no other encoded defined term.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "motor vehicle means a vehicle that is drawn, propelled or driven by any means other than muscular power",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "but does not include railway equipment",
+     "carriedBy": "statement; conditions"
+    }
+   ],
+   "bilingual": "Versions agree: FR \"À l’exception du matériel ferroviaire, véhicule tiré, mû ou propulsé par tout moyen autre que la force musculaire\" matches EN, carve-out included.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "\"railway equipment\" is not defined in the packet.",
+     "where": "Criminal Code s. 2 (other definitions), outside the three encoded terms.",
+     "limits": "conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-2-IND",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "A s. 2 term definition is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry \"the Act\".",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "All three paragraphs (information or count, plea/replication/other pleading, any record) are carried and the non-exhaustive \"includes\" is kept.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No condition or carve-out in the definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The provision contains no subject-to, notwithstanding, except, for-greater-certainty or deeming words; an empty list is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No other encoded defined term is used.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "indictment includes",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "(a) information or a count therein",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "(b) a plea, replication or other pleading",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "(c) any record",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: FR \"Sont assimilés à un acte d’accusation\" is an inclusive/assimilating form matching EN \"includes\"; FR (c) \"tout procès-verbal ou dossier\" names a kind of record and does not narrow \"any record\".",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "\"information\" (the charging document) is not defined in the packet.",
+     "where": "Criminal Code Part XXVII / s. 785; outside the closure.",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-8-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "rule-shape.md carries scope provisions (CC s. 8(1)-(2)) as definition by stated convention.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-convention rules carry \"the Act\".",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful: application throughout Canada, with the per-territory inconsistency limit (\"in so far as they are inconsistent with\" the organic Act) kept for each of the three territories.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The three territorial limits are carried by the statement and the three exception edges; nothing further is attached.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Three exception edges, one per paragraph, each with verbatim words, sitting on s. 8(1) where the words appear and targeting the organic Act outside the slice (targetEncoded false).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The rule uses none of the encoded definitions (mental disorder, motor vehicle, indictment) nor another in-block defined term; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "The provisions of this Act apply throughout Canada except",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "in Yukon, in so far as they are inconsistent with the Yukon Act",
+     "carriedBy": "statement; overrides"
+    },
+    {
+     "phrase": "in the Northwest Territories, in so far as they are inconsistent with the Northwest Territories Act",
+     "carriedBy": "statement; overrides"
+    },
+    {
+     "phrase": "in Nunavut, in so far as they are inconsistent with the Nunavut Act",
+     "carriedBy": "statement; overrides"
+    }
+   ],
+   "bilingual": "Versions agree: FR \"s’appliquent partout au Canada, sauf\" ... \"en tant qu’elles sont incompatibles avec la Loi sur le Yukon\" (and NWT, Nunavut) matches EN.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Which Code provisions are inconsistent with the Yukon Act, Northwest Territories Act and Nunavut Act.",
+     "where": "Those federal organic Acts, outside the slice.",
+     "limits": "overrides, statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-8-2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Scope/continuation provision carried as definition by the convention rule-shape.md states for CC s. 8(1)-(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-convention rules carry \"the Act\".",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful, including the April 1, 1955 date and the four verbs \"altered, varied, modified or affected\"; \"Act of Parliament\" for \"Act of the Parliament of Canada\" is a faithful shortening.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The only limit is the except-clause, carried as an edge.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The only figure is the date \"April 1, 1955\", carried in the statement as a prose rule's text, as rule-shape.md allows.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "One exception edge, verbatim words, on s. 8(2), aimed at all federal legislation (targetEncoded false).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The rule uses none of the encoded definitions (mental disorder, motor vehicle, indictment) nor another in-block defined term; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "The criminal law of England that was in force in a province immediately before April 1, 1955 continues in force in the province",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "except as altered, varied, modified or affected by this Act or any other Act of the Parliament of Canada",
+     "carriedBy": "statement; overrides"
+    }
+   ],
+   "bilingual": "Versions agree: FR \"demeure en vigueur dans la province, sauf en tant qu’il est changé, modifié ou atteint par la présente loi ou toute autre loi fédérale\"; three French verbs cover the four English ones.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "The content of the criminal law of England in force in each province before April 1, 1955.",
+     "where": "Pre-1955 English and provincial reception law; outside the statute book.",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-8-3",
+   "fields": {
+    "kind": {
+     "verdict": "wrong",
+     "reason": "s. 8(3) grants no one leave to do anything: it continues common-law justifications, excuses and defences in force for proceedings, the same continuation-of-law structure as s. 8(2), which is carried as definition. Labelling it permission invents a permitted act and a permission holder.",
+     "quote": "continues in force and applies in respect of proceedings for an offence",
+     "fix": "definition (scope/continuation provision under the rule-shape.md convention used for s. 8(1)-(2)), with the strain recorded in the statement; alternatively flag it for the proposed saving kind."
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The provision is addressed to the law applying in proceedings, not to a person; \"a person whose act or defence the common law covers\" is an invented norm-bearer that follows from the wrong kind.",
+     "quote": "Every rule and principle of the common law that renders any circumstance a justification or excuse",
+     "fix": "\"the Act\" (as for the other s. 8 rules)."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful: justification or excuse for an act, or a defence to a charge, continues for proceedings under this Act or any other Act of Parliament, except so far as altered by or inconsistent with such an Act.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The only limit is the except-clause, carried as an edge.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "One exception edge, verbatim words, on s. 8(3), aimed at all federal legislation (targetEncoded false).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The rule uses none of the encoded definitions (mental disorder, motor vehicle, indictment) nor another in-block defined term; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Every rule and principle of the common law that renders any circumstance a justification or excuse for an act or a defence to a charge",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "continues in force and applies in respect of proceedings for an offence under this Act or any other Act of Parliament",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "except in so far as they are altered by or are inconsistent with this Act or any other Act of Parliament",
+     "carriedBy": "statement; overrides"
+    }
+   ],
+   "bilingual": "Versions agree: FR \"demeurent en vigueur et s’appliquent à l’égard des poursuites pour une infraction visée par la présente loi ou toute autre loi fédérale, sauf dans la mesure où ils sont modifiés ... ou sont incompatibles avec l’une d’elles\" matches EN.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Which common-law justifications, excuses and defences exist and continue.",
+     "where": "Common law / case law; outside the packet.",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-9",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "\"no person shall be convicted or discharged\" is a prohibition; rule-shape.md names CC s. 9 as the worked prohibition example.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The bar on conviction or discharge binds the court that convicts or discharges.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful on all three paragraphs, the notwithstanding clause and the contempt saving. Minor paraphrase: \"a law in force\" for paragraph (c)'s \"Act or ordinance in force\" is wider in words, but paragraph (a) already covers common law, so no practical widening follows; tightening is advisable, not required.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Empty is correct: the contempt saving is carried as an exception edge per the rule-shape.md saving convention, not as a condition (pattern 14 avoided).",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The only figure is the date \"April 1, 1955\", carried in the statement.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Notwithstanding edge with verbatim words aimed at every other enactment; contempt saving as an exception edge on s. 9 targeting the preserved power, with the saving note. Both sit on s. 9, where the words are, and point the way the words point.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The rule uses none of the encoded definitions (mental disorder, motor vehicle, indictment) nor another in-block defined term; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Notwithstanding anything in this Act or any other Act",
+     "carriedBy": "statement; overrides"
+    },
+    {
+     "phrase": "no person shall be convicted or discharged under section 730",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "of an offence at common law",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "of an offence under an Act of the Parliament of England, or of Great Britain, or of the United Kingdom of Great Britain and Ireland",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "of an offence under an Act or ordinance in force in any province, territory or place before that province, territory or place became a province of Canada",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "but nothing in this section affects the power, jurisdiction or authority that a court, judge, justice or provincial court judge had, immediately before April 1, 1955, to impose punishment for contempt of court",
+     "carriedBy": "statement; overrides"
+    }
+   ],
+   "bilingual": "Versions agree: FR \"nul ne peut être déclaré coupable ou absous en vertu de l’article 730\", (c) \"une loi ou ordonnance\" (confirming \"Act or ordinance\"), and the saving \"Toutefois le présent article n’a pas pour effet de porter atteinte au pouvoir ... d’imposer une peine pour outrage au tribunal\".",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Meaning of \"justice\" and \"provincial court judge\" (s. 2 defined terms not encoded) and the discharge regime of s. 730.",
+     "where": "Criminal Code s. 2 and s. 730; outside the closure.",
+     "limits": "statement, overrides (saving edge)"
+    },
+    {
+     "what": "The scope of the contempt power as it stood before April 1, 1955.",
+     "where": "Pre-1955 common law; outside the statute book.",
+     "limits": "overrides (saving edge)"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [
+    "Suggest the statement read \"an Act or ordinance in force\" in paragraph (c) to match both versions word for word."
+   ],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-19",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "\"is not an excuse\" denies an excuse; under the rule-shape.md list a prohibition covers something that \"may not happen\" (ignorance may not operate as an excuse), parallel to s. 9.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "contestable",
+     "reason": "The person who commits the offence is the subject of the ignorance, not the bearer of the norm: the rule binds whoever determines liability (as CC-9 carries \"a court\"). Naming the offender as actor reads the rule as a prohibition addressed to the accused.",
+     "quote": "Ignorance of the law by a person who commits an offence is not an excuse",
+     "fix": "\"a court\" (the trier determining liability), consistent with CC-9."
+    },
+    "statement": {
+     "verdict": "wrong",
+     "reason": "The added gloss \"the prohibition is on relying on that excuse\" is not in the text: s. 19 says ignorance is not an excuse, i.e. it fails as a defence; it does not prohibit an accused from raising it. The first clause alone is faithful.",
+     "quote": "is not an excuse for committing that offence",
+     "fix": "\"Ignorance of the law by a person who commits an offence is not an excuse for committing that offence.\" Drop the second clause."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No condition or carve-out in the text.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The provision contains no subject-to, notwithstanding, except, for-greater-certainty or deeming words; an empty list is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The rule uses none of the encoded definitions (mental disorder, motor vehicle, indictment) nor another in-block defined term; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Ignorance of the law by a person who commits an offence",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "is not an excuse for committing that offence",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: FR \"L’ignorance de la loi chez une personne qui commet une infraction n’excuse pas la perpétration de l’infraction\"; neither version prohibits raising the point, both deny it excusing effect.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Limits of the rule (e.g., mistake of fact vs. law, officially induced error).",
+     "where": "Case law; outside the packet.",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-21-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Fixes who is a \"party to an offence\"; carried as definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry \"the Act\".",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "All three alternatives carried; \"in order to aid\" faithfully renders \"for the purpose of aiding\", and \"another person\" for \"any person\" does not change meaning where the aided person is the one who commits.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The paragraphs are alternatives of the definition, carried in the statement; no further condition.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The provision contains no subject-to, notwithstanding, except, for-greater-certainty or deeming words; an empty list is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The rule uses none of the encoded definitions (mental disorder, motor vehicle, indictment) nor another in-block defined term; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Every one is a party to an offence who",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "actually commits it",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "does or omits to do anything for the purpose of aiding any person to commit it",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "abets any person in committing it",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree in structure: FR \"quiconque encourage quelqu’un à la commettre\" for EN \"abets\"; the shared meaning of (c) is encouraging the commission, which the statement's \"abets\" carries.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "The mental element of \"for the purpose of aiding\" and the content of \"abets\".",
+     "where": "Case law; outside the packet.",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-21-2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Extends who is a party to an offence; carried as definition, as CC-21-1.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry \"the Act\".",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries the common intention, the commission by one of them in carrying out the purpose, the knew-or-ought-to-have-known probable-consequence test and the party result; a compressed but faithful paraphrase.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "wrong",
+     "reason": "The list carries the common intention and the knowledge test but drops the triggering fact that one of the participants actually commits an offence in carrying out the common purpose; the conditions list is incomplete against the text.",
+     "quote": "any one of them, in carrying out the common purpose, commits an offence",
+     "fix": "Add the condition: \"one of them, in carrying out the common purpose, commits an offence\"."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The provision contains no subject-to, notwithstanding, except, for-greater-certainty or deeming words; an empty list is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Uses \"party to that offence\", which this provision itself fixes; no other encoded definition is used.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Where two or more persons form an intention in common to carry out an unlawful purpose and to assist each other therein",
+     "carriedBy": "statement; conditions"
+    },
+    {
+     "phrase": "any one of them, in carrying out the common purpose, commits an offence",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "each of them who knew or ought to have known that the commission of the offence would be a probable consequence of carrying out the common purpose",
+     "carriedBy": "statement; conditions"
+    },
+    {
+     "phrase": "is a party to that offence",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: FR \"forment ensemble le projet de poursuivre une fin illégale et de s’y entraider et que l’une d’entre elles commet une infraction en réalisant cette fin commune\" (the commission condition is explicit in FR too) and \"savait ou devait savoir\".",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Constitutional limits on the \"ought to have known\" branch for certain offences.",
+     "where": "Charter case law; outside the packet.",
+     "limits": "statement, conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-22-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Extends party liability to the counsellor; carried as definition, as CC-21-1/21-2.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry \"the Act\".",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful: counselling another to be a party, that other afterwards a party, counsellor a party, even if committed in a different way.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Carries \"afterwards a party\"; the counselling itself is in the statement.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The notwithstanding edge quotes the verbatim words and sits on s. 22(1); rule-shape.md allows an edge to a fact with targetEncoded false (Marked gaps, form 1), and the note records it.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The rule turns on \"counsels\", which s. 22(3) defines for the purposes of the Act and which is encoded in the block as CC-22-3; it also uses \"party to an offence\", fixed by CC-21-1 and CC-21-2. No defLinks key is present (error pattern 17; the Layer 1 tool only knows the three s. 2 terms, so it could not flag this).",
+     "quote": "Where a person counsels another person to be a party to an offence",
+     "fix": "defLinks: [\"CC-22-3\", \"CC-21-1\", \"CC-21-2\"]."
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Where a person counsels another person to be a party to an offence",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "that other person is afterwards a party to that offence",
+     "carriedBy": "statement; conditions"
+    },
+    {
+     "phrase": "the person who counselled is a party to that offence",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "notwithstanding that the offence was committed in a way different from that which was counselled",
+     "carriedBy": "statement; overrides"
+    }
+   ],
+   "bilingual": "Versions agree: FR \"même si l’infraction a été commise d’une manière différente de celle qui avait été conseillée\" matches EN; FR uses \"même si\" (even if), confirming the clause is an extent statement about a fact, not an override of a provision.",
+   "accountingFindings": [],
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [
+    "s. 22(2) (liability for offences the counsellor knew or ought to have known were likely in consequence of the counselling) has no rule in the block; a coverage gap for the section, not a defect of this rule's fields."
+   ],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-22-3",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "A term definition is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry \"the Act\".",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "contestable",
+     "reason": "The statement renders only the English inclusive list (\"includes procure, solicit or incite\"). The French version is framed as exhaustive (\"s'entend de\") with two verbs, and adds a definition of the noun \"conseil\" as encouragement; the shared meaning, and so whether counsel keeps its ordinary sense beyond the list, is not settled by the text.",
+     "quote": "conseiller s’entend d’amener et d’inciter, et conseil s’entend de l’encouragement visant à amener ou à inciter",
+     "fix": "Record the bilingual divergence in the statement (EN inclusive three-verb list; FR exhaustive \"amener et inciter\" plus noun \"conseil\" as encouragement) pending adjudication."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No condition or carve-out.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no amount, term of imprisonment or dollar value; absence of the key is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The provision states no computation; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The provision contains no subject-to, notwithstanding, except, for-greater-certainty or deeming words; an empty list is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The definition uses no other encoded defined term.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "For the purposes of this Act",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "counsel includes procure, solicit or incite",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions diverge: EN \"counsel includes procure, solicit or incite\" (inclusive, three verbs) against FR \"conseiller s’entend d’amener et d’inciter, et conseil s’entend de l’encouragement visant à amener ou à inciter\" (exhaustive form, two verbs, noun defined as encouragement). Shared meaning is contestable; escalated.",
+   "accountingFindings": [],
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "Does \"counsel\" in the Criminal Code keep its ordinary meaning (advise, recommend) in addition to procure, solicit and incite, or is it confined to procuring/inciting (encouragement to commit)?",
+     "readingA": "Inclusive: EN \"counsel includes procure, solicit or incite\" adds the three verbs to the ordinary meaning of counsel, so advising or recommending the offence is counselling.",
+     "readingB": "Narrower shared meaning (Daoust, narrower version governs where one includes the other): FR \"conseiller s’entend d’amener et d’inciter\" is exhaustive, and \"conseil s’entend de l’encouragement visant à amener ou à inciter\" limits counselling to encouragement aimed at procuring or inciting; bare advice without that aim falls outside.",
+     "turnsOn": "Whether advice or recommendation without an aim of procuring/inciting is counselling under ss. 22(1), 22(2) and 464, and so the reach of CC-22-1 and every rule that uses \"counsel\"."
+    }
+   ],
+   "guidanceNotes": [
+    "Practice knowledge suggests the courts have addressed this (counselling as deliberate encouragement); not used as law here, per the packet-only rule."
+   ],
+   "sitting": "A"
+  },
+  {
+   "rule": "CC-25-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "A justification for doing what one is required or authorized to do and for using necessary force; permission is the closest of the seven kinds.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches the class in the chapeau, 'Every one who is required or authorized by law to do anything in the administration or enforcement of the law'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful paraphrase of the chapeau, the four capacities (a) to (d), the reasonable-grounds condition and the necessary-force limit.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both limits are carried: 'if he acts on reasonable grounds' and 'as much force as is necessary for that purpose'.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no dollar amount, rate or term; nothing to carry.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (1)'s own text contains no override words; the limit in s. 25(3) must sit on CC-25-3 (see that rule).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "None of the three encoded definitions (mental disorder, motor vehicle, indictment) is used by this provision; other defined terms are gap calls.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "required or authorized by law to do anything in the administration or enforcement of the law",
+     "carriedBy": "actor"
+    },
+    {
+     "phrase": "as a private person",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "as a peace officer or public officer",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "in aid of a peace officer or public officer",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "by virtue of his office",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "if he acts on reasonable grounds",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "justified in doing what he is required or authorized to do",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "as much force as is necessary for that purpose",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree: 's’il agit en s’appuyant sur des motifs raisonnables, fondé à accomplir ce qu’il lui est enjoint ou permis de faire et fondé à employer la force nécessaire pour cette fin' matches the English.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Definitions of 'peace officer' and 'public officer' (s. 2) are not encoded",
+     "where": "Criminal Code s. 2",
+     "limits": "actor, statement"
+    },
+    {
+     "what": "s. 25(2) (good-faith execution of defective process or sentence) is not encoded in the slice",
+     "where": "Criminal Code s. 25(2)",
+     "limits": "statement (coverage of s. 25)"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-25-3",
+   "fields": {
+    "kind": {
+     "verdict": "wrong",
+     "reason": "The subsection does not forbid conduct; it fixes the reach of the s. 25(1) justification ('for the purposes of subsection (1)'), which is an application gate under rule-shape.md, not a prohibition.",
+     "quote": "a person is not justified for the purposes of subsection (1)",
+     "fix": "kind 'definition' under the gate convention (applicationGate once that kind exists), with the strain recorded in the statement."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "'a person acting under s. 25(1)' is the class the limit reaches.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful: lethal-force limit, the reasonable-belief self-preservation/protection carve-out, and subject to (4) and (5).",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The 'unless' carve-out is carried in full, including 'any one under that person’s protection'.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no dollar amount, rate or term; nothing to carry.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "missing",
+     "reason": "The two subjectTo edges to 25(4) and 25(5) are correct in place and direction, but the words that cut down s. 25(1) carry no edge: the provision displaces the (1) justification for lethal force (compare CC-34-3's exception edge to 34(1)).",
+     "quote": "a person is not justified for the purposes of subsection (1)",
+     "fix": "add an edge {kind: exception, target: '25(1)', words: 'a person is not justified for the purposes of subsection (1)', note: 'withdraws the s. 25(1) justification for lethal force except in the stated case'}."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "None of the three encoded definitions (mental disorder, motor vehicle, indictment) is used by this provision; other defined terms are gap calls.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Subject to subsections (4) and (5)",
+     "carriedBy": "overrides"
+    },
+    {
+     "phrase": "a person is not justified for the purposes of subsection (1)",
+     "carriedBy": "statement (no override edge: UNACCOUNTED as an edge)"
+    },
+    {
+     "phrase": "force that is intended or is likely to cause death or grievous bodily harm",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "unless the person believes on reasonable grounds that it is necessary for the self-preservation of the person or the preservation of any one under that person’s protection from death or grievous bodily harm",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree: 'n’est pas justifiée, pour l’application du paragraphe (1), d’employer la force avec l’intention de causer, ou de nature à causer la mort ou des lésions corporelles graves'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "'grievous bodily harm' is undefined in the packet",
+     "where": "ordinary meaning / case law",
+     "limits": "statement, conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-25-4",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "A justification for lethal force on flight from arrest; permission.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'A peace officer, and every person lawfully assisting the peace officer'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful; 'the five conditions all hold' matches the conjunctive list ending '; and (e)'.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Paragraphs (a) to (e) are each carried; 'the officer or assistant' is a fair rendering of 'the peace officer or other person using the force'.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no dollar amount, rate or term; nothing to carry.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in s. 25(4); the incoming subjectTo edge from CC-25-3 sits on the right provision.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "None of the three encoded definitions (mental disorder, motor vehicle, indictment) is used by this provision; other defined terms are gap calls.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "A peace officer, and every person lawfully assisting the peace officer",
+     "carriedBy": "actor"
+    },
+    {
+     "phrase": "force that is intended or is likely to cause death or grievous bodily harm to a person to be arrested",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "the peace officer is proceeding lawfully to arrest, with or without warrant",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "one for which that person may be arrested without warrant",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "the person to be arrested takes flight to avoid arrest",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "believes on reasonable grounds that the force is necessary for the purpose of protecting the peace officer, the person lawfully assisting the peace officer or any other person from imminent or future death or grievous bodily harm",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "the flight cannot be prevented by reasonable means in a less violent manner",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree: 'si les conditions suivantes sont réunies' confirms the conjunctive list; (d) 'pour leur propre protection ou celle de toute autre personne' matches.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Definition of 'peace officer' (s. 2) not encoded",
+     "where": "Criminal Code s. 2",
+     "limits": "actor"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-25-5",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "A justification for lethal force against an escaping inmate; permission (the marginal note 'Power' is not enacted text).",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "'A peace officer is justified' — no assistants in (5), correctly omitted.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful paraphrase; the threat target and 'any of the inmates' detail are carried in the conditions.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "(a) and (b) carried, conjunctive.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no dollar amount, rate or term; nothing to carry.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in s. 25(5); the incoming subjectTo edge from CC-25-3 is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The text fixes 'penitentiary' by express cross-reference to another Act; the rule neither links it nor records it as a marked gap, so the scope of the escaping inmate class is silently dropped.",
+     "quote": "a penitentiary within the meaning of subsection 2(1) of the Corrections and Conditional Release Act",
+     "fix": "record the cross-reference in the statement as a marked gap: 'penitentiary has the meaning in s. 2(1) of the Corrections and Conditional Release Act, which is not encoded'."
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "A peace officer is justified in using force that is intended or is likely to cause death or grievous bodily harm against an inmate who is escaping from a penitentiary",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "within the meaning of subsection 2(1) of the Corrections and Conditional Release Act",
+     "carriedBy": "UNACCOUNTED"
+    },
+    {
+     "phrase": "the peace officer believes on reasonable grounds that any of the inmates of the penitentiary poses a threat of death or grievous bodily harm to the peace officer or any other person",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "the escape cannot be prevented by reasonable means in a less violent manner",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree in substance: EN 'an inmate who is escaping' and FR 'un détenu qui tente de s’évader' both cover an escape in progress; FR 'ce détenu ou tout autre détenu' matches 'any of the inmates of the penitentiary'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Meaning of 'penitentiary'",
+     "where": "Corrections and Conditional Release Act s. 2(1) (outside the slice)",
+     "limits": "statement, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-34-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "'A person is not guilty of an offence if' takes the person out of criminal liability; exemption fits.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "'a person charged with an offence' is a fair reading of 'A person' who would otherwise be guilty.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful to (a) to (c), and it marks the s. 34(2) factor list as not encoded.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The three conjunctive paragraphs are carried.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no dollar amount, rate or term; nothing to carry.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in s. 34(1); the incoming exception edge from CC-34-3 points correctly at 34(1).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "None of the three encoded definitions (mental disorder, motor vehicle, indictment) is used by this provision; other defined terms are gap calls.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "A person is not guilty of an offence if",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "they believe on reasonable grounds that force is being used against them or another person or that a threat of force is being made against them or another person",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "committed for the purpose of defending or protecting themselves or the other person from that use or threat of force",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "the act committed is reasonable in the circumstances",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Minor wording difference, shared meaning clear: EN (c) 'the act committed is reasonable' vs FR 'agit de façon raisonnable dans les circonstances'; s. 34(2) in both languages ties the test to the act, so the versions agree in effect.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "s. 34(2) factors for reasonableness not encoded (statement says so)",
+     "where": "Criminal Code s. 34(2)",
+     "limits": "conditions (third condition)"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-34-3",
+   "fields": {
+    "kind": {
+     "verdict": "wrong",
+     "reason": "'Subsection (1) does not apply if' fixes when another rule applies, the exact shape of the GAAR gate example in rule-shape.md; it forbids no conduct, so prohibition mislabels it.",
+     "quote": "Subsection (1) does not apply if",
+     "fix": "kind 'definition' under the gate convention (applicationGate once that kind exists), strain recorded in the statement; keep the exception edge."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The person relying on the defence.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful, including the 'unless ... acting unlawfully' carve-back.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both the triggering case and the carve-back are carried.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no dollar amount, rate or term; nothing to carry.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Exception edge sits on 34(3), whose text contains the words, and points at 34(1), the way the words point.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "None of the three encoded definitions (mental disorder, motor vehicle, indictment) is used by this provision; other defined terms are gap calls.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Subsection (1) does not apply if",
+     "carriedBy": "overrides"
+    },
+    {
+     "phrase": "the force is used or threatened by another person for the purpose of doing something that they are required or authorized by law to do in the administration or enforcement of the law",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "unless the person who commits the act that constitutes the offence believes on reasonable grounds that the other person is acting unlawfully",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree: 'Le paragraphe (1) ne s’applique pas si ... sauf si l’auteur de l’acte constituant l’infraction croit, pour des motifs raisonnables, qu’elle n’agit pas de façon légitime'.",
+   "accountingFindings": [],
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-46-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Offence-creating provision; prohibition is the pilot's kind for offences.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "'Every one'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "wrong",
+     "reason": "Paragraph (c)'s widening clause is dropped: assisting armed forces engaged in hostilities is high treason whether or not war exists, and the statement is silent on it.",
+     "quote": "whether or not a state of war exists between Canada and the country whose forces they are",
+     "fix": "append to the (c) limb: 'whether or not a state of war exists between Canada and the country whose forces they are'."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The in-Canada limit is carried.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No penalty in s. 46; the punishment is in s. 47 (CC-47-1).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in s. 46(1); incoming notwithstanding edge from CC-46-3 is correctly placed.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "None of the three encoded definitions (mental disorder, motor vehicle, indictment) is used by this provision; other defined terms are gap calls.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Every one commits high treason who, in Canada",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "kills or attempts to kill Her Majesty, or does her any bodily harm tending to death or destruction, maims or wounds her, or imprisons or restrains her",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "levies war against Canada or does any act preparatory thereto",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "assists an enemy at war with Canada, or any armed forces against whom Canadian Forces are engaged in hostilities",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "whether or not a state of war exists between Canada and the country whose forces they are",
+     "carriedBy": "UNACCOUNTED"
+    }
+   ],
+   "bilingual": "Versions agree: 'qu’un état de guerre existe ou non entre le Canada et le pays auquel ces autres forces appartiennent'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Meaning of 'Her Majesty' and 'Canadian Forces'",
+     "where": "outside s. 46 (Interpretation Act, National Defence Act); not in packet",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-46-2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Offence-creating provision; prohibition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "'Every one'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "wrong",
+     "reason": "The summary of (b) to (e) loses law: (b) drops 'any sketch, plan, model, article, note or document of a military or scientific character' and the knowledge element; (e)'s conspiracy limb for (b) is dropped ('conspires to commit high treason or the force offence' covers only (c)).",
+     "quote": "conspires with any person to do anything mentioned in paragraph (b)",
+     "fix": "state (b) in full (information or any sketch, plan, model, article, note or document of a military or scientific character, communicated or made available to an agent of a state other than Canada) and (e) as: conspires to do, or forms and manifests by an overt act an intention to do, anything in (b)."
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "Paragraph (b)'s fault element is a condition of that limb and is carried nowhere.",
+     "quote": "that he knows or ought to know may be used by that state for a purpose prejudicial to the safety or defence of Canada",
+     "fix": "add the condition for (b): 'the person knows or ought to know the information may be used by that state for a purpose prejudicial to the safety or defence of Canada'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No penalty in s. 46; the treason penalties are in s. 47(2), which is not encoded (gap call).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in s. 46(2); incoming notwithstanding edge from CC-46-3 is correctly placed.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "None of the three encoded definitions (mental disorder, motor vehicle, indictment) is used by this provision; other defined terms are gap calls.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Every one commits treason who, in Canada",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "uses force or violence for the purpose of overthrowing the government of Canada or a province",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "without lawful authority, communicates or makes available to an agent of a state other than Canada, military or scientific information",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "or any sketch, plan, model, article, note or document of a military or scientific character",
+     "carriedBy": "UNACCOUNTED"
+    },
+    {
+     "phrase": "that he knows or ought to know may be used by that state for a purpose prejudicial to the safety or defence of Canada",
+     "carriedBy": "UNACCOUNTED"
+    },
+    {
+     "phrase": "conspires with any person to commit high treason or to do anything mentioned in paragraph (a)",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "forms an intention to do anything that is high treason or that is mentioned in paragraph (a) and manifests that intention by an overt act",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "conspires with any person to do anything mentioned in paragraph (b)",
+     "carriedBy": "UNACCOUNTED"
+    },
+    {
+     "phrase": "forms an intention to do anything mentioned in paragraph (b) and manifests that intention by an overt act",
+     "carriedBy": "statement (only by the loose 'those things')"
+    }
+   ],
+   "bilingual": "Versions agree; FR (b) 'alors qu’il sait ou devrait savoir que cet État peut s’en servir à des fins préjudiciables à la sécurité ou à la défense du Canada' confirms the dropped fault element.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "s. 46(4) deeming (the act of conspiring is an overt act of treason) is not encoded",
+     "where": "Criminal Code s. 46(4)",
+     "limits": "statement (overt-act limbs (d), (e))"
+    },
+    {
+     "what": "Treason penalties (life / 14 years depending on paragraph and state of war) are not encoded",
+     "where": "Criminal Code s. 47(2)",
+     "limits": "amounts (no penalty rule for treason in the slice)"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-46-3",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Extends the offences to citizens and those owing allegiance out of Canada; prohibition matches ss. 46(1)-(2), and the statement records the reasoning.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "'the Act' is the actor convention for definition rules, left over from the first encoding; the norm is borne by the class the text names.",
+     "quote": "a Canadian citizen or a person who owes allegiance to Her Majesty in right of Canada",
+     "fix": "'a Canadian citizen or a person who owes allegiance to Her Majesty in right of Canada'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful; 'high treason, or treason' reads respectively against (1) and (2), as paragraphs (a) and (b) do.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The citizenship/allegiance class is carried; 'while in or out of Canada' is in the statement.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no dollar amount, rate or term; nothing to carry.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Two notwithstanding edges sit on 46(3), which contains 'Notwithstanding subsection (1) or (2)', and point at 46(1) and 46(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "None of the three encoded definitions (mental disorder, motor vehicle, indictment) is used by this provision; other defined terms are gap calls.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Notwithstanding subsection (1) or (2)",
+     "carriedBy": "overrides"
+    },
+    {
+     "phrase": "a Canadian citizen or a person who owes allegiance to Her Majesty in right of Canada",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "commits high treason if, while in or out of Canada, he does anything mentioned in subsection (1)",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "commits treason if, while in or out of Canada, he does anything mentioned in subsection (2)",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: 'Nonobstant les paragraphes (1) ou (2), un citoyen canadien ou un individu qui doit allégeance à Sa Majesté du chef du Canada et qui, se trouvant au Canada ou à l’étranger'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Who 'owes allegiance to Her Majesty in right of Canada'",
+     "where": "outside the statute text in the packet (case law)",
+     "limits": "conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-47-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Fixes the punishment for high treason; penalty.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The sentencing court bears the 'shall be sentenced' duty.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Verbatim in substance: indictable offence, mandatory imprisonment for life.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "None in the text.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The term (imprisonment for life) is carried in the statement, the pilot's prose form; no dollar amount or term of years.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in s. 47(1).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Uses 'indictable offence', not the encoded term 'indictment'; no encoded definition applies.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Every one who commits high treason",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "is guilty of an indictable offence",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "shall be sentenced to imprisonment for life",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: 'est coupable d’un acte criminel et doit être condamné à l’emprisonnement à perpétuité'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "s. 47(4) (life sentence under (1) is a minimum punishment for the purposes of Part XXIII) is not encoded and carries no edge",
+     "where": "Criminal Code s. 47(4)",
+     "limits": "statement (sentencing consequences)"
+    },
+    {
+     "what": "Part XXIII sentencing provisions and parole ineligibility",
+     "where": "Criminal Code Part XXIII (outside the closure)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-47-3",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "'No person shall be convicted' forbids a conviction; prohibition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "A court.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "contestable",
+     "reason": "The statement follows the English, which covers high treason or treason; the French covers high treason only, so the shared meaning may be narrower than the statement.",
+     "quote": "Nul ne peut être déclaré coupable de haute trahison sur la déposition d’un seul témoin",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The corroboration carve-out is carried in full.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no dollar amount, rate or term; nothing to carry.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision; no formula is needed.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in s. 47(3).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "None of the three encoded definitions (mental disorder, motor vehicle, indictment) is used by this provision; other defined terms are gap calls.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "No person shall be convicted of high treason or treason on the evidence of only one witness",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "unless the evidence of that witness is corroborated in a material particular by evidence that implicates the accused",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions diverge: EN 'high treason or treason', FR 'Nul ne peut être déclaré coupable de haute trahison sur la déposition d’un seul témoin' (no 'trahison'); shared meaning is contestable, escalated.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Resolution of the EN/FR divergence on whether treason is covered",
+     "where": "bilingual interpretation (Layer 6 adjudication)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Does the s. 47(3) corroboration requirement apply to treason as well as high treason?",
+     "readingA": "Yes: the English 'No person shall be convicted of high treason or treason on the evidence of only one witness' is express, and the French omission reads as a drafting slip; the statement stands.",
+     "readingB": "High treason only: the French 'Nul ne peut être déclaré coupable de haute trahison sur la déposition d’un seul témoin' is narrower, and the shared meaning of the two versions is the narrower one; the statement must drop 'or treason'.",
+     "turnsOn": "Whether the shared-meaning rule yields the narrower French reading or is displaced by evident legislative intent (the marginal note 'Corroboration' and s. 47's coverage of both offences); decides whether a treason conviction on one uncorroborated witness is barred."
+    }
+   ],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CC-235-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Offence plus mandatory punishment; penalty is the right kind for 'shall be sentenced to imprisonment for life'.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The norm binds the sentencing court; the actor names it.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Verbatim copy of s. 235(1).",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The subsection attaches no condition beyond the offence itself.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The only measure, imprisonment for life, is in the statement, which rule-shape.md allows for prose rules.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula; the pilot carries computation in prose (rule-shape.md records this as debt for the pilot, not a defect).",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "s. 235(1) contains no override words. s. 235(2) ('is a minimum punishment') is a separate, unencoded subsection; any edge would sit there, not here.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No encoded definition is used ('indictment' does not appear). 'first degree murder' and 'second degree murder' are classified in s. 231, outside the closure (gap call).",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "Every one who commits first degree murder or second degree murder",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "is guilty of an indictable offence",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "shall be sentenced to imprisonment for life",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: 'est coupable d’un acte criminel et doit être condamné à l’emprisonnement à perpétuité'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "s. 235(2), life imprisonment is a minimum punishment for Part XXIII",
+     "where": "s. 235(2), not encoded",
+     "limits": "statement (minimum character of the sentence not recorded)"
+    },
+    {
+     "what": "classification of murder as first or second degree",
+     "where": "s. 231, outside the closure",
+     "limits": "statement, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "C"
+  },
+  {
+   "rule": "CC-264-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Offence-creating provision ('commits an offence'); prohibition fits.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "'Everyone' matches the text.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful paraphrase of the mental element, lawful-authority limit and objective test; 'are harassing' for 'would be harassing' does not change the shared meaning (FR 'pourrait la harceler'). The missing circumstances phrase is charged to conditions, where extent limits belong.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "wrong",
+     "reason": "The objective-test condition drops 'in all the circumstances', the words fixing the context the reasonable-expectation test is applied in (FR 'compte tenu du contexte'). Neither statement nor conditions carries it.",
+     "quote": "if, in all the circumstances, the conduct could reasonably be expected",
+     "fix": "Fourth condition: 'in all the circumstances, the conduct could reasonably be expected to cause the other person to believe that their safety, or the safety of anyone known to them, is threatened'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision has no amount or term beyond what the statement carries; absence of the key is ok.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the provision.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words in s. 264(1); s. 264(6)'s greater-certainty edge correctly sits on CC-264-6.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "The rule turns on 'safety', which s. 264(6), encoded in the block as definition rule CC-264-6, clarifies for the whole section; the link is absent (error pattern 17; the accounting tool only scans s. 2 terms, so it did not flag it).",
+     "quote": "the conduct could reasonably be expected to cause that other person to believe that the other person’s safety",
+     "fix": "Link CC-264-6 (safety includes psychological safety)."
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "with intent to harass another person",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "knowing that, or being reckless as to whether, they would be harassing another person",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "without lawful authority",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "conduct referred to in subsection (2)",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "in all the circumstances",
+     "carriedBy": "UNACCOUNTED"
+    },
+    {
+     "phrase": "could reasonably be expected to cause that other person to believe",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "or the safety of anyone known to the other person",
+     "carriedBy": "statement, conditions"
+    }
+   ],
+   "bilingual": "Versions agree: FR 'sauf autorisation légitime', 'en sachant ou sans se soucier qu’il pourrait la harceler', 'compte tenu du contexte' match the EN; FR confirms the dropped circumstances phrase.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "the list of prohibited conduct",
+     "where": "s. 264(2), not encoded (summarised in the conditions)",
+     "limits": "conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "C"
+  },
+  {
+   "rule": "CC-264-3",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Punishment provision; penalty.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Sentencing court for the s. 264 offence.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Both hybrid branches carried; indictable maximum of 10 years correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "No conditions beyond the offence; the Crown election between branches is not a textual condition here.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The 10-year maximum is in the statement, allowed for prose rules.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No encoded definition used ('indictable offence', not 'indictment').",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "guilty of an offence punishable on summary conviction",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: 'soit d’un acte criminel passible d’un emprisonnement maximal de dix ans' / 'soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "maximum punishment on summary conviction",
+     "where": "general summary-conviction penalty provision (s. 787), outside the closure",
+     "limits": "statement, amounts"
+    },
+    {
+     "what": "aggravating factor and reasons duty",
+     "where": "s. 264(4) and (5), not encoded",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "C"
+  },
+  {
+   "rule": "CC-264-6",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Fixes the reach of 'safety' for the section; definition is the right kind.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithful to the text, scope words kept.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "None in the text.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision has no amount or term beyond what the statement carries; absence of the key is ok.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "forGreaterCertainty edge sits on s. 264(6), which contains the words, and targets the section the words name; targetEncoded false is correct since no rule's provision is '264'. A reader would combine it with s. 264(1), where 'safety' is used; see the CC-264-1 defLinks finding.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Uses no other defined term.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "For the purposes of this section, and for greater certainty",
+     "carriedBy": "overrides"
+    },
+    {
+     "phrase": "a person’s safety includes their psychological safety",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: 'Il est entendu que, pour l’application du présent article, la sécurité d’une personne vise également sa sécurité psychologique'.",
+   "accountingFindings": [],
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "C"
+  },
+  {
+   "rule": "CC-380-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Offence-creating chapeau; prohibition fits, with penalties split to (a) and (b).",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "'every one' matches.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "wrong",
+     "reason": "Two extent phrases are dropped: the means need not be a false pretence, and the victim need not be ascertained. Neither statement nor conditions carries them, so operative-phrase accounting fails.",
+     "quote": "whether or not it is a false pretence within the meaning of this Act, defrauds the public or any person, whether ascertained or not",
+     "fix": "Add: 'whether or not the means is a false pretence within the meaning of the Act' and 'the public or any person, whether ascertained or not'."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Means and subject-matter conditions carried.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amount in the chapeau; the thresholds belong to (a) and (b).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation in the chapeau.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No encoded definition used. 'valuable security' (s. 2) and 'false pretence' (s. 361) are defined outside the closure (gap call).",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "by deceit, falsehood or other fraudulent means",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "whether or not it is a false pretence within the meaning of this Act",
+     "carriedBy": "UNACCOUNTED"
+    },
+    {
+     "phrase": "defrauds the public or any person",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "whether ascertained or not",
+     "carriedBy": "UNACCOUNTED"
+    },
+    {
+     "phrase": "of any property, money or valuable security or any service",
+     "carriedBy": "statement, conditions"
+    }
+   ],
+   "bilingual": "Versions agree: 'constituant ou non un faux semblant au sens de la présente loi, frustre le public ou toute personne, déterminée ou non, de quelque bien, service, argent ou valeur'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "definitions of 'valuable security' and 'false pretence'",
+     "where": "s. 2 and s. 361, outside the closure",
+     "limits": "conditions, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "C"
+  },
+  {
+   "rule": "CC-380-1A",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Penalty tier.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Sentencing court for a s. 380(1) conviction.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Both triggers (testamentary instrument; value exceeds $5,000) and the 14-year maximum are correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Disjunctive trigger carried; 'exceeds' kept strict.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Five thousand dollars and fourteen years are in statement/conditions, allowed for prose rules.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula; the pilot carries computation in prose (rule-shape.md records this as debt for the pilot, not a defect). Boundary: $5,000 exactly falls outside (a) and inside (b); $5,000.01 inside (a); the prose comparators match the text.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "'testamentary instrument' is defined in s. 2 but not encoded in the pilot (gap call); no encoded definition is used.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "is guilty of an indictable offence and liable to a term of imprisonment not exceeding fourteen years",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "where the subject-matter of the offence is a testamentary instrument",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "the value of the subject-matter of the offence exceeds five thousand dollars",
+     "carriedBy": "statement, conditions"
+    }
+   ],
+   "bilingual": "Versions agree: 'passible d’un emprisonnement maximal de quatorze ans, si l’objet de l’infraction est un titre testamentaire ou si la valeur de l’objet de l’infraction dépasse cinq mille dollars'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "definition of 'testamentary instrument'",
+     "where": "s. 2, not encoded in the pilot",
+     "limits": "conditions, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [
+    "A testamentary instrument worth $5,000 or less satisfies the words of both (a) and (b); see the escalation on CC-380-1B."
+   ],
+   "sitting": "C"
+  },
+  {
+   "rule": "CC-380-1B",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Penalty tier.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Sentencing court for a s. 380(1) conviction.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Both hybrid branches and the two-year indictable maximum are correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "'does not exceed five thousand dollars' carried exactly; it mirrors the text, which itself does not exclude testamentary instruments.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Five thousand dollars and two years are in statement/conditions.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula; the pilot carries computation in prose (rule-shape.md records this as debt for the pilot, not a defect). Boundary: $5,000 inside (b), $5,000.01 outside; matches the text.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No encoded definition used.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "of an indictable offence and is liable to imprisonment for a term not exceeding two years",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "of an offence punishable on summary conviction",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "where the value of the subject-matter of the offence does not exceed five thousand dollars",
+     "carriedBy": "statement, conditions"
+    }
+   ],
+   "bilingual": "Versions agree: 'si la valeur de l’objet de l’infraction ne dépasse pas cinq mille dollars'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "maximum punishment on summary conviction",
+     "where": "general summary-conviction penalty provision, outside the closure",
+     "limits": "statement, amounts"
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Which tier governs fraud whose subject-matter is a testamentary instrument valued at $5,000 or less?",
+     "readingA": "Paragraph (a) only: it names testamentary instruments specifically ('where the subject-matter of the offence is a testamentary instrument'), so the specific trigger displaces the general value test in (b).",
+     "readingB": "Both tiers' words are met ('where the value of the subject-matter of the offence does not exceed five thousand dollars'), so (b) is also available and the encoding needs no carve-out.",
+     "turnsOn": "Whether CC-380-1B's condition needs 'and the subject-matter is not a testamentary instrument'; maximum 14 years vs 2 years / hybrid."
+    }
+   ],
+   "guidanceNotes": [],
+   "sitting": "C"
+  },
+  {
+   "rule": "CC-380-11",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Mandatory minimum; penalty.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Court sentencing after prosecution on indictment.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Mode of prosecution, aggregate across one or more offences, strict 'exceeds' and two-year minimum all carried.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions carried.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "One million dollars and two years are in statement/conditions.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No typed formula; the pilot carries computation in prose (rule-shape.md records this as debt for the pilot, not a defect). Boundary: total of exactly $1,000,000 does not trigger; $1,000,000.01 does; the prose matches.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words; the minimum sits alongside the (a)/(b) maxima without displacing words in the text.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "missing",
+     "reason": "Layer 1 D1 flags 'indictment' unlinked to CC-2-IND (reported, not re-decided). Contrary-intention check: 'prosecuted on indictment' names the mode of procedure set against summary conviction in s. 380(1)(b), so the link should carry a note that the s. 2 inclusive sense ('includes an information') does not widen the trigger to summary proceedings.",
+     "quote": "When a person is prosecuted on indictment",
+     "fix": "Link CC-2-IND with a note that the using phrase denotes the indictable mode of prosecution."
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "prosecuted on indictment and convicted of one or more offences referred to in subsection (1)",
+     "carriedBy": "statement, conditions"
+    },
+    {
+     "phrase": "shall impose a minimum punishment of imprisonment for a term of two years",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "if the total value of the subject-matter of the offences exceeds one million dollars",
+     "carriedBy": "statement, conditions"
+    }
+   ],
+   "bilingual": "Versions agree: 'après avoir été poursuivie par acte d’accusation' ... 'si la valeur totale de l’objet des infractions en cause dépasse un million de dollars'.",
+   "accountingFindings": [
+    {
+     "rule": "CC-380-11",
+     "field": "defLinks",
+     "check": "D1",
+     "evidence": "defined term 'indictment' is used in the provision text but its definition (CC-2-IND) is not linked",
+     "target": "CC-2-IND"
+    }
+   ],
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "C"
+  },
+  {
+   "rule": "CC-718",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Purpose statement carried as definition under the pilot convention, strain recorded in the statement.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition-kind rules carry 'the Act'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "wrong",
+     "reason": "The labels for paragraphs (a) to (f) drop the carve-out on separation ('where necessary'), turning a qualified objective into an unqualified one, and drop acknowledgment of harm from (f). The paragraphs are not otherwise encoded, so the labels are the only carrier.",
+     "quote": "(c) to separate offenders from society, where necessary;",
+     "fix": "Label (c) as 'separation of offenders where necessary' and (f) as 'promoting responsibility and acknowledgment of harm', or quote the paragraphs."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "None in the text.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision has no amount or term beyond what the statement carries; absence of the key is ok.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No encoded definition used.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "The fundamental purpose of sentencing is to protect society",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "by imposing just sanctions that have one or more of the following objectives",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "where necessary",
+     "carriedBy": "UNACCOUNTED"
+    },
+    {
+     "phrase": "and acknowledgment of the harm done to victims or to the community",
+     "carriedBy": "UNACCOUNTED"
+    }
+   ],
+   "bilingual": "Versions agree: 'c) isoler, au besoin, les délinquants du reste de la société' carries the same qualifier as 'where necessary'.",
+   "accountingFindings": [],
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "C"
+  }
+ ],
+ "notChecked": [
+  "case law",
+  "guidance divergence",
+  "provisions outside the closure",
+  "versions after the pinned date"
+ ]
+}

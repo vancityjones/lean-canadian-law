@@ -1,0 +1,29 @@
+{
+ "rules": {
+  "EIA-14-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "EIA-14-1-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "EIA-16-4": {
+   "cases": 2,
+   "comparators": []
+  },
+  "EIA-17": {
+   "cases": 2,
+   "comparators": []
+  },
+  "EIA-19-2": {
+   "cases": 2,
+   "comparators": []
+  },
+  "EIA-20-1": {
+   "cases": 2,
+   "comparators": []
+  }
+ },
+ "theorems": 12
+}

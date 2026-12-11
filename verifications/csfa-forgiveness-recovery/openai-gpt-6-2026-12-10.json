@@ -1,0 +1,2937 @@
+{
+  "header": {
+    "block": "csfa-forgiveness-recovery",
+    "agentRole": "Independent Layer 4 verification",
+    "modelFamily": "OpenAI",
+    "modelVersion": "GPT-6 (Codex)",
+    "writerFamily": "Anthropic Claude, claude-opus-5-5",
+    "date": "2026-12-10",
+    "statementHash": "stmt-08596f14",
+    "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), Justice Canada XML 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-03-26, LIMS current-date 2026-03-31, English and French",
+    "upstreamCommit": "50cc2ca0c2f32349b85b8c80342d76dd8d8455b9",
+    "packet": "One local packet per rule. Bilingual section text from the pinned XML, rule data, definition closure, override relationships, and error patterns.",
+    "rulesSha256": "66dcba7d46a6556f56a36e34948a53b76f8c5baf9d998bea9ba6fb759b3a4b51",
+    "xmlSha256": {
+      "en": "054743466a7c1ce97dd33421ae8cc8be9404b9d7e4e5f22c0dc41e9160537279",
+      "fr": "3220a8050918700f88e7fd3e2d23082e81f804ce65822ce79bf131365285b580"
+    }
+  },
+  "mechanical": {
+    "lakeBuild": "passed",
+    "lakeBuildEvidence": "Upstream GitHub Actions build of CaLaw on 50cc2ca0c2f32349b85b8c80342d76dd8d8455b9",
+    "lakeBuildUrl": "https://github.com/richardsondx/lean-canadian-law/actions/runs/48609234351/job/149376678838",
+    "slice": "passed",
+    "sliceEvidence": "Local Lean 4.23.0 on CaLaw/Rules/CsfaForgivenessRecovery.lean",
+    "golden": "passed",
+    "counts": "passed",
+    "regeneration": "passed",
+    "regenerationEvidence": "The upstream generator reproduced both committed block outputs from the pinned English XML and its structural parse.",
+    "quoteChecks": 41,
+    "overrideWordChecks": 1
+  },
+  "accounting": {
+    "status": "not-applicable",
+    "note": "The block contains prose rules and has no block-specific accounting variables file."
+  },
+  "aggregate": {
+    "scope": {
+      "rules": 41,
+      "fields": 328
+    },
+    "fieldVerdicts": {
+      "ok": 327,
+      "contestable": 1
+    },
+    "bilingual": {
+      "agree": 38,
+      "diverge-shared-meaning": 3
+    },
+    "disagreements": [
+      {
+        "rule": "CSFA-9.2-2",
+        "field": "overrides",
+        "earlier": "wrong",
+        "blind": "ok",
+        "note": "The blind reading treated the prescribed day as the grant's original effective-time rule. The prior judge applies the gate-to-grant edge convention. This is a graph representation question."
+      },
+      {
+        "rule": "CSFA-10-2",
+        "field": "overrides",
+        "earlier": "wrong",
+        "blind": "ok",
+        "note": "The blind reading treats the two date cases as distinct from inception. The French Toutefois supports the prior judge's proposal to join the two records with an exception edge."
+      },
+      {
+        "rule": "CSFA-10.1-2",
+        "field": "overrides",
+        "earlier": "wrong",
+        "blind": "ok",
+        "note": "The blind reading treats deaths before commencement as their own date case. The French transition marker supports an exception edge. The XML confirms the section and subsection share their commencement date."
+      },
+      {
+        "rule": "CSFA-11-A",
+        "field": "actor",
+        "earlier": "wrong",
+        "blind": "contestable",
+        "note": "Both reviews identify the lender as the rights holder. The blind verdict records a contestable choice between the holder and the beneficiary in the actor field."
+      },
+      {
+        "rule": "CSFA-11-B",
+        "field": "defLinks",
+        "earlier": "wrong",
+        "blind": "ok",
+        "note": "After comparison, I confirmed the encoded duty imports other definition links through the antecedent and omits the severe permanent disability link. Consistent treatment of that trigger supports adding the link. The blind field verdict is retained in the record."
+      }
+    ],
+    "commencement10_1": {
+      "en": {
+        "section": "2005-06-29",
+        "(1)": "2005-06-29",
+        "(2)": "2005-06-29"
+      },
+      "fr": {
+        "section": "2005-06-29",
+        "(1)": "2005-06-29",
+        "(2)": "2005-06-29"
+      }
+    },
+    "blockGaps": [
+      {
+        "what": "Historical loan-year meanings",
+        "where": "Section 2(3) and Canada Student Loans Act",
+        "fields": [
+          "statement",
+          "defLinks"
+        ]
+      },
+      {
+        "what": "Electronic documents and communications",
+        "where": "Section 2(4)",
+        "fields": [
+          "statement"
+        ]
+      }
+    ]
+  },
+  "rules": [
+    {
+      "rule": "CSFA-2-MINISTER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines a statutory office."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The text identifies a Privy Council member designated for this Act."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Membership and designation by the Governor in Council are both carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The definition contains no operative displacement."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The office designation uses no separate definition from this slice."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "member of the Queen’s Privy Council",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "designated by the Governor in Council",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-LENDER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines the counterpart to the Minister."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule carries both entity alternatives and the section 5 agreement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The entity alternative and the agreement are separate cumulative requirements."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The Bank Act and section 5 are cross-references in a definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule links the Minister. The Bank Act and section 5 limits are stated."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of financial institution and the agreement power",
+          "where": "Bank Act and section 5 of this Act",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "financial institution within the meaning of the Bank Act",
+          "field": "statement"
+        },
+        {
+          "language": "en",
+          "quote": "a party to an agreement with the Minister",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-PRESCRIBED",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The English interpretation clause assigns the meaning of prescribed."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule preserves the Minister and regulation branches."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The form and information branch applies to the Minister, with other uses assigned to regulations."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The two branches assign authority within the definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Minister is linked. The implementing regulations are a source gap."
+        }
+      },
+      "bilingual": {
+        "verdict": "diverge-shared-meaning",
+        "reason": "The English standalone definition is expressly marked English only. The quoted French 9.2 clauses specify regulations directly for the uses reviewed.",
+        "anchors": {
+          "en": [
+            "(Version anglaise seulement)"
+          ],
+          "fr": [
+            "conditions réglementaires",
+            "jour prévu par règlement"
+          ]
+        },
+        "relatedSection": "9.2"
+      },
+      "gapCalls": [
+        {
+          "what": "Texts prescribing the conditions and day",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "prescribed by the Minister",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "prescribed by the regulations",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-QUALIFYING-STUDENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines the class of qualifying students."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the status, enrolment and financially possible attendance tests."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three paragraphs are cumulative. The alternatives and attendance modes appear within their own paragraphs."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cited Acts supply meanings for status alternatives."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The institution, both attendance modes, period and post-secondary level are linked. External status definitions are identified."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "External legal status definitions",
+          "where": "Indian Act and Immigration and Refugee Protection Act",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "who is a Canadian citizen",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "qualified for enrolment or is enrolled",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "if it is financially possible",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-DESIGNATED-EDUCATIONAL-INSTITUTION",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision defines a class of institutions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The class includes both Act designations and specified institutions under the separate loan Act."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Either route suffices for the stated classification."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The reference to another Act extends the class without displacing another encoded rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The designation provision and separate Act meaning are recorded as gaps."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Designation procedure and separate Act meaning",
+          "where": "Section 3(1) and Canada Student Loans Act",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "designated pursuant to subsection 3(1)",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "includes a specified educational institution",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-BORROWER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include borrower and emprunteur, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of borrower",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-STUDENT-LOAN",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include student loan and prêt d’études, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of student loan",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-FINANCIAL-ASSISTANCE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include financial assistance and aide financière, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of financial assistance",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-SEVERE-PERMANENT-DISABILITY",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include severe permanent disability and invalidité grave et permanente, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of severe permanent disability",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-UNDERSERVED-COMMUNITY",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include underserved rural or remote community and collectivité rurale ou éloignée mal desservie, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of underserved rural or remote community",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-FAMILY-PHYSICIAN",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include family physician and médecin de famille, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of family physician",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-NURSE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include nurse and infirmier, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of nurse",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-NURSE-PRACTITIONER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include nurse practitioner and infirmier praticien, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of nurse practitioner",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-EARLY-CHILDHOOD-EDUCATOR",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include early childhood educator and éducateur de la petite enfance, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of early childhood educator",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-DENTIST",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include dentist and dentiste, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of dentist",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-DENTAL-HYGIENIST",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include dental hygienist and hygiéniste dentaire, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of dental hygienist",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-PHARMACIST",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include pharmacist and pharmacien, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of pharmacist",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-MIDWIFE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include midwife and sage-femme, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of midwife",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-TEACHER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include teacher and enseignant, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of teacher",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-SOCIAL-WORKER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include social worker and travailleur social, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of social worker",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-PSYCHOLOGIST",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include psychologist and psychologue, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of psychologist",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-PERSONAL-SUPPORT-WORKER",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include personal support worker and préposé aux services de soutien à la personne, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of personal support worker",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-PHYSIOTHERAPIST",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include physiotherapist and physiothérapeute, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of physiotherapist",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-FULL-TIME-STUDENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include full-time student and étudiant à temps plein, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of full-time student",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-PART-TIME-STUDENT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include part-time student and étudiant à temps partiel, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of part-time student",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-PERIOD-OF-STUDIES",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include period of studies and période d’études, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of period of studies",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-2-POST-SECONDARY-SCHOOL-LEVEL",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) assigns the term's meaning by reference to regulations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act makes the assignment for purposes of this Act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statutory lists include post-secondary school level and niveau postsecondaire, and the rule identifies their regulatory source."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The assignment applies within the Act, subject to the separately scoped historical rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An assignment by reference does not displace another rule within this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule records the outside source of the meaning. It does not consume another encoded definition."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Operative regulatory definition of post-secondary school level",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "have the meanings assigned by the regulations",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-9.2-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The permissive verb confers discretion to forgive a loan amount."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister exercises the discretion."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement carries the prescribed conditions, new work in the specified community and the occupation list."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The student loan, qualified borrower, commencement of work, location and thirteen alternative occupations are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The occupational branches and prescribed conditions belong to this grant of power."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The actor, borrower, loan, prescription, place and all thirteen occupations link to the interpretation rules."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed forgiveness conditions and amounts",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "conditions",
+            "amounts"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "may forgive an amount",
+          "field": "kind"
+        },
+        {
+          "language": "en",
+          "quote": "meets the prescribed conditions",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "begins to work",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "underserved rural or remote community",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-9.2-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This provision fixes the time at which the forgiveness takes effect."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The timing is set by the Act and the prescribed day."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule preserves the effect date and identifies the forgiveness to which it attaches."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "This is the prescribed effective date of forgiveness under subsection (1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text supplies the effective time from the outset and leaves the grant power intact."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The link captures the authority for prescribing the day."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "The prescribed day of effectiveness",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "takes effect on the prescribed day",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-9.2-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister has discretion to make the purchase agreement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister holds the statutory power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The English originator restriction is carried. It supplies the narrower reading of the bilingual wording."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The link to the forgiveness purpose, the lender counterparty and the originating loan are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The purpose reference connects two powers without displacing their terms."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Minister, lender and student loan are the applicable defined terms."
+        }
+      },
+      "bilingual": {
+        "verdict": "diverge-shared-meaning",
+        "reason": "The French clause does not say the counterparty originated the loan. The encoded English restriction supplies a narrower reading compatible with purchasing the corresponding debt in the French clause.",
+        "anchors": {
+          "en": [
+            "student loan made by the lender"
+          ],
+          "fr": [
+            "rachat d’une créance"
+          ]
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "For the purposes of subsection (1)",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "student loan made by the lender",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-10-1A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Death extinguishes the specified obligations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The obligations belong to the qualifying borrower."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule carries all obligations for the student loan within the prescribed class."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The loan class and death trigger are both present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The adjacent payment duty has its own rule. The ordinary death clause is stated directly."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, student loan and prescribed are linked."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Classes of loans prescribed for termination",
+          "where": "Regulations under paragraph 15(1)(j)",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "All obligations of a borrower",
+          "field": "statement"
+        },
+        {
+          "language": "en",
+          "quote": "if the borrower dies",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-10-1B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Minister must make the payment on the statutory trigger."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister bears the payment duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule preserves the lender as payee and the cross-referenced measure of payment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Termination of the obligations on death triggers the amounts in subparagraph 5(a)(iii)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The words connect the payment to the exemption without setting a priority rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The duty and its trigger use Minister, lender, borrower, student loan and prescribed."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "The referenced payment measure",
+          "where": "Subparagraph 5(a)(iii)",
+          "fields": [
+            "amounts"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "in that event the Minister shall pay",
+          "field": "statement"
+        },
+        {
+          "language": "en",
+          "quote": "amounts referred to in subparagraph 5(a)(iii)",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-10-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The transition terminates obligations for the earlier death case."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The affected obligations belong to the borrower who died earlier."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule retains the commencement of subsection (2) as the effective time."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The earlier death, same loan class and commencement date are all carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The separately stated transition fixes its own timing for its distinct historical facts."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower, student loan and prescribed carry the scope imported by the such-loan reference."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Historical commencement and prescribed-loan scope",
+          "where": "Commencement record and regulations under paragraph 15(1)(j)",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "before this subsection comes into force",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "on the day on which this subsection comes into force",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-10.1-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Death terminates obligations under the direct-loan branch."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The affected obligations belong to the borrower."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule preserves the section 6.1 agreement as its loan relationship."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "A loan made under that agreement and borrower death trigger the rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states the termination directly."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower is linked. The section 6.1 agreement is a separate provision."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Authority for the agreement",
+          "where": "Section 6.1",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "agreement entered into under section 6.1",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "if the borrower dies",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-10.1-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is the transitional extinguishment for a prior death."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The affected obligations belong to the borrower who died before commencement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both language versions give the same commencement date on the pinned XML metadata."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The earlier death, section 6.1 loan and delayed termination are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The transition states its own historical conditions and effect."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Borrower is linked and the imported loan class is preserved."
+        }
+      },
+      "bilingual": {
+        "verdict": "diverge-shared-meaning",
+        "reason": "English points to commencement of the section and French to subsection (1). The LIMS attributes record 2005-06-29 for both objects in both languages.",
+        "anchors": {
+          "en": [
+            "before this section comes into force"
+          ],
+          "fr": [
+            "avant la date d’entrée en vigueur du paragraphe (1)"
+          ]
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Authority for the agreement",
+          "where": "Section 6.1",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "before this section comes into force",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "on the day on which this section comes into force",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-11-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This clause extinguishes rights, with the payment obligation handled by the sibling rule."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text frames the effect as the extinction of the lender's rights. The actor field picks the borrower as the beneficiary rather than the holder of those rights.",
+          "language": "en",
+          "quote": "All rights of the lender"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule limits the effect to lender rights and preserves the Minister's satisfaction test."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prescribed loan class, specified information, disability nexus and permanent inability to repay are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The rights terminate on the statutory condition. The adjacent payment is a separate duty."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rights holder, borrower, loan, Minister, disability and prescribed status are linked."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed classes and the meaning of disability",
+          "where": "Canada Student Financial Assistance Regulations (SOR/95-329)",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should the actor field identify the holder of the extinguished rights or the protected borrower?",
+          "readingA": {
+            "reading": "The lender holds the rights the statute extinguishes.",
+            "basis": "All rights of the lender"
+          },
+          "readingB": {
+            "reading": "The borrower is the party protected by the extinction.",
+            "basis": "against a borrower"
+          },
+          "whatTurnsOnIt": "Actor attribution for queries and combinations across rules."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "All rights of the lender against a borrower",
+          "field": "statement"
+        },
+        {
+          "language": "en",
+          "quote": "provided by or on behalf of the borrower",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "will never be able to repay it",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-11-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The payment is obligatory when the lender's rights terminate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister bears the payment duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule carries the payment to the lender and its measure by cross-reference."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Termination of the rights supplies the trigger and the payment is measured by the cited subparagraph."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The payment follows termination without displacing an operative provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The legal actors and defined terms in the inherited conditions are linked."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "The referenced payment measure",
+          "where": "Subparagraph 5(a)(iii)",
+          "fields": [
+            "amounts"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "in that event the Minister shall pay",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "amounts referred to in subparagraph 5(a)(iii)",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-11.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The direct-loan rule terminates the borrower's obligations."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The borrower holds the obligations that terminate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The scope is the section 6.1 loan and the lasting inability-to-repay test."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The loan relationship, Minister's information and satisfaction, and causal disability are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The effect follows its own conditions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The borrower, Minister and disability definitions are linked. Section 6.1 is an external dependency of the block."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Authority for the agreement and regulatory disability definition",
+          "where": "Section 6.1 and the regulations",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "All obligations of a borrower",
+          "field": "statement"
+        },
+        {
+          "language": "en",
+          "quote": "agreement entered into under section 6.1",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "will never be able to repay it",
+          "field": "conditions"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-16.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The recoverability provision gives the Minister recovery authority."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister exercises recovery against the borrower."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The fiction operates for recovery of the principal and interest and refers to age at agreement formation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The loan and underage borrower are constrained by the section 6.1 agreement and debt scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge sits on section 16.01 and targets the borrower's age at the agreement."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Loan, borrower and Minister are linked. Full age is a named gap."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Agreement authority and the external age-of-majority rule",
+          "where": "Section 6.1 and applicable provincial or territorial legislation",
+          "fields": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "and interest on the loan",
+          "field": "statement"
+        },
+        {
+          "language": "en",
+          "quote": "as though the borrower had been of full age",
+          "field": "overrides"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-16.02",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The rule gives discretion to grant a waiver on application."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister exercises the waiver power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves the two categories of waiver and the hardship purpose."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The applicant, hardship and two categories of requirements are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This is a discretionary waiver of applicable requirements when exercised."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Minister, qualifying student and borrower are linked."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Actual regulatory or administratively approved requirements",
+          "where": "Regulations and applicable Minister-approved requirements",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "On application by a qualifying student or a borrower",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "to avoid undue hardship",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "form or manner",
+          "field": "statement"
+        }
+      ]
+    },
+    {
+      "rule": "CSFA-16.03",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision gives a remedial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is satisfied and may act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule preserves the causal error, lost entitlement and counterfactual position under the Act."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The satisfaction trigger and the Act-specific limit on the remedy are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision supplies no literal monetary amount attributable to this rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision supplies no numeric computation to encode in this rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The authority is stated directly for the defined error situation."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Minister and financial assistance are linked."
+        }
+      },
+      "bilingual": {
+        "verdict": "agree",
+        "reason": "The two versions support the scope and operative effect encoded for this rule."
+      },
+      "gapCalls": [
+        {
+          "what": "Substantive entitlement to the financial assistance denied",
+          "where": "Act and regulations",
+          "fields": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "Case law",
+        "Guidance divergence",
+        "Provisions outside the closure",
+        "Versions after the pinned date"
+      ],
+      "operativePhrases": [
+        {
+          "language": "en",
+          "quote": "as a result of an error made in the administration",
+          "field": "conditions"
+        },
+        {
+          "language": "en",
+          "quote": "under this Act had the error not been made",
+          "field": "statement"
+        }
+      ]
+    }
+  ],
+  "notChecked": [
+    "Case law",
+    "Guidance divergence",
+    "Provisions outside the closure",
+    "Versions after the pinned date"
+  ]
+}

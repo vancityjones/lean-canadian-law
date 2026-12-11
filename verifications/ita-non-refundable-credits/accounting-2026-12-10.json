@@ -1,0 +1,795 @@
+{
+ "rules": 194,
+ "terms": {
+  "basic personal amount": [
+   "ITA-118-1.1"
+  ],
+  "designated educational institution": [
+   "ITA-118.6-1-DEI"
+  ],
+  "digital news subscription": [
+   "ITA-118.02-1-DNS"
+  ],
+  "eligible dwelling": [
+   "ITA-118.04-1-DWELL"
+  ],
+  "eligible period": [
+   "ITA-118.04-1-PERIOD"
+  ],
+  "eligible search and rescue organization": [
+   "ITA-118.07-1-ORG"
+  ],
+  "eligible search and rescue volunteer services": [
+   "ITA-118.07-1-SERV"
+  ],
+  "eligible volunteer firefighting services": [
+   "ITA-118.06-1"
+  ],
+  "fees for an individual's tuition": [
+   "ITA-118.5-3"
+  ],
+  "fees paid in respect of the occupational, trade or professional examination": [
+   "ITA-118.5-4"
+  ],
+  "financial institution": [
+   "ITA-118.1-20"
+  ],
+  "individual": [
+   "ITA-118.04-1-INDIV"
+  ],
+  "nonqualifying security": [
+   "ITA-118.1-18"
+  ],
+  "qualifying educational program": [
+   "ITA-118.6-1-QEP"
+  ],
+  "qualifying expenditure": [
+   "ITA-118.04-1-QEXP"
+  ],
+  "qualifying home": [
+   "ITA-118.05-1-HOME"
+  ],
+  "qualifying relation": [
+   "ITA-118.04-1-QREL"
+  ],
+  "qualifying renovation": [
+   "ITA-118.04-1-QREN"
+  ],
+  "qualifying student": [
+   "ITA-118.6-1-DEI",
+   "ITA-118.6-1-QS"
+  ],
+  "qualifying subscription expense": [
+   "ITA-118.02-1-QSE"
+  ],
+  "specified educational program": [
+   "ITA-118.6-1-SEP"
+  ],
+  "specified person": [
+   "ITA-118.05-1-SPEC"
+  ],
+  "total charitable gifts": [
+   "ITA-118.1-1-TCG",
+   "ITA-118.1-10.1",
+   "ITA-118.1-7.1",
+   "ITA-118.1-9"
+  ],
+  "total cultural gifts": [
+   "ITA-118.1-1-TCUL",
+   "ITA-118.1-10",
+   "ITA-118.1-7.1"
+  ],
+  "total ecological gifts": [
+   "ITA-118.1-1-TECO",
+   "ITA-118.1-12"
+  ],
+  "total gifts": [
+   "ITA-118.1-1-TG-DEATH"
+  ]
+ },
+ "flags": [
+  {
+   "rule": "ITA-118-1-C",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118-1.1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118-1-A",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118-10",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118-11",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118-11-2025",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.02-1-DNS",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.02-1-QSE",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.02-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'digital news subscription' is used in the provision text but its definition (ITA-118.02-1-DNS) is not linked",
+   "target": "ITA-118.02-1-DNS"
+  },
+  {
+   "rule": "ITA-118.02-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.02-3",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.02-5",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.05-1-HOME",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.05-1-SPEC",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.05-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.05-3",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.05-4",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.06-1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.06-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.06-3",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.07-1-SERV",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.07-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.07-3",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-1-B",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-1-D",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-1-F",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-A",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-B",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-B1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-B1-DEATH",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-B2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-C",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-E",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-G",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-H",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-L",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-L7",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-L8",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-L9",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-L91",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-L92",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-2-Q",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.2-3B",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.3-1-IMP",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.3-1-CERT",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.3-1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.3-1-U18",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.3-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.3-3",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.3-4",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.4-1-B",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.4-1-B1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.4-1-C",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.4-1-E",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'in the absence of' in the provision text is not covered by any override edge's words: ... associated with the activity would not have been necessary in the absence of a dietary restriction or regime; and..."
+  },
+  {
+   "rule": "ITA-118.1-1-TCG",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-1-TCUL",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-1-TECO",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-1-TG",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-1-TG-DEATH",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-3",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-3-TRUST",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-4.1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-5.1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-5.4",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-7",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-13.1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-18",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-19",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'does not apply' in the provision text is not covered by any override edge's words: ...erence to paragraph 251(1)(b)), or (ii) if subparagraph (i) does not apply, the taxpayer deals at arm's length with the donee; and (d) where..."
+  },
+  {
+   "rule": "ITA-118.1-19",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-21",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-22",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-25",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-27",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.1-28",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.5-1-A",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.5-1-B",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.5-1-C",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.5-1-D",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.5-1.1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.5-1.2",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...centage for the taxation year; and b is the amount, if any, deemed to have been paid by the individual under subsection 122.91(1) in respect..."
+  },
+  {
+   "rule": "ITA-118.5-1.2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.5-3",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.5-4",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.6-1-DEI",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.6-1-QS",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.61-1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.61-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.61-4",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.62",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.91",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.91-B1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.91-B2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.94",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.95",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.95-A",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.95-B",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'individual' is used in the provision text but its definition (ITA-118.04-1-INDIV) is not linked",
+   "target": "ITA-118.04-1-INDIV"
+  },
+  {
+   "rule": "ITA-118.02-1-QSE",
+   "field": "amounts",
+   "check": "N1",
+   "evidence": "fraction 1/2 in the provision text appears in no formula, amounts, conditions, or statement of the rules encoding it (ITA-118.02-1-QSE)"
+  },
+  {
+   "rule": "ITA-118.04-1-DWELL",
+   "field": "amounts",
+   "check": "N1",
+   "evidence": "fraction 1/2 in the provision text appears in no formula, amounts, conditions, or statement of the rules encoding it (ITA-118.04-1-DWELL)"
+  }
+ ],
+ "unaccounted": 101
+}

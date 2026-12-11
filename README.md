@@ -549,9 +549,9 @@ route the pilot pointed to: a machine-drafted first pass with
 a full independent second reading. The regime is the Canada
 Workers Benefit (Income Tax Act ss. 122.7, 122.71 and
 122.72), closed over the definitions it uses in ss. 122.6,
-118.6(1) and 252: 41 rules over 33 provisions, the benefit
+118.6(1) and 252: 42 rules over 33 provisions, the benefit
 formulas as typed expressions over exact amounts, 36
-override edges and 88 definition links, in
+override edges and 91 definition links, in
 [CaLaw/Rules/CanadaWorkersBenefit.lean](CaLaw/Rules/CanadaWorkersBenefit.lean).
 The core gained the two rule kinds the pilot found missing
 (application gates and savings), the typed formula field,
@@ -674,20 +674,29 @@ Full lists, all generated, none hand-written:
   time (43 of 125 changed shards checked, all PASS); the log
   states its own state and is updated when the rerun completes.
 
+## Roadmap
+
+<!-- blocks-status:start -->
+Rules blocks: 15 of 50 done, 0 claimed, 35 unclaimed. Block by block: [ROADMAP.md](ROADMAP.md). The upgrade stages: [docs/design-plan.md](docs/design-plan.md). The dated record: [CHANGELOG.md](CHANGELOG.md).
+<!-- blocks-status:end -->
+
+The block plan in ROADMAP.md is the working list. The Design Plan in docs/design-plan.md sets the rules for the upgrade stages, and CHANGELOG.md is the dated record of what landed and when.
+
 ## Provinces and territories
 
 The same work, one public repo per jurisdiction, in this order.
 This repo is the federal layer. A row links once its repo exists;
 the table is updated as each jurisdiction lands.
 
+<!-- provinces:start -->
 | Jurisdiction | Repo | Status |
 |---|---|---|
 | Ontario | [lean-ontario-law](https://github.com/richardsondx/lean-ontario-law) | Done |
 | Alberta | [lean-alberta-law](https://github.com/richardsondx/lean-alberta-law) | Done |
 | British Columbia | [lean-british-columbia-law](https://github.com/richardsondx/lean-british-columbia-law) | Done |
-| Quebec | lean-quebec-law | Not started |
-| Manitoba | lean-manitoba-law | Not started |
-| Saskatchewan | lean-saskatchewan-law | Not started |
+| Quebec | [lean-quebec-law](https://github.com/richardsondx/lean-quebec-law) | Skipped |
+| Manitoba | [lean-manitoba-law](https://github.com/richardsondx/lean-manitoba-law) | Done |
+| Saskatchewan | [lean-saskatchewan-law](https://github.com/richardsondx/lean-saskatchewan-law) | In progress |
 | Nova Scotia | lean-nova-scotia-law | Not started |
 | New Brunswick | lean-new-brunswick-law | Not started |
 | Newfoundland and Labrador | lean-newfoundland-law | Not started |
@@ -695,6 +704,7 @@ the table is updated as each jurisdiction lands.
 | Yukon | lean-yukon-law | Not started |
 | Northwest Territories | lean-northwest-territories-law | Not started |
 | Nunavut | lean-nunavut-law | Not started |
+<!-- provinces:end -->
 
 ## Contributing
 

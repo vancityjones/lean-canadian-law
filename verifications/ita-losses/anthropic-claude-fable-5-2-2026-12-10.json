@@ -1,0 +1,1438 @@
+{
+  "block": "ita-losses",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-0c79a26d",
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual verification: block was drafted and previously second-read only by same-family Google Gemini 4 Neon (claim issue #85, PR #88); this run uses Anthropic Claude Fable 5.2 (claude-fable-5-2) against both English and French I-3.3.xml.",
+  "who": "independent cross-family blind bilingual judge (1 sitting: all 27 rules, EN and FR), Anthropic Claude Fable 5.2 (claude-fable-5-2; contributed run by muzammilrahimi)",
+  "model": "anthropic/claude-fable-5-2",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+  "scope": "27 of 27 rules, 216 of 216 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 27,
+    "rulesAllOk": 8,
+    "fieldsTotal": 216,
+    "countsByVerdict": {
+      "ok": 188,
+      "wrong": 1,
+      "missing": 3,
+      "contestable": 24
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 23,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 4
+      },
+      "actor": {
+        "ok": 22,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 5
+      },
+      "statement": {
+        "ok": 19,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 7
+      },
+      "conditions": {
+        "ok": 24,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 2
+      },
+      "amounts": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "formula": {
+        "ok": 24,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "overrides": {
+        "ok": 25,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 25,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 14,
+      "diverge-shared-meaning": 12,
+      "diverge-escalate": 1
+    },
+    "escalationsTotal": 1
+  },
+  "notChecked": [
+    "Case law (e.g., 'same or similar business' under s. 111(5)(a), de jure/de facto control under s. 256)",
+    "CRA administrative guidance",
+    "Provisions outside the closure (e.g., ss. 111(7.3)–(7.5) ELHT 7-year loss window, s. 80 debt forgiveness, s. 111(10), s. 257, Income Tax Regulations)",
+    "Versions after the pinned consolidation date"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-111-1-A",
+      "provision": "111(1)(a)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN chapeau 'such portion as the taxpayer may claim' vs FR 'les sommes appropriées suivantes' (no express claim wording); windows agree (20 preceding / 3 following; FR omits 'immediately' but 'les 20 années précédentes' carries it)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'there may be deducted' / 'peuvent être déduites' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The 20-year window is stated for every taxpayer, but s. 111(7.3) disapplies para (1)(a) to an employee life and health trust, which gets a 7-year carryforward under (7.4) and a bar under (7.5). Subsections (7.3)-(7.5) are not encoded and the gap is not named in the statement or conditions (rule-shape, Marked gaps).",
+          "anchor": "Paragraph (1)(a) does not apply in computing the taxable income of a trust for a taxation year if the trust is, in the year, an employee life and health trust."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "20 and 3 match both texts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in para (a); null is right.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Para (a) carries no override words; the (7.3)/(7.5) edges would sit on those provisions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Non-capital loss linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-1-A-1",
+      "provision": "111(1)(a.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN chapeau 'such portion as the taxpayer may claim' vs FR 'les sommes appropriées suivantes' (no express claim wording); cap agrees: 'except to the extent of' A + B / 'ne peut excéder' A + B; preceding years only in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts; indefinite carryforward, no carryback.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, excessCap + receivedCap) matches the cap and its direction in both languages; no floor words in the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in para (a.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "RIFE definition is not an in-block target; s. 18.2 named as gap.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-1-B",
+      "provision": "111(1)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN chapeau 'such portion as the taxpayer may claim' vs FR 'les sommes appropriées suivantes' (no express claim wording); windows agree: all preceding years and 'three' / 'trois' following years."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "3-year carryback matches; no limit on carryforward in either text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Limit lives in s. 111(1.1); null is right here.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Para (b) carries no override words; the (1.1) notwithstanding edge sits on (1.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Net capital loss linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-1-C",
+      "provision": "111(1)(c)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN chapeau 'such portion as the taxpayer may claim' vs FR 'les sommes appropriées suivantes' (no express claim wording); windows (20/3) and the farming-income cap agree ('except to the extent of' / 'ne peut excéder')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "20 and 3 match.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, farmIncome) matches the cap direction in both texts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Restricted farm loss is defined outside the block (s. 31).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-1-D",
+      "provision": "111(1)(d)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN chapeau 'such portion as the taxpayer may claim' vs FR 'les sommes appropriées suivantes' (no express claim wording); windows agree (20 preceding / 3 following)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "20 and 3 match.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in para (d).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Farm loss linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-1-E",
+      "provision": "111(1)(e)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN chapeau 'such portion as the taxpayer may claim' vs FR 'les sommes appropriées suivantes' (no express claim wording); cap agrees: excess of (i) at-risk amount over (ii) total / 'excédent du montant visé au sous-alinéa (i) sur le total visé au sous-alinéa (ii)'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Subparagraph (ii) is reduced to 'specified deductions'. The text subtracts three named things: partnership tax-credit additions, the taxpayer's share of partnership losses for the period, and the share of resource expenses. The statement says the cap is 'carried in prose' but the prose does not carry these, and only s. 96(2.2) is named as a gap.",
+          "anchor": "(B) the taxpayer’s share of any losses of the partnership for that fiscal period from a business or property"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preceding-years limit and at-risk cap both present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts; preceding years only.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The cap is an excess-over-total limit of the same shape as paras (a.1) and (c), which carry typed lesser(...) formulas. lesser(claim, excess(atRisk, total)) is statable in the Expr type, so leaving it null is inconsistent with the rule-shape direction that new blocks type what the expression type can state.",
+          "anchor": "except to the extent of the amount by which"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "At-risk amount and limited partnership loss are defined outside the block.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-1-1",
+      "provision": "111(1.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "(a)(i) EN 'the amount, if any, determined under paragraph 3(b)' vs FR 'l’excédent calculé selon l’alinéa 3b)'; (c) EN 'the amount, if any' vs FR 'la somme'. Lesser/least, $2,000 and A × B/C agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation of the deductible amount; definition by convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Para (b)(iii) is described as 'the unclaimed portion of paragraph (a)'. The text measures the amount claimed under 111(1)(b) in excess of the claims needed to produce the para (a) amount, which is a claimed, not an unclaimed, amount. Para (c) also drops the listed subsections the Minister must consider.",
+          "anchor": "would be required to be claimed under paragraph 111(1)(b) for the particular year to produce the amount determined under paragraph 111(1.1)(a) for the particular year"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Individual-only limb of para (b) is carried in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$2,000 / 2 000 $ matches.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null with the variable s. 38 denominator named as prose debt; lesser and least comparators are stated in the statement.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Notwithstanding paragraph 111(1)(b)' / 'Malgré l’alinéa (1)b)' edge present, words verbatim.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Net capital loss linked; pre-1986 capital loss balance is not an in-block target.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-2",
+      "provision": "111(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall be read as follows' and FR 'est remplacé par ce qui suit' have the same effect; year of death and immediately preceding year in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Reading rule carried as definition; acceptable under the convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Kind is definition, and rule-shape says definition rules carry 'the Act'. The actor names the deceased taxpayer instead.",
+          "anchor": "the following rules apply:"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both read-as texts are summarised correctly; the $2,000 and pre-1986 limits fall away as stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The read-as para (1.1)(b) ends with its own carve-out for the year of death, tied to the prior-year excess of subpara (i) over subpara (ii). Neither the conditions nor the statement carries it.",
+          "anchor": "except to the extent that, where the particular year is the year in which the taxpayer died"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Carried in prose.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both replacement edges present with verbatim words; exception is the nearest of the five kinds.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Net capital loss linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-3",
+      "provision": "111(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'only to the extent that it exceeds the total of' / 'que dans la mesure où la somme dépasse le total'; ordering rule 'until ... have been deducted' / 'avant que ... n’aient été déduites'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Para (a)(iii) and the RIFE parenthetical are compressed but not misstated; s. 186 named as gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(loss, priorUsed) matches the floor-at-zero reading of para (a).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Six exception edges, one per s. 111(1) paragraph, on the para (b) words, verbatim; full note on the first edge only.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Three in-block loss definitions linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-4",
+      "provision": "111(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'Notwithstanding subsection (1), and subject to subsection (5.5)' / 'Malgré le paragraphe (1), sous réserve du paragraphe (5.5)'; 90 days / 'quatre-vingt-dixième jour'; lesser/greater in (e)(i) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Lead paragraphs (a) and (b) are prohibitions; (c)-(f) are bundled into the same rule, a strain on the one-operative-statement rule but stated.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "LRE trigger and (5.5) carve-out present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "90 days matches.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Para (c) is an 'amount, if any, by which ACB exceeds FMV' and para (e)(i) sets proceeds at the lesser of FMV and the greater of ACB and the designated amount. Both are statable in the Expr type (the sibling 111(5.1) rule types its excess). The statement says they are 'carried in prose', but the lesser/greater structure of the proceeds appears nowhere in the statement or conditions.",
+          "anchor": "for proceeds of disposition equal to the lesser of"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding, subjectTo and all six deemings ((d), (e)(i), (e)(ii), (e)(iii)(A), (e)(iii)(B), (f)) present with verbatim words. Target narrowed from 'subsection (1)' to 111(1)(b), which is the only paragraph (a)-(b) touch.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Subsection 111(12) deems, for the purposes of subsection (4), a property with an ACB and FMV that para (4)(c) then consumes. ITA-111-12 is an in-block target and is not linked (error pattern 17, deemed quantity consumed without a link).",
+          "anchor": "For the purposes of subsection (4), if at any time a taxpayer owes a foreign currency debt"
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-5",
+      "provision": "111(5)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR (a)(ii) and (b)(ii) read 'concurrence du total' / 'concurrence du revenu', dropping 'qu’à'; EN 'only to the extent of' fixes the meaning. Otherwise agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Para (b) is called 'symmetric'. It is not: it covers non-capital and farm losses only (no restricted interest and financing expense), and its continuity test runs throughout the loss year and in the carryback year, where para (a) tests only the later year.",
+          "anchor": "only if throughout the taxation year and in the particular year that business was carried on by the taxpayer for profit or with a reasonable expectation of profit"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger and continuity test present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Income cap carried in prose in the statement.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edges to 111(1)(a), (a.1) and (d) on the para (a) words, verbatim; para (b) restricts the same targets. No notwithstanding or subject-to words in (5).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Non-capital loss, farm loss and LRE linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-5-1",
+      "provision": "111(5.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'would have exceeded the total of' / 'aurait excédé le total des sommes'; 'the excess is to be deducted ... and is deemed' / 'l’excédent est à déduire ... et est réputé'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation plus deeming; definition by convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Kind is definition, and rule-shape says definition rules carry 'the Act'. The actor names the taxpayer.",
+          "anchor": "the excess is to be deducted in computing the taxpayer’s income for the taxation year that ended immediately before that time"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(ucc, fmv + ccaAllowed) matches paras (a) and (b) and the excess wording.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo 111(5.5) and the deeming edge present, words verbatim.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "LRE linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-5-3",
+      "provision": "111(5.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Prohibition in (a), two separate-debt deemings and the notwithstanding in (b) agree in both languages."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Para (a) is a flat prohibition ('no amount may be deducted') and para (b)(i)(B) a mandatory deduction, yet the rule is kind definition with a taxpayer actor. Either the kind should follow the lead prohibition or the actor should be 'the Act'.",
+          "anchor": "no amount may be deducted under paragraph 20(1)(l)"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Read with the kind finding.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; the 'but for' list in (b)(i) is compressed.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo 111(5.5), exception on 20(1)(l), notwithstanding and both deemings present with verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "LRE linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-5-5",
+      "provision": "111(5.5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'do not apply' / 'ne s’appliquent pas' in both paras; main-reason test 'it can reasonably be considered' / 'il est raisonnable de considérer'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "'applicationGate' is not one of the seven kinds in rule-shape, which says a gate is carried as definition until a proposal adds the kind. Error pattern 13 says the opposite (must be applicationGate). The two documents conflict; the kind cannot be confirmed against both.",
+          "anchor": "do not apply to the taxpayer in respect of the loss restriction event"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is acceptable for a gate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs, and the (4)(c)/(4)(e) pairing in (b), are right.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edges to 111(4), (5.1), (5.3) on the 'do not apply' words, verbatim; para (b) disapplies the same targets.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "LRE linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-8-FL",
+      "provision": "111(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "A - C, 'the lesser of' / 'le moins élevé', 'the amount, if any, by which' / 'l’excédent éventuel' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(excess(farmLossTotal, farmIncomeTotal), nclNoD) − s80Reduction matches the text; the inner floor is kept and the text puts no floor words on A − C.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Non-capital loss linked (A(b)).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-8-NCL",
+      "provision": "111(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "A - B + C - D; 'the least of' / 'le moins élevé'; 'tenth preceding' / 'dixième année d’imposition précédente'; para (c) 'nil' / 'zéro'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "C is described as 'expired 10th-preceding-year ABILs'. The text makes C the least of three amounts, the third of which sets C to nil after a loss restriction event. That zeroing is not stated or named as a gap, although the LRE definition is linked.",
+          "anchor": "if the taxpayer was subject to a loss restriction event before the end of the year and after the end of the taxpayer’s tenth preceding taxation year, nil"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "10th preceding year matches.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "((A − B) + C) − D as written; no floor words on the formula in the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Non-capital loss (C(b)) and LRE (C(c)) linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-8-NONCL",
+      "provision": "111(8)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "F: EN 'the amount determined under paragraph 3(c)' vs FR 'la fraction calculée selon l’alinéa 3c)'; B: EN 'the amount, if any' vs FR 'le montant'. Formula and eleventh-year cutoff agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The subtracted components are listed as 'farm loss, s. 80 reductions, and specified deductions' for D, D.1, D.2. In the text D.1 is the s. 111(10) fuel tax rebate deduction and D.2 is the s. 80 reduction. B is also left as 'additional inclusions/adjustments' without naming s. 110.5 and s. 115(1)(a)(vii).",
+          "anchor": "D.1 is the total of all amounts deducted under subsection 111(10) in respect of the taxpayer for the year"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Eleventh following year matches.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "A is its own formula, E − F. The typed form is a bare (nonclE − nonclF), which goes negative whenever F exceeds E and then eats into B. The statement names the s. 257 nil floor as a gap, but excess(E, F) is statable in the Expr type, so the kernel evaluates a number the Act does not produce (error pattern 16 in substance).",
+          "anchor": "A is the amount determined by the formula E - F"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Farm loss linked (D).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-8-FCD",
+      "provision": "111(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'a currency of a country other than Canada' / 'la monnaie d’un pays étranger'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-8-ER",
+      "provision": "111(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both say the preceding day: 'the day that immediately precedes that day' / 'la veille de ce jour'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement says 'immediately preceding business day'. Both texts say the day immediately before, with no requirement that it be a business day, and only where the day in question is not a business day.",
+          "anchor": "on the day that immediately precedes that day"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-9",
+      "provision": "111(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'shall be determined as if' / 'sont calculées comme si'; both limbs and the treaty-protected exclusions agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation rule; definition by convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Kind is definition, and rule-shape says definition rules carry 'the Act'. The actor names the non-resident taxpayer.",
+          "anchor": "shall be determined as if"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; 'as if' is carried in the statement.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Three in-block loss definitions linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111-12",
+      "provision": "111(12)",
+      "bilingual": {
+        "status": "agree",
+        "note": "A + B – C; 'for greater certainty' / 'étant entendu que'; B is 'gain' and C 'capital loss' / 'perte en capital' in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Kind is definition, and rule-shape says definition rules carry 'the Act'. The actor names the debtor taxpayer.",
+          "anchor": "the taxpayer is deemed to own at the time"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "ACB and FMV limbs right.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "(fxA + fxB) − fxC as written; no floor words in the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming and forGreaterCertainty edges present, words verbatim.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Foreign currency debt and exchange rate linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111.1-1-ORD",
+      "provision": "111.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same order in both. EN 'shall be applied'; FR 'Le calcul ... s’effectue par l’application' (descriptive present)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision is an impersonal ordering rule for a computation, which rule-shape carries as definition. Neither text places an obligation on the individual; the FR is plainly descriptive.",
+          "anchor": "the provisions of this Division shall be applied in the following order"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Order 110, 110.2, 111, 110.61, 110.62, 110.6, 110.7 matches both texts.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-111.1-2-NODUP",
+      "provision": "111.1(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'to the extent that the portion ... has been deducted' vs FR 'si celle-ci a déjà été déduite'. Both operate on a portion of the gain, so the result is the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'No amount may be deducted' / 'ne peut pas déduire'.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge on s. 110.6 with verbatim words, target outside the slice.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-251.2-2",
+      "provision": "251.2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Corporation and trust limbs, and the March 20, 2013 / creation dates, agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs right.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Para (a) turns on control being acquired, and s. 256(7) deems control acquired or not acquired for the purposes of this very paragraph (s. 256(8) likewise). ITA-256-7 and ITA-256-8 are in-block targets and neither is linked (error pattern 17).",
+          "anchor": "110.1(1.2) and 111(5.4) and paragraph 251.2(2)(a)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-251.2-3",
+      "provision": "251.2(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR para (f) reads 'capitaux de la fiducie' where EN has 'equity' ('capitaux propres' elsewhere) and drops the 'de' that the chapeau requires. Drafting slips; EN fixes the meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "'applicationGate' is not one of the seven kinds in rule-shape, and this provision is a deeming rule, which rule-shape carries as an ordinary rule (usually definition) with deeming edges.",
+          "anchor": "a person is deemed not to become a majority-interest beneficiary"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Says estate acquisitions 'by related persons'. The text test is affiliation (s. 251.1), a different relationship from related (s. 251). Paras (b) and (e) (trust variations, pre-March 21, 2013 agreements) are also not named.",
+          "anchor": "the individual was affiliated with the particular person immediately before the death"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The single condition restates the provision number and encodes nothing. The operative limit, that the deeming applies only where the change arises 'solely because of' a listed event, is absent.",
+          "anchor": "of a particular trust solely because of"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Dates only.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Both deemings are present. The third edge reuses the deeming sentence as an 'exception' to 251.2(2); the words are purpose words, not 'except' or 'does not apply', and rule-shape gives a gate a subjectTo edge.",
+          "anchor": "For the purposes of paragraph (2)(b), a person is deemed not to become a majority-interest beneficiary"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision does not use an in-block defined term.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-256-7",
+      "provision": "256(7)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "(a)(i)(D): EN 'immediately before the death' vs FR 'avant le décès'. (b)(i): EN 'deemed not to have been acquired ... unless' vs FR 'n’est réputé avoir été acquis ... que s’il est réputé'. Thresholds agree (more than 50%, not more than 50%, not less than 95% / au moins 95 %)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Paragraph coverage is right; sub-conditions named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carried in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "The 50% and 95% figures are recorded as bare thresholds. The text attaches three different comparators (more than 50% in (c.1)(i), (c.2)(i) and (g); not more than 50% in (c.1)(ii)(B) and (c.2)(ii)(B); not less than 95% in (e)), and none is stated in the amounts, statement or conditions.",
+          "anchor": "having a fair market value of not more than 50% of the fair market value"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "All 14 deemings are present with verbatim words. Two points: the purpose clause is carried as an 'exception' to 251.2(2) though para (b), (c) and (h) deem control acquired, and the internal priority of para (a) over (c), (c.1) and (c.2) is neither an edge nor in the statement.",
+          "anchor": "subject to paragraph 256(7)(a)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "LRE linked (para (h)).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-256-8",
+      "provision": "256(8)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "The closing list differs. EN ends 'paragraphs 251.2(3)(c) and (d) and 256(7)(i)'; FR ends 'des alinéas 251.2(3)c) et d)' with no 256(7)i). The scope of the 'controlled' limb is wider in English. The encoded fields do not reach this limb, but the texts cannot both be right."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Kind is definition, and rule-shape says definition rules carry 'the Act'. The actor names the acquiring taxpayer.",
+          "anchor": "the taxpayer is deemed to be in the same position in relation to the control of the corporation"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Only the 'whether control has been acquired' limb is stated. The deeming also applies in determining whether a corporation is controlled for s. 251.1, the investment fund definition and paras 251.2(3)(c) and (d). Para (e) is 'to affect' s. 80, not to avoid it.",
+          "anchor": "whether a corporation is controlled by any other person or group of persons"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Right and main-purpose test present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Matches EN and FR text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming, words verbatim.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The three loss terms in para (a) are linked; the 111(8) definitions are section-scoped but are the meaning the Act uses.",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

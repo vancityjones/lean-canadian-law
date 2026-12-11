@@ -19,6 +19,23 @@ then checks. Never edit a rendered Rules/*.lean file by hand; edit
 the data and re-render. The slice file is the unit of publication:
 one block, one slice.
 
+## One block means the whole block
+
+A landing pull request covers the whole registry scope of its
+block ID: every provision in the block's `scope` field in
+docs/rules-blocks.json, closed over the definitions it uses.
+A slice that covers part of a block's scope is work in progress,
+not a landing pull request: keep it as a draft, or split the
+block first. Splitting is a registry act, not a pull request
+shape: the original block is replaced in docs/rules-blocks.json
+by named sub-blocks, each with its own scope, and each sub-block
+is then claimed, encoded, and landed whole, one block, one
+slice. If a block looks too large to land whole, the time to
+say so is at the claim, before drafting, under the sizing rule
+in docs/block-sizing.md. Steward decides splits on the claim
+issue; a contributor never has to guess, and never discovers
+the question at pull request time.
+
 ## The record
 
 Each rule is a `CaLaw.Rules.Rule` with exactly these fields:
@@ -212,6 +229,43 @@ upgrades recorded in docs/lawyer-agent.md:
    finding: it is recorded, and the rule is not quietly
    changed to make it pass.
 
+## The three checking layers and their registry fields
+
+The three requirements above are the block's checking layers.
+Each layer is recorded per block in the block's registry entry
+in docs/rules-blocks.json, in its own field. The field holds
+the recorded status only; a layer with no run recorded shows
+its starting value, and nothing is inferred from the block's
+other fields.
+
+- **Comparator accounting** (field `comparators`): whether
+  tools/comparators.py has run over the block's typed formulas,
+  in English and in French, and what it found. Values:
+  `not-run`, `run-clean`, `run-with-findings`,
+  `not-applicable` (the block carries no typed formulas).
+- **Boundary suites** (field `boundary`): whether
+  tools/boundary.py has generated a suite from the block's
+  encoded thresholds and comparators, and whether the suite
+  passes in full on the block as published. Values: `no-suite`,
+  `suite-generated`, `suite-passing`, `not-applicable`.
+- **Combination properties** (field `properties`): how far the
+  block's combination claims, stated as properties in the sense
+  of CaLaw/Rules/Properties.lean, have been carried. Values:
+  `no-candidates`, `candidates-listed`, `grid-tested`,
+  `proved`, `limits-recorded`, `not-applicable`. A block may
+  hold `proved` and `limits-recorded` at once only as two lines
+  in its properties note; the field value takes the weaker one,
+  `limits-recorded`.
+
+The closing rule: a block with typed formulas cannot be marked
+done until all three layers are recorded. Comparator accounting
+has run, the boundary suite passes, and every candidate
+property is either proved over the full input range or has its
+limit recorded in the property file. A block whose formulas are
+prose only records all three fields as `not-applicable`, with
+the prose formula debt named in the block's notes, as the
+pilots record it today.
+
 ## Marked gaps
 
 Nothing is silently dropped. A gap is marked in one of three
@@ -259,3 +313,21 @@ the provision's official XML text, and that every section label
 is in the structural layer. Both layers must pass: the tool run
 prints its counts and failures, and `lake env lean` on the slice
 file must exit clean.
+
+## Design Plan v2 additions (Dec 10, 2026)
+
+docs/design-plan.md sets the rules for the upgrade stages. Three of
+its rules extend this contract now, for work opened after it lands:
+
+- New fields arrive optional, with defaults, in the stage 1 pattern.
+  No existing field is removed or renamed outside a named migration
+  stage.
+- When the Cond type lands (stage 4a), conditions are typed Lean
+  predicates over typed domain structures. A string atom is not an
+  encoding. Until a block is lifted, prose conditions remain
+  acceptable and are recorded as marked debt under Marked gaps.
+- A finding that rests on a Lean counterexample names how it was
+  found (decide, M2, or M3). The finding template carries a field
+  for it.
+
+Work opened before Dec 10, 2026 is exempt from these additions.

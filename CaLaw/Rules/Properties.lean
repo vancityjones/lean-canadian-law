@@ -629,6 +629,319 @@ theorem excess_add_zero {a b : Amount} (ha : Pos a) (hb : Pos b) :
     excess_mono_left (pos_add ha (show Pos (Amount.ofInt 0) from
       Nat.one_pos)) hb heq.2⟩
 
+/-! ## Exact amount identities and the excess Lipschitz lemmas (Machinery M1)
+
+These identities and Lipschitz bounds hold over arbitrary `Amount`s
+with positive denominators (`Pos`), using only core Lean integer
+arithmetic (`Int.sub_mul`, `Int.mul_sub`, `Int.add_mul`, `Int.mul_add`,
+`ac_rfl`, `omega`). -/
+
+/-- Subtracting zero leaves an amount unchanged, as amount equality. -/
+theorem sub_zero_amountEq {a : Amount} :
+    amountEq (amountSub a (Amount.ofInt 0)) a = true := by
+  rw [amountEq_iff]
+  have hcast : ((1 : Nat) : Int) = 1 := rfl
+  simp only [amountSub, natCast_mul', Amount.ofInt, hcast,
+    Int.mul_one, Int.zero_mul, Int.sub_zero]
+
+/-- Adding zero on the left leaves an amount unchanged. -/
+theorem zero_add_amountEq {a : Amount} :
+    amountEq (amountAdd (Amount.ofInt 0) a) a = true := by
+  rw [amountEq_iff]
+  have hcast : ((1 : Nat) : Int) = 1 := rfl
+  simp only [amountAdd, natCast_mul', Amount.ofInt, hcast,
+    Int.mul_one, Int.one_mul, Int.zero_mul, Int.zero_add]
+
+/-- Subtracting a nonpositive amount from zero is nonnegative;
+    subtracting a nonnegative amount from zero is nonpositive. -/
+theorem zero_sub_le_zero {a : Amount} (ha : ale (Amount.ofInt 0) a) :
+    ale (amountSub (Amount.ofInt 0) a) (Amount.ofInt 0) := by
+  have ha' : 0 ≤ a.num := ale_zero_iff.mp ha
+  show (amountSub (Amount.ofInt 0) a).num * (1 : Int)
+      ≤ (0 : Int) * ((amountSub (Amount.ofInt 0) a).den : Int)
+  simp only [amountSub, Amount.ofInt, Int.zero_mul]
+  omega
+
+/-- Subtracting two equal-valued amounts gives zero. -/
+theorem sub_eq_zero_of_le_le {a b : Amount}
+    (h1 : ale a b) (h2 : ale b a) :
+    amountEq (amountSub a b) (Amount.ofInt 0) = true := by
+  have h1' : a.num * (b.den : Int) ≤ b.num * (a.den : Int) := h1
+  have h2' : b.num * (a.den : Int) ≤ a.num * (b.den : Int) := h2
+  rw [amountEq_iff]
+  show (amountSub a b).num * (1 : Int)
+      = (0 : Int) * ((amountSub a b).den : Int)
+  simp only [amountSub, Int.zero_mul, Int.mul_one]
+  omega
+
+/-- Monotonicity of addition in both arguments. -/
+theorem add_mono_both {a1 a2 b1 b2 : Amount}
+    (ha2 : Pos a2) (hb1 : Pos b1) (h1 : ale a1 a2) (h2 : ale b1 b2) :
+    ale (amountAdd a1 b1) (amountAdd a2 b2) :=
+  ale_trans (pos_add ha2 hb1) (add_mono_left h1) (add_mono_right h2)
+
+/-- Monotonicity of subtraction in the left argument and antitonicity
+    in the right argument. -/
+theorem sub_mono_both {a1 a2 b1 b2 : Amount}
+    (ha2 : Pos a2) (hb1 : Pos b1) (h1 : ale a1 a2) (h2 : ale b2 b1) :
+    ale (amountSub a1 b1) (amountSub a2 b2) :=
+  ale_trans (pos_sub ha2 hb1) (sub_mono_left h1) (sub_anti_right h2)
+
+/-- Exact identity: `(a - b1) - (a - b2) = b2 - b1` (degree-four
+    polynomial identity closing the both-floors-inactive case of
+    `excess_lipschitz_right`). -/
+theorem sub_sub_same_left_eq {a b1 b2 : Amount} :
+    amountEq (amountSub (amountSub a b1) (amountSub a b2))
+             (amountSub b2 b1) = true := by
+  rw [amountEq_iff]
+  show (amountSub (amountSub a b1) (amountSub a b2)).num
+        * ((amountSub b2 b1).den : Int)
+      = (amountSub b2 b1).num
+        * ((amountSub (amountSub a b1) (amountSub a b2)).den : Int)
+  simp only [amountSub, natCast_mul', Int.sub_mul]
+  have e1 : a.num * (b1.den : Int) * ((a.den : Int) * (b2.den : Int))
+        * ((b2.den : Int) * (b1.den : Int))
+      = a.num * (b2.den : Int) * ((a.den : Int) * (b1.den : Int))
+        * ((b2.den : Int) * (b1.den : Int)) := by ac_rfl
+  have e2 : b2.num * (a.den : Int) * ((a.den : Int) * (b1.den : Int))
+        * ((b2.den : Int) * (b1.den : Int))
+      = b2.num * (b1.den : Int)
+        * ((a.den : Int) * (b1.den : Int) * ((a.den : Int) * (b2.den : Int))) := by ac_rfl
+  have e3 : b1.num * (a.den : Int) * ((a.den : Int) * (b2.den : Int))
+        * ((b2.den : Int) * (b1.den : Int))
+      = b1.num * (b2.den : Int)
+        * ((a.den : Int) * (b1.den : Int) * ((a.den : Int) * (b2.den : Int))) := by ac_rfl
+  omega
+
+/-- Exact identity: `(a2 - b) - (a1 - b) = a2 - a1` (degree-four
+    polynomial identity closing the both-floors-inactive case of
+    `excess_lipschitz_left`). -/
+theorem sub_sub_same_right_eq {a1 a2 b : Amount} :
+    amountEq (amountSub (amountSub a2 b) (amountSub a1 b))
+             (amountSub a2 a1) = true := by
+  rw [amountEq_iff]
+  show (amountSub (amountSub a2 b) (amountSub a1 b)).num
+        * ((amountSub a2 a1).den : Int)
+      = (amountSub a2 a1).num
+        * ((amountSub (amountSub a2 b) (amountSub a1 b)).den : Int)
+  simp only [amountSub, natCast_mul', Int.sub_mul]
+  have e1 : b.num * (a2.den : Int) * ((a1.den : Int) * (b.den : Int))
+        * ((a2.den : Int) * (a1.den : Int))
+      = b.num * (a1.den : Int) * ((a2.den : Int) * (b.den : Int))
+        * ((a2.den : Int) * (a1.den : Int)) := by ac_rfl
+  have e2 : a2.num * (b.den : Int) * ((a1.den : Int) * (b.den : Int))
+        * ((a2.den : Int) * (a1.den : Int))
+      = a2.num * (a1.den : Int)
+        * ((a2.den : Int) * (b.den : Int) * ((a1.den : Int) * (b.den : Int))) := by ac_rfl
+  have e3 : a1.num * (b.den : Int) * ((a2.den : Int) * (b.den : Int))
+        * ((a2.den : Int) * (a1.den : Int))
+      = a1.num * (a2.den : Int)
+        * ((a2.den : Int) * (b.den : Int) * ((a1.den : Int) * (b.den : Int))) := by ac_rfl
+  omega
+
+/-- Exact identity: `r * a - r * b = r * (a - b)`. -/
+theorem mul_sub_distrib_eq {r a b : Amount} :
+    amountEq (amountSub (amountMul r a) (amountMul r b))
+             (amountMul r (amountSub a b)) = true := by
+  rw [amountEq_iff]
+  show (amountSub (amountMul r a) (amountMul r b)).num
+        * ((amountMul r (amountSub a b)).den : Int)
+      = (amountMul r (amountSub a b)).num
+        * ((amountSub (amountMul r a) (amountMul r b)).den : Int)
+  simp only [amountSub, amountMul, natCast_mul', Int.sub_mul, Int.mul_sub]
+  have e1 : r.num * a.num * ((r.den : Int) * (b.den : Int))
+        * ((r.den : Int) * ((a.den : Int) * (b.den : Int)))
+      = r.num * (a.num * (b.den : Int))
+        * ((r.den : Int) * (a.den : Int) * ((r.den : Int) * (b.den : Int))) := by ac_rfl
+  have e2 : r.num * b.num * ((r.den : Int) * (a.den : Int))
+        * ((r.den : Int) * ((a.den : Int) * (b.den : Int)))
+      = r.num * (b.num * (a.den : Int))
+        * ((r.den : Int) * (a.den : Int) * ((r.den : Int) * (b.den : Int))) := by ac_rfl
+  omega
+
+/-- Exact identity: `r * a + r * b = r * (a + b)`. -/
+theorem mul_add_distrib_eq {r a b : Amount} :
+    amountEq (amountAdd (amountMul r a) (amountMul r b))
+             (amountMul r (amountAdd a b)) = true := by
+  rw [amountEq_iff]
+  show (amountAdd (amountMul r a) (amountMul r b)).num
+        * ((amountMul r (amountAdd a b)).den : Int)
+      = (amountMul r (amountAdd a b)).num
+        * ((amountAdd (amountMul r a) (amountMul r b)).den : Int)
+  simp only [amountAdd, amountMul, natCast_mul', Int.add_mul, Int.mul_add]
+  have e1 : r.num * a.num * ((r.den : Int) * (b.den : Int))
+        * ((r.den : Int) * ((a.den : Int) * (b.den : Int)))
+      = r.num * (a.num * (b.den : Int))
+        * ((r.den : Int) * (a.den : Int) * ((r.den : Int) * (b.den : Int))) := by ac_rfl
+  have e2 : r.num * b.num * ((r.den : Int) * (a.den : Int))
+        * ((r.den : Int) * ((a.den : Int) * (b.den : Int)))
+      = r.num * (b.num * (a.den : Int))
+        * ((r.den : Int) * (a.den : Int) * ((r.den : Int) * (b.den : Int))) := by ac_rfl
+  omega
+
+/-- Exact identity: `(a1 + b1) - (a2 + b2) = (a1 - a2) + (b1 - b2)`. -/
+theorem sub_add_distrib_eq {a1 a2 b1 b2 : Amount} :
+    amountEq (amountSub (amountAdd a1 b1) (amountAdd a2 b2))
+             (amountAdd (amountSub a1 a2) (amountSub b1 b2)) = true := by
+  rw [amountEq_iff]
+  show (amountSub (amountAdd a1 b1) (amountAdd a2 b2)).num
+        * ((amountAdd (amountSub a1 a2) (amountSub b1 b2)).den : Int)
+      = (amountAdd (amountSub a1 a2) (amountSub b1 b2)).num
+        * ((amountSub (amountAdd a1 b1) (amountAdd a2 b2)).den : Int)
+  simp only [amountSub, amountAdd, natCast_mul', Int.sub_mul, Int.add_mul]
+  have e1 : a1.num * (b1.den : Int) * ((a2.den : Int) * (b2.den : Int))
+        * ((a1.den : Int) * (a2.den : Int) * ((b1.den : Int) * (b2.den : Int)))
+      = a1.num * (a2.den : Int) * ((b1.den : Int) * (b2.den : Int))
+        * ((a1.den : Int) * (b1.den : Int) * ((a2.den : Int) * (b2.den : Int))) := by ac_rfl
+  have e2 : b1.num * (a1.den : Int) * ((a2.den : Int) * (b2.den : Int))
+        * ((a1.den : Int) * (a2.den : Int) * ((b1.den : Int) * (b2.den : Int)))
+      = b1.num * (b2.den : Int) * ((a1.den : Int) * (a2.den : Int))
+        * ((a1.den : Int) * (b1.den : Int) * ((a2.den : Int) * (b2.den : Int))) := by ac_rfl
+  have e3 : a2.num * (b2.den : Int) * ((a1.den : Int) * (b1.den : Int))
+        * ((a1.den : Int) * (a2.den : Int) * ((b1.den : Int) * (b2.den : Int)))
+      = a2.num * (a1.den : Int) * ((b1.den : Int) * (b2.den : Int))
+        * ((a1.den : Int) * (b1.den : Int) * ((a2.den : Int) * (b2.den : Int))) := by ac_rfl
+  have e4 : b2.num * (a2.den : Int) * ((a1.den : Int) * (b1.den : Int))
+        * ((a1.den : Int) * (a2.den : Int) * ((b1.den : Int) * (b2.den : Int)))
+      = b2.num * (b1.den : Int) * ((a1.den : Int) * (a2.den : Int))
+        * ((a1.den : Int) * (b1.den : Int) * ((a2.den : Int) * (b2.den : Int))) := by ac_rfl
+  omega
+
+/-- Exact identity: `(b - a) + (c - b) = c - a` (telescoping sum across
+    an abutment point). -/
+theorem sub_add_telescope_eq {a b c : Amount} :
+    amountEq (amountAdd (amountSub b a) (amountSub c b))
+             (amountSub c a) = true := by
+  rw [amountEq_iff]
+  show (amountAdd (amountSub b a) (amountSub c b)).num
+        * ((amountSub c a).den : Int)
+      = (amountSub c a).num
+        * ((amountAdd (amountSub b a) (amountSub c b)).den : Int)
+  simp only [amountAdd, amountSub, natCast_mul', Int.add_mul, Int.sub_mul]
+  have e1 : b.num * (a.den : Int) * ((c.den : Int) * (b.den : Int))
+        * ((c.den : Int) * (a.den : Int))
+      = b.num * (c.den : Int) * ((b.den : Int) * (a.den : Int))
+        * ((c.den : Int) * (a.den : Int)) := by ac_rfl
+  have e2 : c.num * (b.den : Int) * ((b.den : Int) * (a.den : Int))
+        * ((c.den : Int) * (a.den : Int))
+      = c.num * (a.den : Int)
+        * ((b.den : Int) * (a.den : Int) * ((c.den : Int) * (b.den : Int))) := by ac_rfl
+  have e3 : a.num * (b.den : Int) * ((c.den : Int) * (b.den : Int))
+        * ((c.den : Int) * (a.den : Int))
+      = a.num * (c.den : Int)
+        * ((b.den : Int) * (a.den : Int) * ((c.den : Int) * (b.den : Int))) := by ac_rfl
+  omega
+
+/-- Exact identity: `(y + c) - (x + c) = y - x`. -/
+theorem sub_add_same_right_eq {x y c : Amount} :
+    amountEq (amountSub (amountAdd y c) (amountAdd x c))
+             (amountSub y x) = true := by
+  rw [amountEq_iff]
+  show (amountSub (amountAdd y c) (amountAdd x c)).num
+        * ((amountSub y x).den : Int)
+      = (amountSub y x).num
+        * ((amountSub (amountAdd y c) (amountAdd x c)).den : Int)
+  simp only [amountSub, amountAdd, natCast_mul', Int.sub_mul, Int.add_mul]
+  have e1 : c.num * (y.den : Int) * ((x.den : Int) * (c.den : Int))
+        * ((y.den : Int) * (x.den : Int))
+      = c.num * (x.den : Int) * ((y.den : Int) * (c.den : Int))
+        * ((y.den : Int) * (x.den : Int)) := by ac_rfl
+  have e2 : y.num * (c.den : Int) * ((x.den : Int) * (c.den : Int))
+        * ((y.den : Int) * (x.den : Int))
+      = y.num * (x.den : Int)
+        * ((y.den : Int) * (c.den : Int) * ((x.den : Int) * (c.den : Int))) := by ac_rfl
+  have e3 : x.num * (c.den : Int) * ((y.den : Int) * (c.den : Int))
+        * ((y.den : Int) * (x.den : Int))
+      = x.num * (y.den : Int)
+        * ((y.den : Int) * (c.den : Int) * ((x.den : Int) * (c.den : Int))) := by ac_rfl
+  omega
+
+/-- Exact identity: `(c + y) - (c + x) = y - x`. -/
+theorem sub_add_same_left_eq {x y c : Amount} :
+    amountEq (amountSub (amountAdd c y) (amountAdd c x))
+             (amountSub y x) = true := by
+  rw [amountEq_iff]
+  show (amountSub (amountAdd c y) (amountAdd c x)).num
+        * ((amountSub y x).den : Int)
+      = (amountSub y x).num
+        * ((amountSub (amountAdd c y) (amountAdd c x)).den : Int)
+  simp only [amountSub, amountAdd, natCast_mul', Int.sub_mul, Int.add_mul]
+  have e1 : c.num * (y.den : Int) * ((c.den : Int) * (x.den : Int))
+        * ((y.den : Int) * (x.den : Int))
+      = c.num * (x.den : Int) * ((c.den : Int) * (y.den : Int))
+        * ((y.den : Int) * (x.den : Int)) := by ac_rfl
+  have e2 : y.num * (c.den : Int) * ((c.den : Int) * (x.den : Int))
+        * ((y.den : Int) * (x.den : Int))
+      = y.num * (x.den : Int)
+        * ((c.den : Int) * (y.den : Int) * ((c.den : Int) * (x.den : Int))) := by ac_rfl
+  have e3 : x.num * (c.den : Int) * ((c.den : Int) * (y.den : Int))
+        * ((y.den : Int) * (x.den : Int))
+      = x.num * (y.den : Int)
+        * ((c.den : Int) * (y.den : Int) * ((c.den : Int) * (x.den : Int))) := by ac_rfl
+  omega
+
+/-- Excess Lipschitz lemma in the right argument (Machinery M1):
+    the drop of `excess(a, ·)` as the subtrahend rises from `b1` to
+    `b2` is at most `b2 - b1`. -/
+theorem excess_lipschitz_right {a b1 b2 : Amount}
+    (ha : Pos a) (hb1 : Pos b1) (h : ale b1 b2) :
+    ale (amountSub (amountExcess a b1) (amountExcess a b2))
+        (amountSub b2 b1) := by
+  by_cases h1 : amountLe (Amount.ofInt 0) (amountSub a b1) = true
+  · by_cases h2 : amountLe (Amount.ofInt 0) (amountSub a b2) = true
+    · rw [amountExcess, max_eq_right_of_le h1, amountExcess, max_eq_right_of_le h2]
+      exact (ale_of_amountEq sub_sub_same_left_eq).1
+    · rw [amountExcess, max_eq_right_of_le h1, amountExcess, max_eq_left_of_not_le h2]
+      have h2' : ¬ ale (Amount.ofInt 0) (amountSub a b2) :=
+        fun hh => h2 ((le_iff _ _).mpr hh)
+      have hlt := lt_of_not_ale h2'
+      simp only [amountSub, Amount.ofInt, Int.zero_mul] at hlt
+      have hab2 : ale a b2 := Int.le_of_lt (by omega)
+      exact ale_trans (pos_sub ha hb1)
+        (ale_of_amountEq sub_zero_amountEq).1
+        (sub_mono_left hab2)
+  · by_cases h2 : amountLe (Amount.ofInt 0) (amountSub a b2) = true
+    · rw [amountExcess, max_eq_left_of_not_le h1, amountExcess, max_eq_right_of_le h2]
+      have h0 : ale (Amount.ofInt 0) (amountSub a b2) := (le_iff _ _).mp h2
+      exact ale_trans (show Pos (Amount.ofInt 0) from Nat.one_pos)
+        (zero_sub_le_zero h0)
+        (sub_nonneg_of_le h)
+    · rw [amountExcess, max_eq_left_of_not_le h1, amountExcess, max_eq_left_of_not_le h2]
+      exact ale_trans (show Pos (Amount.ofInt 0) from Nat.one_pos)
+        (ale_of_amountEq sub_zero_amountEq).1
+        (sub_nonneg_of_le h)
+
+/-- Excess Lipschitz lemma in the left argument (Machinery M1 mirror):
+    the rise of `excess(·, b)` as the minuend rises from `a1` to `a2`
+    is at most `a2 - a1`. -/
+theorem excess_lipschitz_left {a1 a2 b : Amount}
+    (ha2 : Pos a2) (hb : Pos b) (h : ale a1 a2) :
+    ale (amountSub (amountExcess a2 b) (amountExcess a1 b))
+        (amountSub a2 a1) := by
+  by_cases h2 : amountLe (Amount.ofInt 0) (amountSub a2 b) = true
+  · by_cases h1 : amountLe (Amount.ofInt 0) (amountSub a1 b) = true
+    · rw [amountExcess, max_eq_right_of_le h2, amountExcess, max_eq_right_of_le h1]
+      exact (ale_of_amountEq sub_sub_same_right_eq).1
+    · rw [amountExcess, max_eq_right_of_le h2, amountExcess, max_eq_left_of_not_le h1]
+      have h1' : ¬ ale (Amount.ofInt 0) (amountSub a1 b) :=
+        fun hh => h1 ((le_iff _ _).mpr hh)
+      have hlt := lt_of_not_ale h1'
+      simp only [amountSub, Amount.ofInt, Int.zero_mul] at hlt
+      have ha1b : ale a1 b := Int.le_of_lt (by omega)
+      exact ale_trans (pos_sub ha2 hb)
+        (ale_of_amountEq sub_zero_amountEq).1
+        (sub_anti_right ha1b)
+  · by_cases h1 : amountLe (Amount.ofInt 0) (amountSub a1 b) = true
+    · rw [amountExcess, max_eq_left_of_not_le h2, amountExcess, max_eq_right_of_le h1]
+      have h0 : ale (Amount.ofInt 0) (amountSub a1 b) := (le_iff _ _).mp h1
+      exact ale_trans (show Pos (Amount.ofInt 0) from Nat.one_pos)
+        (zero_sub_le_zero h0)
+        (sub_nonneg_of_le h)
+    · rw [amountExcess, max_eq_left_of_not_le h2, amountExcess, max_eq_left_of_not_le h1]
+      exact ale_trans (show Pos (Amount.ofInt 0) from Nat.one_pos)
+        (ale_of_amountEq sub_zero_amountEq).1
+        (sub_nonneg_of_le h)
+
 /-! ## Property kinds
 
 A regime's evaluation functions are stated over one varying
@@ -705,5 +1018,192 @@ def varsOf : Expr → List String
     must not mention another regime's computed amount. -/
 def UsesOnly (e : Expr) (vs : List String) : Prop :=
   (varsOf e).all (fun v => vs.contains v) = true
+
+/-! ## Clawback-bound combinators (Machinery M1)
+
+Built directly on `excess_lipschitz_right` and `excess_lipschitz_left`,
+so any regime with phase-outs or abutting phase-outs can prove
+`ClawbackBound` over its full input range in a few lines. -/
+
+/-- A single phase-out component `excess(C, r * excess(x, T))` has
+    clawback rate at most `r` over every pair `x ≤ y`. -/
+theorem clawback_phaseout {C r T : Amount}
+    (hC : Pos C) (hr : ale (Amount.ofInt 0) r) (hrP : Pos r) (hT : Pos T) :
+    ClawbackBound
+      (fun x => amountExcess C (amountMul r (amountExcess x T))) r := by
+  intro x y hx hy hxy
+  dsimp only
+  have h1 : ale (amountSub (amountExcess C (amountMul r (amountExcess x T)))
+                           (amountExcess C (amountMul r (amountExcess y T))))
+                (amountSub (amountMul r (amountExcess y T))
+                           (amountMul r (amountExcess x T))) :=
+    excess_lipschitz_right hC
+      (pos_mul hrP (pos_excess hx hT))
+      (mul_mono_right hr (excess_mono_left hy hT hxy))
+  have h2 : ale (amountSub (amountMul r (amountExcess y T))
+                           (amountMul r (amountExcess x T)))
+                (amountMul r (amountSub (amountExcess y T) (amountExcess x T))) :=
+    (ale_of_amountEq mul_sub_distrib_eq).1
+  have h3 : ale (amountMul r (amountSub (amountExcess y T) (amountExcess x T)))
+                (amountMul r (amountSub y x)) :=
+    mul_mono_right hr (excess_lipschitz_left hy hT hxy)
+  exact ale_trans
+    (pos_mul hrP (pos_sub (pos_excess hy hT) (pos_excess hx hT)))
+    (ale_trans
+      (pos_sub (pos_mul hrP (pos_excess hy hT)) (pos_mul hrP (pos_excess hx hT)))
+      h1 h2)
+    h3
+
+/-- A phase-out over a sum `x + c` has clawback rate at most `r` in `x`. -/
+theorem clawback_phaseout_add_right {C r T c : Amount}
+    (hC : Pos C) (hr : ale (Amount.ofInt 0) r) (hrP : Pos r)
+    (hT : Pos T) (hc : Pos c) :
+    ClawbackBound
+      (fun x => amountExcess C (amountMul r (amountExcess (amountAdd x c) T))) r := by
+  intro x y hx hy hxy
+  dsimp only
+  have hbase := clawback_phaseout hC hr hrP hT
+    (amountAdd x c) (amountAdd y c) (pos_add hx hc) (pos_add hy hc) (add_mono_left hxy)
+  have heq : ale (amountMul r (amountSub (amountAdd y c) (amountAdd x c)))
+                 (amountMul r (amountSub y x)) :=
+    mul_mono_right hr (ale_of_amountEq sub_add_same_right_eq).1
+  exact ale_trans (pos_mul hrP (pos_sub (pos_add hy hc) (pos_add hx hc))) hbase heq
+
+/-- A phase-out over a sum `c + x` has clawback rate at most `r` in `x`. -/
+theorem clawback_phaseout_add_left {C r T c : Amount}
+    (hC : Pos C) (hr : ale (Amount.ofInt 0) r) (hrP : Pos r)
+    (hT : Pos T) (hc : Pos c) :
+    ClawbackBound
+      (fun x => amountExcess C (amountMul r (amountExcess (amountAdd c x) T))) r := by
+  intro x y hx hy hxy
+  dsimp only
+  have hbase := clawback_phaseout hC hr hrP hT
+    (amountAdd c x) (amountAdd c y) (pos_add hc hx) (pos_add hc hy) (add_mono_right hxy)
+  have heq : ale (amountMul r (amountSub (amountAdd c y) (amountAdd c x)))
+                 (amountMul r (amountSub y x)) :=
+    mul_mono_right hr (ale_of_amountEq sub_add_same_left_eq).1
+  exact ale_trans (pos_mul hrP (pos_sub (pos_add hc hy) (pos_add hc hx))) hbase heq
+
+/-- A clawback bound at rate `r1` implies a clawback bound at any
+    larger rate `r2 ≥ r1` (for example, a 7.5 percent phase-out also
+    satisfies a 15 percent bound). -/
+theorem clawback_mono_rate {f : Amount → Amount} {r1 r2 : Amount}
+    (hr1P : Pos r1) (hle : ale r1 r2) (h : ClawbackBound f r1) :
+    ClawbackBound f r2 := by
+  intro x y hx hy hxy
+  have h1 := h x y hx hy hxy
+  have hsub0 : ale (Amount.ofInt 0) (amountSub y x) := sub_nonneg_of_le hxy
+  have hsub0' : 0 ≤ (amountSub y x).num := ale_zero_iff.mp hsub0
+  have hmul : ale (amountMul r1 (amountSub y x)) (amountMul r2 (amountSub y x)) := by
+    have hle' : r1.num * (r2.den : Int) ≤ r2.num * (r1.den : Int) := hle
+    show (amountMul r1 (amountSub y x)).num * ((amountMul r2 (amountSub y x)).den : Int)
+        ≤ (amountMul r2 (amountSub y x)).num * ((amountMul r1 (amountSub y x)).den : Int)
+    simp only [amountMul, natCast_mul']
+    have m := Int.mul_le_mul_of_nonneg_right hle'
+      (show (0 : Int) ≤ (amountSub y x).num * ((amountSub y x).den : Int) from
+        Int.mul_nonneg hsub0' (Int.natCast_nonneg _))
+    have e1 : r1.num * (amountSub y x).num * ((r2.den : Int) * ((amountSub y x).den : Int))
+        = r1.num * (r2.den : Int) * ((amountSub y x).num * ((amountSub y x).den : Int)) := by ac_rfl
+    have e2 : r2.num * (amountSub y x).num * ((r1.den : Int) * ((amountSub y x).den : Int))
+        = r2.num * (r1.den : Int) * ((amountSub y x).num * ((amountSub y x).den : Int)) := by ac_rfl
+    omega
+  exact ale_trans (pos_mul hr1P (pos_sub hy hx)) h1 hmul
+
+/-- Combined clawback bound for two abutting components (Machinery M1):
+    if `f` and `g` each have clawback bound `r`, and `Abuts f g (fun _ => gFull) point`
+    (so `f = 0` at and past `point` while `g = gFull` at and before `point`),
+    then their sum `fun x => amountAdd (f x) (g x)` also has clawback bound `r`. -/
+theorem clawback_of_abuts {f g : Amount → Amount} {gFull point r : Amount}
+    (hfP : ∀ x, Pos x → Pos (f x))
+    (hgP : ∀ x, Pos x → Pos (g x))
+    (hfullP : Pos gFull) (hptP : Pos point)
+    (hr : ale (Amount.ofInt 0) r) (hrP : Pos r)
+    (hcf : ClawbackBound f r) (hcg : ClawbackBound g r)
+    (hab : Abuts f g (fun _ => gFull) point) :
+    ClawbackBound (fun x => amountAdd (f x) (g x)) r := by
+  intro x y hx hy hxy
+  dsimp only
+  have hdist : ale (amountSub (amountAdd (f x) (g x)) (amountAdd (f y) (g y)))
+                   (amountAdd (amountSub (f x) (f y)) (amountSub (g x) (g y))) :=
+    (ale_of_amountEq sub_add_distrib_eq).1
+  have hpos_sum : Pos (amountAdd (amountSub (f x) (f y)) (amountSub (g x) (g y))) :=
+    pos_add (pos_sub (hfP x hx) (hfP y hy)) (pos_sub (hgP x hx) (hgP y hy))
+  cases Int.le_total (y.num * (point.den : Int)) (point.num * (y.den : Int)) with
+  | inl hypt =>
+    -- Case 1: x ≤ y ≤ point, so g(x) = gFull = g(y) and g(x) - g(y) = 0
+    have hxpt : ale x point := ale_trans hy hxy hypt
+    have hgx := hab.2 x hx hxpt
+    have hgy := hab.2 y hy hypt
+    have hg_eq1 : ale (g x) (g y) := ale_trans hfullP hgx.1 hgy.2
+    have hg_eq2 : ale (g y) (g x) := ale_trans hfullP hgy.1 hgx.2
+    have hg0 : ale (amountSub (g x) (g y)) (Amount.ofInt 0) :=
+      (ale_of_amountEq (sub_eq_zero_of_le_le hg_eq1 hg_eq2)).1
+    have hstep1 : ale (amountAdd (amountSub (f x) (f y)) (amountSub (g x) (g y)))
+                      (amountAdd (amountSub (f x) (f y)) (Amount.ofInt 0)) :=
+      add_mono_right hg0
+    have hstep2 : ale (amountAdd (amountSub (f x) (f y)) (Amount.ofInt 0))
+                      (amountSub (f x) (f y)) :=
+      (ale_of_amountEq add_zero_amountEq).1
+    have hstep3 : ale (amountSub (f x) (f y)) (amountMul r (amountSub y x)) :=
+      hcf x y hx hy hxy
+    exact ale_trans hpos_sum hdist
+      (ale_trans (pos_add (pos_sub (hfP x hx) (hfP y hy)) (show Pos (Amount.ofInt 0) from Nat.one_pos))
+        hstep1
+        (ale_trans (pos_sub (hfP x hx) (hfP y hy)) hstep2 hstep3))
+  | inr hpty =>
+    cases Int.le_total (point.num * (x.den : Int)) (x.num * (point.den : Int)) with
+    | inl hptx =>
+      -- Case 2: point ≤ x ≤ y, so f(x) = 0 = f(y) and f(x) - f(y) = 0
+      have hfx := ale_of_amountEq (hab.1 x hx hptx)
+      have hfy := ale_of_amountEq (hab.1 y hy hpty)
+      have hf_eq1 : ale (f x) (f y) := ale_trans (show Pos (Amount.ofInt 0) from Nat.one_pos) hfx.1 hfy.2
+      have hf_eq2 : ale (f y) (f x) := ale_trans (show Pos (Amount.ofInt 0) from Nat.one_pos) hfy.1 hfx.2
+      have hf0 : ale (amountSub (f x) (f y)) (Amount.ofInt 0) :=
+        (ale_of_amountEq (sub_eq_zero_of_le_le hf_eq1 hf_eq2)).1
+      have hstep1 : ale (amountAdd (amountSub (f x) (f y)) (amountSub (g x) (g y)))
+                        (amountAdd (Amount.ofInt 0) (amountSub (g x) (g y))) :=
+        add_mono_left hf0
+      have hstep2 : ale (amountAdd (Amount.ofInt 0) (amountSub (g x) (g y)))
+                        (amountSub (g x) (g y)) :=
+        (ale_of_amountEq zero_add_amountEq).1
+      have hstep3 : ale (amountSub (g x) (g y)) (amountMul r (amountSub y x)) :=
+        hcg x y hx hy hxy
+      exact ale_trans hpos_sum hdist
+        (ale_trans (pos_add (show Pos (Amount.ofInt 0) from Nat.one_pos) (pos_sub (hgP x hx) (hgP y hy)))
+          hstep1
+          (ale_trans (pos_sub (hgP x hx) (hgP y hy)) hstep2 hstep3))
+    | inr hxpt =>
+      -- Case 3: x ≤ point ≤ y (straddling the abutment point)
+      have hfy0 := ale_of_amountEq (hab.1 y hy hpty)
+      have hfpt0 := ale_of_amountEq (hab.1 point hptP (ale_refl point))
+      have hfy_ge_fpt : ale (f point) (f y) :=
+        ale_trans (show Pos (Amount.ofInt 0) from Nat.one_pos) hfpt0.1 hfy0.2
+      have hf_drop : ale (amountSub (f x) (f y)) (amountMul r (amountSub point x)) :=
+        ale_trans (pos_sub (hfP x hx) (hfP point hptP))
+          (sub_anti_right hfy_ge_fpt)
+          (hcf x point hx hptP hxpt)
+      have hgx := hab.2 x hx hxpt
+      have hgpt := hab.2 point hptP (ale_refl point)
+      have hgx_le_gpt : ale (g x) (g point) := ale_trans hfullP hgx.1 hgpt.2
+      have hg_drop : ale (amountSub (g x) (g y)) (amountMul r (amountSub y point)) :=
+        ale_trans (pos_sub (hgP point hptP) (hgP y hy))
+          (sub_mono_left hgx_le_gpt)
+          (hcg point y hptP hy hpty)
+      have hcomb : ale (amountAdd (amountSub (f x) (f y)) (amountSub (g x) (g y)))
+                       (amountAdd (amountMul r (amountSub point x)) (amountMul r (amountSub y point))) :=
+        add_mono_both (pos_mul hrP (pos_sub hptP hx)) (pos_sub (hgP x hx) (hgP y hy)) hf_drop hg_drop
+      have hfact : ale (amountAdd (amountMul r (amountSub point x)) (amountMul r (amountSub y point)))
+                       (amountMul r (amountAdd (amountSub point x) (amountSub y point))) :=
+        (ale_of_amountEq mul_add_distrib_eq).1
+      have htele : ale (amountMul r (amountAdd (amountSub point x) (amountSub y point)))
+                       (amountMul r (amountSub y x)) :=
+        mul_mono_right hr (ale_of_amountEq sub_add_telescope_eq).1
+      exact ale_trans hpos_sum hdist
+        (ale_trans
+          (pos_add (pos_mul hrP (pos_sub hptP hx)) (pos_mul hrP (pos_sub hy hptP)))
+          hcomb
+          (ale_trans
+            (pos_mul hrP (pos_add (pos_sub hptP hx) (pos_sub hy hptP)))
+            hfact htele))
 
 end CaLaw.Rules

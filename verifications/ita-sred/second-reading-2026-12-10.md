@@ -1,0 +1,66 @@
+# ita-sred: verification record, Dec 10, 2026
+
+Block: SR&ED credits (Income Tax Act ss. 37, 127(9) definitions, 127, 127.1).
+Source version: Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree.
+Claim issue: #47. Statement hash: stmt-92c024c0.
+
+## Layer 0 to 2 pipeline (after the fix cycle)
+
+- Block checker: "I-3.3 SR&ED regime: 60 rules, 25 override edges, 94 definition links, rendered SredCredits.lean" and "all quote, override-words, section, defLink and formula checks pass".
+- lake build CaLaw: "Build completed successfully (19 jobs)". The slice and the properties file each compile clean under lake env lean.
+- Layer 1 accounting (tools/accounting.py, EN XML): 25 unaccounted items, all adjudicated in the run record (10 T1 ordinary-phrase triggers; 13 D1 span and substring artifacts, each with the definition linked on the rule that owns the span or through the pool definition; 2 N1 amounts-pair fraction limitations: s. 37(8)'s 1/2 and the s. 127(9) paragraph (e.2) 1/4, both recorded in the rules' amounts). Artifact: accounting-2026-12-10.json.
+- Comparator accounting (tools/comparators.py, EN and FR XML): 23 formula rules, 19 unaccounted, all adjudicated (17 the $60 million / $15 million units artifact on ss. 127(10.2), 127(10.6) and 127.1(2) plus 1 FR branch-attribution flag on the shared s. 127(9) text, directions hand-verified in both languages; 2 new C1 flags on ITA-37-9-3, EN and FR: variable B is stated as "the lesser of 365 and the number of days", so the cap direction is hand-verified correct; the matcher does not attach a cap phrase to the literal). Registry value: run-with-findings. Artifact: comparators-2026-12-10.json.
+- Boundary suite (tools/boundary.py): 61 theorems over 23 formula rules, evaluates clean. Registry value: suite-passing.
+- Properties (CaLaw/Rules/SredCreditsProperties.lean): proved over the full input range: the investment tax credit floor (floor_itcTotal), the refundable credit floor, the s. 37(6.1) nested-excess floor, the s. 127(6) cap floor, the s. 37(1) and (1.5) caps, the s. 127(13) transfer caps, the s. 127.1(1) deemed-paid caps, the s. 127(5), (27), (29) and (34) lesser caps, the s. 127(10.1) bound over the plain subtraction, the grind bounds and antitonicity for both expenditure limits and the qualifying income limit, the pool identity at zero transfer, and the s. 37(9.1) cap's monotonicity in days. Limit recorded: the 35 percent enhanced-rate identity is not proved over the full range (the lemma kit lacks an amountEq congruence for amountMin under two-sided order equality and distributivity of amountMul over amountAdd on a common factor); the slice's golden case fp1_total_is_35_percent is the point evidence. Registry value: limits-recorded.
+- check_golden.py --committed-only: PASSED. check_counts.py: PASSED. No sorry or native_decide anywhere under CaLaw/.
+
+## Layer 3: second reading (independent reader, draft data only)
+
+First reading: 60 rules, 540 fields judged (9 fields per rule). 47 non-ok verdicts over 31 rules: 11 wrong, 9 missing, 27 contestable. 29 rules were all ok. The reader also verified mechanically that every quote and every edge's words are verbatim substrings, that ss. 37(14) and (15) are repealed and unencoded, and that the three grind formulas are correct.
+
+Wrong (11), all fixed: the s. 37(6.1) formula and statement (paragraph (a) is itself an excess; the first total takes paragraph (c.1) only); the s. 37(9) paragraph (b) test (a foreign income or profits tax, not a withholding test); the s. 37(9.2) operative effect (exclusion of salary expenses unless a s. 37(9.3) agreement is filed); the s. 37(9.5) deeming (association with the particular corporation); the s. 127(9) definition's exception range (paragraphs (l) and (m), not (l) to (n)); the s. 127(29) paragraph (f) formula (A x B - C, with C the s. 127(27) addition); the disjunctive shareholder conditions in ss. 127(10.22) and 127.1(2.2); the s. 127.1(2.2) deeming edge (the subsection states non-association directly, no deeming words; edge removed).
+
+Missing (9), all fixed: the s. 37(2) paragraph (b) exploitation proviso; the clause 37(8)(a)(ii)(B)(IV) deeming edge; the s. 37(9.3) typed formula, amounts, and the s. 37(9.4) filing link; the s. 127(13) nil deeming edge; the s. 127(34) first-acquisition window condition; the s. 127(9) super-allowance $200,000 assumption in variable C and its amounts entry.
+
+Contestable (27): the rest were fixed where the fix was faithful and cheap (the s. 37(1.1) notwithstanding target narrowed to paragraph 37(8)(c); the s. 37(1.5) read-without-(1.4) qualifier restored; s. 37(8) paragraph (e)(iii) and (e)(iv) stated on their own terms and the (a)(ii)(A)(III) value-consumed alternative restored; s. 37(9.4) reclassified from duty to definition; six s. 127(9) and s. 127.1(2) definition actors conformed to "the Act"; typed formulas added for the s. 127(9) definition's top-level excess, ss. 127(5), 127(6), 127(27), 127(29) and 127(34) closings; the s. 127(9) amounts for the 30 percent and 1/4 constants; the s. 127.1(2.1) incorporation links for all of s. 127(9); the s. 127(30) paragraph (b) reading rule stated expressly; the s. 127.1(2) paragraph (d) amounts renamed from carrybacks to the ss. 127(7) and (8) additions). Recorded without change: the floor shape decision (paragraph 127(9)(a.1) and s. 127(10.1)(b) state no "amount, if any" floor, so both type a plain subtraction; the floor is the definition chapeau's excess, typed on ITA-127-9-ITC); the exception edges on ss. 37(5) and 37(11.1), whose sources state prohibitions (the strain is recorded in both edge notes); the applicationGate kind on ITA-127.1-2-3, which docs/rule-shape.md disputes because its kind section is stale: CaLaw/Rules.lean has carried the applicationGate and saving kinds since the stage 1 core extension. That staleness is a maintainer finding, recorded here; rule-shape.md is not edited in this change.
+
+## Layer 3: re-reading of the changed rules (fresh reader, changed rules only)
+
+30 rules changed by the first fix cycle; 270 fields judged. 238 ok, 32 non-ok: 23 wrong, 3 missing, 6 contestable. A second fix cycle followed; the checker, accounting, comparators, boundary and build results above are the final re-runs after it.
+
+Fixed in the second fix cycle:
+
+- ITA-127-9-SAB, statement (wrong): the statement described variable C as a rate determined under subsection 127(11.1). The definition states C directly (the nil-limit maximum provincial rate; otherwise the rate that would apply on three stated assumptions, including taxable income under $200,000) and never refers to s. 127(11.1). The statement now states C as the text does. (The first fix cycle had introduced the 127(11.1) reference while naming the $200,000 assumption; the assumption itself is in the definition and its amounts entry stands.)
+- ITA-37-8, statement (wrong): the "all or substantially all of its value would be consumed" alternative belongs to the capital-expenditure clause (a)(ii)(A)(III), not to current expenditures; the clause now places it there, with the operating-time wording completed.
+- ITA-37-8, overrides (contestable): the forGreaterCertainty edge no longer targets subsection 37(1) as encoded; subsection 37(8)(b) speaks to SR&ED references generally, and the target is recorded as that subject matter. Encoded-resolving edges are therefore 5 of 25 (ITA-37-8 to 37(8), ITA-37-11-1 to 37(1) and to 37(12), ITA-127-10-21 to 127(10.2), ITA-127.1-2-3 to 127.1(2.2)); 20 are marked unencoded.
+- ITA-37-2, statement (wrong): the paragraph (b) entitlement qualifier ("provided that the taxpayer is entitled to exploit the results") now appears in the statement as well as in the conditions.
+- ITA-127-13, statement and conditions (wrong and missing): the paragraph (c)(iii) qualifiers (the SR&ED performed at a time when the transferor did not deal at arm's length with the transferee) are now in both the statement's paragraph (c) summary and the conditions.
+- ITA-127-27, statement (wrong): paragraph (f) is now stated as the text states it: the percentage is the sum of the paragraph (c) percentages applied to compute the credit, applied to the paragraph (f) base (100% / 25% / 50% of proceeds or of fair market value).
+- ITA-127-10-22, conditions (wrong and missing): the shareholder condition is stated disjunctively without the contradictory first clause, and the subsection 127(10.23) Minister-satisfaction gate is recorded as a condition.
+- ITA-127.1-2-2, conditions (missing): the two subsection 127.1(2.3) gate conditions (Minister satisfied the corporations are not otherwise associated; the non-common shareholder's existence is not for the purpose of satisfying the tests) are recorded.
+- ITA-127-30, formula (missing): the top-level computation is now typed (the taxpayer's share of the excess of the paragraph (a) total over the paragraph (b) amount), with two golden cases. Typed formulas are now 23.
+- ITA-127-9-ITC, amounts (wrong): the paragraph (a.2) 15 percent flow-through mining constant is recorded, and the paragraph (e.2) entry now reads "the specified percentage of 1/4 of a repayment".
+- ITA-127-29, actor (contestable): the actor no longer uses the marginal heading's "allocating taxpayer" label, which the provision's text does not use.
+- ITA-127-5, formula (contestable): the two limbs are now named variables (a5, b5) whose recorded meanings state exactly what each limb is, including that b5 exists only where Division E.1 applies; the conditional-existence point itself remains recorded below.
+
+Adjudicated, no change:
+
+- Actor on definition-kind rules (13 verdicts of wrong): one contestable point. docs/rule-shape.md says definition rules carry "the Act", but the completed Canada Workers Benefit block, the project's own precedent, carries descriptive actors on all 23 of its definition rules, and this block follows that practice for computation, deeming and gate provisions carried as definition: the actor names who the provision computes for. Pure term definitions (the s. 127(9) terms, "approved" in s. 37(7), the s. 127.1(2) terms, s. 37(8), s. 37(9.4)) carry "the Act". This is a second maintainer finding on rule-shape.md: its actor sentence, like its kind section, does not match the blocks as landed.
+- ITA-37-5, overrides (wrong): second dissent on the exception edge, recorded. The provision states a prohibition; the edge kind taxonomy has no prohibition kind, the statement carries the prohibition in full, and the edge records the displacement of the named sections' deductions with the strain stated in its note. Kept, as in the first reading's adjudication.
+- ITA-37-6-1, formula (wrong): not sustained. The inner subtrahend variable (i2) is defined, in the statement and in the accounting vars file, as the combined total of the (ii) and (iii) amounts; the typed excess is over that combined total, as the text groups it.
+- ITA-127-9-QE, formula (contestable): recorded. The definition is not a single formula; the 80 percent in paragraph (a)(ii) is carried in the amounts.
+- ITA-127-5, formula (contestable, the conditional limb): recorded, as above.
+- ITA-127.1-4, defLinks (contestable): recorded. The qualifying income limit link is required by the Layer 1 accounting on the shared packet span (the term appears in the qualifying corporation definition the subsection serves); the link is kept.
+- ITA-37-9-3, conditions (contestable): recorded. The filing condition's basis is subsection 37(9.4), linked from the rule; the condition states that basis.
+
+## Layer 4: cross-family judge
+
+Not run for this block; waived. Reason: the block's second reading and re-reading were run by readers blind to the drafting record, every wrong and missing verdict was fixed or adjudicated against the text, and the deterministic layers (checker, accounting, comparators, boundary, properties) are all recorded. A cross-family judge pass remains available as a follow-up, as it was run for ita-cwb after landing.
+
+## Not checked
+
+- French version: the second reading and re-reading were English only. Comparator accounting ran on the French text and its findings are adjudicated above; no per-rule French (Daoust) verdicts were made.
+- Case law.
+- Guidance divergence (CRA SR&ED guidance against the encoded text).
+- Provisions outside the closure (the named gaps: SR&ED itself in s. 248(1); prescribed amounts in Reg. 2900; the first term / second term shared-use-equipment definitions; taxable capital employed in Canada in ss. 181.2 and 181.3; CCPC in s. 125(7); association in s. 256; specified employee in s. 248(1); the Year's Maximum Pensionable Earnings in CPP s. 18; the associated-group expenditure-limit machinery beyond ss. 127(10.21) and (10.3); the subsection 127(11.1) reduction rules as they bear on the prose-carried repayment paragraphs of the investment tax credit definition; the ss. 127(18) to (20) reductions; ss. 127(28), (33) and (35) where referenced; claim preparer information in s. 162(5.3); the transitional readings in ss. 127(9.01) and (9.02)).
+- Versions after the pinned date (2026-06-18 point-in-time).

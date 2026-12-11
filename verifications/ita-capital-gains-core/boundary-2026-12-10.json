@@ -1,0 +1,97 @@
+{
+ "rules": {
+  "ITA-38-AF": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-38-A3": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-38-B": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-38-C": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-39-1C": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-39-1.1B": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-39-1.1C": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-40-1A": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-40-1A3": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-40-1B": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-40-1.1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-40-2B": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-40-2C": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-41-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-41-2": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-41-3": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-46-1A": {
+   "cases": 5,
+   "comparators": [
+    {
+     "path": [],
+     "op": "greater",
+     "value": "1000",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "ITA-46-1B": {
+   "cases": 5,
+   "comparators": [
+    {
+     "path": [],
+     "op": "greater",
+     "value": "1000",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  }
+ },
+ "theorems": 42
+}

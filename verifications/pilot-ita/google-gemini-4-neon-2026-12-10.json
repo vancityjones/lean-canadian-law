@@ -1,0 +1,1964 @@
+{
+  "block": "pilot-ita",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-32704352",
+  "layer": "second-reading",
+  "layerNote": "Filed as second-reading because pilot-ita's writer model family is not recorded in docs/rules-blocks.json; if the pilot was not drafted by Google Gemini, this run qualifies as cross-family-judge and may be relabelled.",
+  "who": "lawyer agent, two blind sittings (rules 1-16 and 17-31), Google Gemini 4 Neon (contributed run, djennings016)",
+  "model": "google/gemini-4-neon",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+  "scope": "31 of 31 rules, 248 of 248 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official XML packet",
+  "summary": {
+    "rulesTotal": 31,
+    "rulesAllOk": 7,
+    "fieldsTotal": 248,
+    "countsByVerdict": {
+      "ok": 210,
+      "wrong": 6,
+      "missing": 32,
+      "contestable": 0
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 31,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 31,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 27,
+        "wrong": 3,
+        "missing": 1,
+        "contestable": 0
+      },
+      "conditions": {
+        "ok": 27,
+        "wrong": 2,
+        "missing": 2,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 4,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 4,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 29,
+        "wrong": 1,
+        "missing": 1,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 11,
+        "wrong": 0,
+        "missing": 20,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 29,
+      "diverge-shared-meaning": 2,
+      "diverge-escalate": 0
+    },
+    "gapCallsTotal": 29,
+    "escalationsTotal": 0
+  },
+  "notChecked": [
+    "Case law",
+    "Guidance divergence",
+    "Provisions outside the closure",
+    "Versions after the pinned date",
+    "Whether this run is cross-family: the pilot's writer family is not recorded"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-2-1",
+      "provision": "2(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('An income tax shall be paid, as required by this Act, on the taxable income for each taxation year of every person resident in Canada at any time in the year.') and FR ('Un impôt sur le revenu doit être payé, ainsi qu’il est prévu par la présente loi, pour chaque année d’imposition, sur le revenu imposable de toute personne résidant au Canada à un moment donné au cours de l’année.') match in scope and obligation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory charging obligation ('shall be paid' / 'doit être payé') is properly classified as a duty.",
+          "anchor": "An income tax shall be paid"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the persons subject to the charge: every person resident in Canada at any time in the year.",
+          "anchor": "every person resident in Canada at any time in the year"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all operative phrases of s. 2(1), including 'as required by this Act', 'on the taxable income for each taxation year', and residency at any time in the year.",
+          "anchor": "An income tax shall be paid, as required by this Act, on the taxable income for each taxation year of every person resident in Canada at any time in the year."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The residency trigger is carried in the actor and statement, and s. 2(1) attaches no further carve-outs or extent limits.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(1) contains no numeric thresholds, dollar amounts, or rates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection 2(1) imposes the charge without stating an arithmetic computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming words appear in s. 2(1); 'as required by this Act' is a general cross-reference to the Act's machinery.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses 'taxable income', which is defined in this slice by ITA-2-2 (s. 2(2)), but the pilot record carries no defLinks field.",
+          "anchor": "taxable income"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Meaning of 'resident in Canada' (deeming rules such as s. 250 and common-law residency tests) and definitions of 'person' and 'taxation year'",
+          "where it lives": "ITA s. 248(1), s. 249, s. 250, and case law outside the packet",
+          "which rule fields it limits": [
+            "actor",
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-2-2",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('plus the additions and minus the deductions permitted by Division C') and FR ('plus les ajouts prévus à la section C et moins les déductions qui y sont permises') agree; FR distinguishes 'prévus' for additions and 'permises' for deductions without changing the operative meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the meaning of 'taxable income' as a computed amount, properly carried as definition under the rule-shape convention.",
+          "anchor": "The taxable income of a taxpayer for a taxation year is"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the definition of taxable income and notes the computation-as-definition convention.",
+          "anchor": "The taxable income of a taxpayer for a taxation year is the taxpayer’s income for the year plus the additions and minus the deductions permitted by Division C."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) states no additional conditions or carve-outs in its own text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(2) contains no numeric thresholds, dollar amounts, or rates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "missing",
+          "reason": "Subsection 2(2) states an explicit arithmetic computation (income + Division C additions - Division C deductions) expressible as a typed formula, but the pilot record carries it only in prose.",
+          "anchor": "the taxpayer’s income for the year plus the additions and minus the deductions permitted by Division C"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming triggers appear in s. 2(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Division C additions and deductions, computation of 'income for the year' (s. 3), and the s. 248(1) nil floor on taxable income",
+          "where it lives": "ITA s. 3, Division C (ss. 110–114.2), and s. 248(1) definition of 'taxable income'",
+          "which rule fields it limits": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-2-3",
+      "provision": "2(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR impose the identical non-resident tax duty where a person not taxable under s. 2(1) was employed in Canada, carried on a business in Canada, or disposed of a taxable Canadian property in the year or a previous year."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory tax-payment obligation ('an income tax shall be paid' / 'Un impôt sur le revenu doit être payé') is a duty.",
+          "anchor": "an income tax shall be paid"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the class of persons subject to the rule: persons not taxable under s. 2(1) for the year.",
+          "anchor": "a person who is not taxable under subsection 2(1) for a taxation year"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the non-taxable-under-2(1) threshold, all three disjunctive nexus branches, the temporal scope ('at any time in the year or a previous year'), and the Division D determination (minor omission of boilerplate 'as required by this Act', which appears in the quote).",
+          "anchor": "an income tax shall be paid, as required by this Act, on the person’s taxable income earned in Canada for the year determined in accordance with Division D"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the three disjunctive Canadian-nexus conditions and their temporal scope.",
+          "anchor": "at any time in the year or a previous year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 2(3) contains no numeric thresholds, dollar amounts, or rates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection 2(3) delegates the computation to Division D rather than stating a formula itself.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear; 'not taxable under subsection 2(1)' is a threshold condition defining the rule's scope rather than an override of s. 2(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Subsection 2(3) does not use any defined term encoded in this slice ('person', 'taxable Canadian property', and 'taxable income earned in Canada' are outside the slice).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Division D rules for 'taxable income earned in Canada' and the definition of 'taxable Canadian property'",
+          "where it lives": "ITA Division D (s. 115) and s. 248(1)",
+          "which rule fields it limits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-4-1",
+      "provision": "4(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree across both paragraphs (a) and (b) on the source-isolation assumption and deduction-allocation rule (aside from a minor grammatical gender slip 'Les règles suivants' in the official FR text)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Source-level income/loss computation rule is properly carried as definition under the pilot convention.",
+          "anchor": "a taxpayer’s income or loss for a taxation year from an office, employment, business, property or other source"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement's summary of paragraph (b) says 'where a business or an office is carried on partly in one place and partly in another', omitting 'or employment' ('the duties of the office or employment performed by a taxpayer'), and drops 'reasonably regarded' from the partial-deduction limb.",
+          "anchor": "the business carried on by a taxpayer or the duties of the office or employment performed by a taxpayer"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list covers paragraph (a)'s assumptions but omits paragraph (b)'s triggering condition that the business or duties of the office or employment were carried on or performed partly in one place and partly in another place (and drops 'reasonably regarded' on the second deduction limb).",
+          "anchor": "partly in one place and partly in another place"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 4(1) contains no numeric thresholds, dollar amounts, or rates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection 4(1) states a qualitative source-isolation assumption rather than an algebraic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming triggers appear; 'on the assumption that' / 'à supposer que' and the internal 'except' clauses define the computational assumption itself.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Both paragraphs use 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Qualifying rules in ss. 4(2) to 4(4) (e.g., deductions not governed by s. 4(1) and prohibition on double deductions)",
+          "where it lives": "ITA ss. 4(2)–(4)",
+          "which rule fields it limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-8-1",
+      "provision": "8(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR chapeaux agree on permitting deduction of listed amounts wholly applicable to the office/employment source or the part reasonably regarded as applicable thereto."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorizing deduction language ('there may be deducted' / 'Sont déductibles') is properly classified as permission.",
+          "anchor": "there may be deducted"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the actor as a taxpayer with income from an office or employment.",
+          "anchor": "computing a taxpayer’s income for a taxation year from an office or employment"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the chapeau's permission and applicability test and explicitly marks the gap that only the chapeau is encoded (not the listed paragraphs).",
+          "anchor": "In computing a taxpayer’s income for a taxation year from an office or employment, there may be deducted such of the following amounts as are wholly applicable to that source or such part of the following amounts as may reasonably be regarded as applicable thereto"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both chapeau conditions: the amount must be listed in s. 8(1) and wholly applicable (or the deducted part reasonably regarded as applicable) to that source.",
+          "anchor": "wholly applicable to that source or such part of the following amounts as may reasonably be regarded as applicable thereto"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Only the chapeau is encoded (marked gap), and the chapeau itself contains no numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Only the chapeau is encoded (marked gap), and the chapeau states no formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The chapeau contains no override, exception, or deeming triggers.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The chapeau uses 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Listed deduction paragraphs of s. 8(1) (only the chapeau is encoded, and the packet text truncates after part of para (c) in EN and para (h.1) in FR) and the general prohibition in s. 8(2)",
+          "where it lives": "ITA s. 8(1)(b)–(t) and s. 8(2)",
+          "which rule fields it limits": [
+            "statement",
+            "amounts",
+            "formula",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-9-1",
+      "provision": "9(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('Subject to this Part... is the taxpayer’s profit') and FR ('Sous réserve des autres dispositions de la présente partie... est le bénéfice') agree; FR explicitly says 'des autres dispositions de la présente partie' to avoid self-reference."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes what income from a business or property is, properly classified as definition.",
+          "anchor": "a taxpayer’s income for a taxation year from a business or property is the taxpayer’s profit"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states s. 9(1), including the 'Subject to Part I' qualification.",
+          "anchor": "Subject to this Part, a taxpayer’s income for a taxation year from a business or property is the taxpayer’s profit from that business or property for the year."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subsection 9(1) attaches no further conditions beyond the 'Subject to this Part' override edge.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 9(1) contains no numeric thresholds, dollar amounts, or rates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection 9(1) equates income with profit without stating an algebraic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subjectTo edge sits on s. 9(1), quotes 'Subject to this Part' verbatim, and accurately targets 'this Part' outside the slice.",
+          "anchor": "Subject to this Part"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Meaning of 'profit' (commercial principles / case law) and the rest of Part I to which s. 9(1) is subject",
+          "where it lives": "Case law outside the packet and ITA Part I",
+          "which rule fields it limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-9-2",
+      "provision": "9(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the loss-computation rule subject to s. 31; EN's 'if any' corresponds to FR's 'perte subie' (loss actually sustained)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes what a taxpayer's loss from a business or property is, properly classified as definition.",
+          "anchor": "a taxpayer’s loss for a taxation year from a business or property is the amount of the taxpayer’s loss, if any"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures 'Subject to s. 31', 'if any', and applying the Act's income-computation provisions with necessary modifications.",
+          "anchor": "Subject to section 31, a taxpayer’s loss for a taxation year from a business or property is the amount of the taxpayer’s loss, if any, for the taxation year from that source computed by applying the provisions of this Act respecting computation of income from that source with such modifications as the circumstances require."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra conditions beyond the subjectTo edge and the mutatis mutandis directive in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 9(2) contains no numeric thresholds, dollar amounts, or rates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection 9(2) is a mutatis mutandis computational directive rather than an algebraic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subjectTo edge sits on s. 9(2), quotes 'Subject to section 31' verbatim, and accurately marks s. 31 as outside the slice.",
+          "anchor": "Subject to section 31"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Section 31 (restricted farm loss rule) and the income-computation provisions of the Act applied with modifications",
+          "where it lives": "ITA s. 31 and Part I income-computation provisions",
+          "which rule fields it limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-18-1A",
+      "provision": "18(1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('an outlay or expense except to the extent that it was made or incurred by the taxpayer for the purpose of gaining or producing income from the business or property') and FR ('les dépenses, sauf dans la mesure où elles ont été engagées ou effectuées par le contribuable en vue de tirer un revenu de l’entreprise ou du bien') agree in substance; both require that the expense be incurred by the taxpayer."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Direct bar on deduction ('no deduction shall be made' / 'ne sont pas déductibles') is properly classified as prohibition.",
+          "anchor": "no deduction shall be made"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names a taxpayer computing income from a business or property.",
+          "anchor": "computing the income of a taxpayer from a business or property"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Omits the operative phrase 'by the taxpayer' ('made or incurred by the taxpayer' / 'engagées ou effectuées par le contribuable'), which restricts the carve-out to outlays or expenses incurred by the taxpayer rather than by another person.",
+          "anchor": "made or incurred by the taxpayer for the purpose of gaining or producing income from the business or property"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Omits 'by the taxpayer' and overstates the legal effect by saying the outlay or expense 'remains deductible', whereas s. 18(1)(a) only takes it outside the s. 18(1)(a) prohibition (other prohibitions such as s. 18(1)(b) or (h) may still bar deduction).",
+          "anchor": "except to the extent that it was made or incurred by the taxpayer for the purpose of gaining or producing income from the business or property"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph 18(1)(a) contains no numeric thresholds, dollar amounts, or rates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Paragraph 18(1)(a) states a purpose-and-extent prohibition, not a computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'except to the extent that...' is an internal extent-limit carve-out of the prohibition itself, not an override of another provision; s. 20(1)'s notwithstanding edge properly sits on ITA-20-1.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Both the chapeau and paragraph (a) use 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Other deduction prohibitions in s. 18(1) beyond paragraphs (a), (b), and (h)",
+          "where it lives": "ITA s. 18(1)(c)–(y)",
+          "which rule fields it limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-18-1B",
+      "provision": "18(1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match across all listed capital outlays, losses, replacements, payments, and allowances and on the 'except as expressly permitted by this Part' / 'sauf ce qui est expressément permis par la présente partie' carve-out."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Direct bar on deducting capital outlays and allowances is properly classified as prohibition.",
+          "anchor": "no deduction shall be made"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names a taxpayer computing income from a business or property.",
+          "anchor": "computing the income of a taxpayer from a business or property"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures all prohibited capital items and the express-permission carve-out for Part I.",
+          "anchor": "an outlay, loss or replacement of capital, a payment on account of capital or an allowance in respect of depreciation, obsolescence or depletion except as expressly permitted by this Part"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The Part I express-permission carve-out is properly carried as an exception override edge and in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph 18(1)(b) contains no numeric thresholds, dollar amounts, or rates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Paragraph 18(1)(b) contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge sits on s. 18(1)(b), quotes 'except as expressly permitted by this Part' verbatim, and accurately targets 'this Part'.",
+          "anchor": "except as expressly permitted by this Part"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The chapeau uses 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Express Part I capital-deduction permissions (e.g., s. 20(1)(a) capital cost allowance and regulations)",
+          "where it lives": "ITA s. 20(1)(a) et seq. and Income Tax Regulations",
+          "which rule fields it limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-18-1H",
+      "provision": "18(1)(h)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on barring personal or living expenses of the taxpayer while carving out business travel expenses incurred while away from home."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Direct bar on deducting personal or living expenses is properly classified as prohibition.",
+          "anchor": "no deduction shall be made"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names a taxpayer computing income from a business or property.",
+          "anchor": "computing the income of a taxpayer from a business or property"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures both the prohibition on personal or living expenses and the travel-expenses carve-out.",
+          "anchor": "personal or living expenses of the taxpayer, other than travel expenses incurred by the taxpayer while away from home in the course of carrying on the taxpayer’s business"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the travel-expense carve-out as being outside the prohibition (without overstating deductibility under other provisions).",
+          "anchor": "other than travel expenses incurred by the taxpayer while away from home in the course of carrying on the taxpayer’s business"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph 18(1)(h) contains no numeric thresholds, dollar amounts, or rates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Paragraph 18(1)(h) contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'other than' travel-expense carve-out is an internal factual exclusion rather than an override of another provision; s. 20(1)'s notwithstanding edge properly sits on ITA-20-1.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Both the chapeau and paragraph (h) use 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Statutory definition of 'personal or living expenses'",
+          "where it lives": "ITA s. 248(1)",
+          "which rule fields it limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-20-1",
+      "provision": "20(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR chapeaux agree on overriding paragraphs 18(1)(a), (b), and (h) and permitting deduction of listed amounts wholly applicable (or the part reasonably regarded as applicable) to the business or property source."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorizing deduction language ('there may be deducted' / 'sont déductibles') is properly classified as permission.",
+          "anchor": "there may be deducted"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names a taxpayer computing income from a business or property.",
+          "anchor": "computing a taxpayer’s income for a taxation year from a business or property"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the chapeau's override, permission, and applicability test, and clearly marks that only the chapeau is encoded.",
+          "anchor": "Notwithstanding paragraphs 18(1)(a), 18(1)(b) and 18(1)(h), in computing a taxpayer’s income for a taxation year from a business or property, there may be deducted such of the following amounts as are wholly applicable to that source"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states both chapeau conditions (amount listed in s. 20(1); wholly applicable or part reasonably regarded as applicable to the source).",
+          "anchor": "wholly applicable to that source or such part of the following amounts as may reasonably be regarded as applicable thereto"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Only the chapeau is encoded (marked gap), and the chapeau itself contains no numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Only the chapeau is encoded (marked gap), and the chapeau states no formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries all three notwithstanding edges to 18(1)(a), 18(1)(b), and 18(1)(h) with verbatim words, proper direction, and the rule-shape note convention.",
+          "anchor": "Notwithstanding paragraphs 18(1)(a), 18(1)(b) and 18(1)(h)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The chapeau uses 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Listed deduction paragraphs of s. 20(1) (only the chapeau is encoded; packet text truncates partway through (c)/(e))",
+          "where it lives": "ITA s. 20(1)(a) et seq.",
+          "which rule fields it limits": [
+            "statement",
+            "amounts",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-38-A",
+      "provision": "38(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('½ of the taxpayer’s capital gain') and FR ('la moitié du gain en capital') agree on the one-half inclusion fraction and on being subject to paragraphs (a.1) to (a.3)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'taxable capital gain' for the purposes of the Act, properly classified as definition.",
+          "anchor": "a taxpayer’s taxable capital gain for a taxation year from the disposition of any property is"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the 'subject to paragraphs 38(a.1) to (a.3)' qualification and the one-half inclusion rule.",
+          "anchor": "subject to paragraphs (a.1) to (a.3), a taxpayer’s taxable capital gain for a taxation year from the disposition of any property is ½ of the taxpayer’s capital gain for the year from the disposition of the property"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra conditions in s. 38(a) beyond the subjectTo override edge.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The provision carries the statutory inclusion fraction '½' ('la moitié'), which is not encoded in a typed amounts field (pilot debt).",
+          "anchor": "½ of the taxpayer’s capital gain"
+        },
+        "formula": {
+          "verdict": "missing",
+          "reason": "The provision states a direct arithmetic formula (½ * capital gain) expressible as a typed formula, but the pilot record carries it only in prose.",
+          "anchor": "½ of the taxpayer’s capital gain for the year from the disposition of the property"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subjectTo edge sits on s. 38(a), quotes 'subject to paragraphs (a.1) to (a.3)' verbatim, and accurately marks the zero-gain paragraphs as outside the slice.",
+          "anchor": "subject to paragraphs (a.1) to (a.3)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Zero-inclusion rules in paragraphs 38(a.1) to (a.3) and computation/definition of 'capital gain' (ss. 39–40)",
+          "where it lives": "ITA ss. 38(a.1)–(a.3), 39, 40",
+          "which rule fields it limits": [
+            "overrides",
+            "formula",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-104-2",
+      "provision": "104(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on both the single-trust deeming, the saving of the trustee's/legal representative's own tax liability, and the multi-trust aggregation deeming ('substantially all' / 'dans l’ensemble, tous')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision is properly carried as definition per docs/rule-shape.md.",
+          "anchor": "be deemed to be in respect of the trust property an individual"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both the single-trust deeming, the saving of the trustee's/legal representative's own tax liability, and the multi-trust aggregation deeming.",
+          "anchor": "A trust shall, for the purposes of this Act, and without affecting the liability of the trustee or legal representative for that person’s own income tax, be deemed to be in respect of the trust property an individual"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Encodes the saving clause ('without affecting the liability of the trustee or legal representative for that person’s own income tax') as a condition ('the trustee's or legal representative's own tax liability is not affected'); per docs/rule-shape.md and error-patterns.md Pattern 14, carrying a saving as a condition is an error.",
+          "anchor": "without affecting the liability of the trustee or legal representative for that person’s own income tax"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 104(2) contains no numeric thresholds, dollar amounts, or rates ('more than one' and 'one person' are structural quantifiers).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection 104(2) states deeming rules, not an arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Both deeming edges are present and accurate, but the saving clause preserving the trustee's or legal representative's own tax liability is missing an exception override edge with a saving note per docs/rule-shape.md.",
+          "anchor": "without affecting the liability of the trustee or legal representative for that person’s own income tax"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Subsection 104(2) does not use any defined term encoded in this slice ('trust', 'individual', and 'person' are outside the slice).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Definitions of 'trust' (s. 104(1)), 'individual' (s. 248(1)), and interpretive threshold for 'substantially all'",
+          "where it lives": "ITA s. 104(1), s. 248(1), and case law outside the packet",
+          "which rule fields it limits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-117-2",
+      "provision": "117(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on all five marginal rates (14%, 20.5%, 26%, 29%, 33%), all four bracket thresholds ($57,375; $114,750; $177,882; $253,414), and all boundary comparators ('equal to or less than' / 'n’excède pas'; 'greater than' / 'excède')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Rate schedule computing tax payable is carried as definition under the pilot convention in docs/rule-shape.md.",
+          "anchor": "The tax payable under this Part by an individual"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Omits the upper three bracket thresholds ($114,750, $177,882, and $253,414)—referring only to 'the stated thresholds' without stating them or marking them as a gap—and omits the subsection's definition of 'amount taxable' as the individual's taxable income or taxable income earned in Canada.",
+          "anchor": "is greater than $57,375, but is equal to or less than $114,750"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the annual-determination hook ('determined for the taxation year in respect of' the thresholds).",
+          "anchor": "the amount determined for the taxation year in respect of $57,375"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Subsection 117(2) carries five tax rates (14%, 20.5%, 26%, 29%, 33%) and four dollar thresholds ($57,375, $114,750, $177,882, $253,414), none of which are encoded in a typed amounts field (pilot debt).",
+          "anchor": "14% of the amount taxable, if the amount taxable is equal to or less than the amount determined for the taxation year in respect of $57,375"
+        },
+        "formula": {
+          "verdict": "missing",
+          "reason": "Subsection 117(2) defines a five-bracket piecewise progressive tax formula expressible as typed formulas, but the pilot record carries it only in prose.",
+          "anchor": "the maximum amount determinable in respect of the taxation year under paragraph (a), plus 20.5% of the amount by which the amount taxable exceeds $57,375 for the year"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming triggers appear in s. 117(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses 'taxable income', which is defined in this slice by ITA-2-2 (s. 2(2)), without linking it.",
+          "anchor": "taxable income"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Annual indexation rules for the bracket thresholds (s. 117.1) and definitions of 'individual' and 'taxable income earned in Canada'",
+          "where it lives": "ITA s. 117.1, s. 248(1), Division D",
+          "which rule fields it limits": [
+            "conditions",
+            "amounts",
+            "formula",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-152-1",
+      "provision": "152(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('with all due dispatch') and FR ('avec diligence') agree, and both versions list the identical refund sections under (a) and deemed-payment subsections under (b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory ministerial assessment duty ('The Minister shall...' / 'Le ministre... examine... fixe... et détermine') is properly classified as duty.",
+          "anchor": "The Minister shall, with all due dispatch, examine a taxpayer’s return of income for a taxation year"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'the Minister'.",
+          "anchor": "The Minister"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to examine, assess tax/interest/penalties (if any), and determine refunds or deemed-paid tax under paragraphs (a) and (b).",
+          "anchor": "The Minister shall, with all due dispatch, examine a taxpayer’s return of income for a taxation year, assess the tax for the year, the interest and penalties, if any, payable and determine"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the timing/diligence condition 'with all due dispatch'.",
+          "anchor": "with all due dispatch"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 152(1) contains no numeric thresholds, dollar amounts, or rates (only statutory section citations).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection 152(1) imposes a procedural assessment duty, not a computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) refers to tax deemed paid by other listed subsections rather than enacting a deeming itself, and no override words appear.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Subsection 152(1) uses 'taxpayer', which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "The refund sections listed in s. 152(1)(a), the deemed-payment subsections listed in s. 152(1)(b), and the case-law standard for 'with all due dispatch'",
+          "where it lives": "ITA ss. 129, 131–133, the subsections cited in s. 152(1)(b), and case law outside the packet",
+          "which rule fields it limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-153-1",
+      "provision": "153(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN refers to remittance 'on account of the payee’s tax for the year under this Part or Part XI.3, as the case may be', whereas FR explicitly states 'au titre de l’impôt du bénéficiaire ou du dépositaire pour l’année en vertu de la présente partie ou de la partie XI.3' (naming both the payee and the custodian for Part XI.3). Shared meaning harmonizes EN's 'as the case may be' with FR's explicit 'ou du dépositaire' for Part XI.3 remittances."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory withholding and remittance obligation ('must deduct or withhold... and must... remit') is properly classified as duty.",
+          "anchor": "must deduct or withhold from the payment"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies every person paying an amount listed in s. 153(1) and summarizes the payment categories.",
+          "anchor": "Every person paying at any time in a taxation year"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the withholding, remittance, and prescribed-person designated-financial-institution duties, and explicitly marks that the long payment list (paragraphs (a)–(v)) is summarised in the actor.",
+          "anchor": "must deduct or withhold from the payment the amount determined in accordance with prescribed rules and must, at the prescribed time, remit that amount to the Receiver General on account of the payee’s tax for the year under this Part or Part XI.3, as the case may be, and, where at that prescribed time the person is a prescribed person, the remittance must be made to the account of the Receiver General at or through a designated financial institution."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the prescribed-rules withholding condition, prescribed-time remittance condition, and prescribed-person designated-financial-institution condition.",
+          "anchor": "where at that prescribed time the person is a prescribed person, the remittance must be made to the account of the Receiver General at or through a designated financial institution."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection 153(1) contains no numeric thresholds, dollar amounts, or rates (withholding amounts are delegated to prescribed rules).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection 153(1) delegates the calculation to prescribed rules rather than stating a formula itself.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming triggers appear in the encoded operative tail (the internal 'other than' exclusions in paragraphs (a) and (g) belong to the unencoded payment list).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Paragraph 153(1)(v) uses 'taxpayer' ('in computing a taxpayer’s income'), which is defined in this slice by ITA-248-TP (s. 248(1)), without linking it.",
+          "anchor": "taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Prescribed withholding rules, prescribed remittance times, and definition of 'prescribed person', plus the full list of payment categories and exceptions in paragraphs 153(1)(a)–(v)",
+          "where it lives": "Income Tax Regulations and ITA s. 153(1)(a)–(v)",
+          "which rule fields it limits": [
+            "actor",
+            "statement",
+            "conditions",
+            "amounts",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-163-1",
+      "provision": "163(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match on all three cumulative conditions ('and' / 'à la fois'), the $500 threshold, the three-year lookback, and non-liability under subsection (2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as penalty ('Every person is liable to a penalty').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Plain-words summary accurately identifies the person bearing the repeated-failure-to-report penalty.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all three paragraphs (a)-(c), the $500 threshold, the s. 150 return requirement, and marks the unencoded s. 163(1.1) penalty calculation as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the three statutory conditions: $500+ unreported amount in the current year, $500+ failure in any of the three preceding years, and no s. 163(2) liability for the same amount.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Typed amounts field is absent on the pilot record, though the provision carries explicit numeric thresholds ($500 in paragraphs (a) and (b), and three preceding taxation years in paragraph (b)).",
+          "anchor": "equal to or greater than $500"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Subsection 163(1) states penalty liability conditions only; the penalty computation formula sits in subsection 163(1.1), which is outside this slice.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear; paragraph (c) is drafted as a conjunctive negative eligibility condition rather than an override clause.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term encoded in this slice appears in s. 163(1) (it uses 'person' and 'income', not 'taxpayer' or 'taxable income').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Penalty calculation in s. 163(1.1) and return filing duty in s. 150",
+          "where": "Income Tax Act ss. 163(1.1), 150 (outside slice)",
+          "limits": "formula, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-163-2",
+      "provision": "163(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English ('the greater of $100 and 50% of the total of') and French ('égale, sans être inférieure à 100 $, à 50 % du total des montants suivants') agree on the penalty measure and mental element ('sciemment ou dans des circonstances équivalant à faute lourde' in FR; EN chapeau opening is clipped in packet)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as penalty ('is liable to a penalty').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Plain-words actor label identifies the penalized person, though the full participation/assent/acquiescence scope is carried in the statement.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states the mental element, conduct branches, $100 floor, and 50% measure over paragraphs (2)(a) to (i), while summarizing the detailed paragraph computations.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the knowingly/gross-negligence condition and the prose penalty measure.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Typed amounts field is absent on the pilot record, though the provision states explicit numeric amounts ($100 minimum and 50% rate).",
+          "anchor": "the greater of $100 and 50% of the total of"
+        },
+        "formula": {
+          "verdict": "missing",
+          "reason": "Typed formula field is absent on the pilot record, though the provision sets out a computation formula (greater of $100 and 50% of the floored-excess totals in paragraphs (a) to (i)).",
+          "anchor": "is liable to a penalty of the greater of $100 and 50% of the total of"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases created by s. 163(2) itself; references to deemed amounts in paragraphs (a)-(d.1) point to deemings in other provisions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Typed defLinks field is absent on the pilot record, though paragraph (2)(a) directly uses 'taxable income', which is encoded in this slice at ITA-2-2.",
+          "anchor": "if the person’s taxable income for the year were computed"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Opening chapeau of s. 163(2) is clipped in packet en_text, and paragraphs after (c.1)/(d.1) through (i) are truncated in both en_text and fr_text",
+          "where": "Packet extraction of ITA s. 163(2)",
+          "limits": "statement, formula"
+        },
+        {
+          "what": "Legal standard for 'gross negligence' / 'faute lourde'",
+          "where": "Case law outside the packet",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-230-1",
+      "provision": "230(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French align on the actors, duty to keep records and books of account (including an annual inventory in prescribed manner), location in Canada or a Minister-designated place, and the form/information standard."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as duty ('shall keep records and books of account').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches both branches of the statutory actor ('every person carrying on business' and 'every person who is required... to pay or collect taxes or other amounts').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accounts for all operative phrases including annual inventory in prescribed manner, Canadian or Minister-designated location, and determinability of taxes and withheld/collected amounts.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the location and form/information requirements.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Provision contains no override, exception, or deeming clauses.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provision does not use any defined term encoded in this slice.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed manner for keeping an annual inventory",
+          "where": "Income Tax Regulations (outside slice)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-231-1",
+      "provision": "231.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English chapeau uses 'administration or enforcement' while French uses the standard bilingual drafting idiom 'pour l’application et l’exécution' (paragraph (d) FR uses 'ou'); both versions agree in substance across paragraphs (a)-(e)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as power ('An authorized person may... inspect, audit or examine... enter... require').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'An authorized person' verbatim.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes paragraphs (a) to (e) and explicitly notes the dwelling-house limit encoded at 231.1(1)(c).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both chapeau conditions ('at all reasonable times' and 'for any purpose related to the administration or enforcement of this Act').",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The dwelling-house exception in paragraph (1)(c) is properly sited on ITA-231-1C as an incoming override; no other override phrases appear.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Typed defLinks field is absent on the pilot record, though paragraphs (a), (b), (d), and (e) repeatedly use the defined term 'taxpayer' encoded in this slice at ITA-248-TP.",
+          "anchor": "of a taxpayer or any other person"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'authorized person' (s. 231) and warrant procedure in s. 231.1(3)",
+          "where": "Income Tax Act ss. 231, 231.1(3) (outside slice)",
+          "limits": "actor, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-231-1C",
+      "provision": "231.1(1)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English ('may enter... without the consent of the occupant only under the authority of a warrant under subsection (3)') and French ('ne peut y pénétrer sans la permission de l’occupant, qu’après l’obtention d’un mandat décerné en vertu du paragraphe (3)') match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as prohibition barring non-consensual entry into a dwelling-house without a subsection (3) warrant.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the authorized person'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the dwelling-house entry prohibition and explains its relation to the entry power in the same paragraph.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the consent/warrant condition for dwelling-house entry.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge sits on 231.1(1)(c) where the 'except that' words appear and properly targets the parent power rule 231.1(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Paragraph (1)(c) itself does not use any defined term encoded in this slice.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Warrant issuance conditions in s. 231.1(3) and definitions of 'dwelling-house' and 'authorized person' in s. 231",
+          "where": "Income Tax Act ss. 231, 231.1(3) (outside slice)",
+          "limits": "actor, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-241-1",
+      "provision": "241(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English ('taxpayer information') and French ('renseignement confidentiel') correspond as defined equivalents under s. 241(10), and all three prohibition branches and the 'knowingly' / 'sciemment' mental element align."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as prohibition ('no official or other representative... shall').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'an official or other representative of a government entity' verbatim.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures the prohibition on providing, allowing access to, or unauthorized use of taxpayer information (compressing 'knowingly allow to be provided' in (a) alongside 'allow access' in (b)).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions record 'knowingly' but omit the express internal carve-out in paragraph (c) permitting use in the course of administration or enforcement of the ITA, CPP, or EIA, or for the purpose for which it was provided under s. 241.",
+          "anchor": "otherwise than in the course of the administration or enforcement of this Act, the Canada Pension Plan or the Employment Insurance Act or for the purpose for which it was provided under this section"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The exception edge for 'Except as authorized by this section' sets target to '241(3)' instead of 'this section', misstating the target: s. 241(3) is a non-application exemption (with its own outgoing edge), whereas 'this section' encompasses unencoded authorizing subsections such as s. 241(4).",
+          "anchor": "Except as authorized by this section"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses 'taxpayer information' (a compound term defined in s. 241(10), outside this slice; FR 'renseignement confidentiel'), not standalone 'taxpayer' under s. 248(1).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'official', 'government entity', and 'taxpayer information' (s. 241(10)) and authorizing subsections of s. 241 (e.g., s. 241(4))",
+          "where": "Income Tax Act s. 241(4), (10) (outside slice)",
+          "limits": "actor, overrides, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-241-2",
+      "provision": "241(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English ('Notwithstanding any other Act of Parliament or other law' / 'give or produce evidence') and French ('Malgré toute autre loi ou règle de droit' / 'témoigner, ou de produire quoi que ce soit') match in shared meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as prohibition ('no official... shall be required').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the grammatical subject of the non-compellability prohibition ('an official or other representative of a government entity').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully reproduces the universal override and non-compellability rule in legal proceedings.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate threshold or carve-out conditions beyond the legal-proceedings context already carried in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge sits on s. 241(2), quotes the override words verbatim, and correctly targets 'any other Act of Parliament or other law' outside the slice.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses 'official', 'government entity', and 'taxpayer information' (defined in s. 241(10), outside this slice), not standalone 'taxpayer'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'official', 'government entity', and 'taxpayer information'",
+          "where": "Income Tax Act s. 241(10) (outside slice)",
+          "limits": "actor, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-241-3",
+      "provision": "241(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match across both non-application branches (criminal proceedings commenced by information or indictment under a federal Act, and legal proceedings relating to administration or enforcement of ITA, CPP, EIA, or other federal/provincial tax or duty laws)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as exemption taking specified proceedings out of the confidentiality prohibitions in ss. 241(1) and 241(2).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches rule-shape convention for a statutory non-application exemption ('the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the non-application of ss. 241(1) and 241(2) to both branches (with the indictment/information commencement detail carried in conditions).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both disjunctive branches including commencement by laying an information or preferring an indictment.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries two exception edges targeting 241(1) and 241(2) from the single verbatim phrase 'Subsections 241(1) and 241(2) do not apply', following rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provision does not use any defined term encoded in this slice.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-245-1TB",
+      "provision": "245(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English ('means' / 'and includes') and French (definition / 'y sont assimilés') agree across all three paragraphs (a), (b), and (c), including tax treaty effects and preservation of tax attributes."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as definition ('tax benefit means').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches rule-shape convention for definition rules ('the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement compresses paragraph (c) to 'a change to an amount that could later produce such an effect', omitting 'preservation' (preserving a tax attribute without changing it) and the paragraph (c)(i) relevance requirement.",
+          "anchor": "a reduction, increase or preservation of an amount"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definition rule; section-level scope ('In s. 245') is carried in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clauses ('but for a tax treaty' states a counterfactual baseline, not a treaty override).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term encoded in this slice appears in the 'tax benefit' definition ('tax treaty' is defined in s. 248(1) but not encoded in this slice).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'tax treaty' (s. 248(1)) and companion s. 245(1) definition of 'tax consequences'",
+          "where": "Income Tax Act ss. 248(1), 245(1) (not encoded as rules in slice)",
+          "limits": "defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-245-1TR",
+      "provision": "245(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English ('includes an arrangement or event') and French ('Sont assimilés à une opération une convention, un mécanisme ou un événement') convey the same broad inclusive definition (FR renders 'arrangement' with two nouns)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as definition ('transaction includes').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches rule-shape convention for definition rules ('the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exact statement of the inclusive definition and its s. 245 scope.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clauses.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term encoded in this slice is used inside this definition.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-245-2",
+      "provision": "245(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match on avoidance transaction ('opération d’évitement'), reasonable determination of tax consequences ('attributs fiscaux'), denying a tax benefit ('supprimer un avantage fiscal'), and series of transactions ('série d’opérations')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as duty ('the tax consequences to a person shall be determined').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Statutory text is passive ('shall be determined'); identifying the person determining tax consequences (noting the Minister and courts in practice) is clear and accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accounts for every operative phrase in s. 245(2) and accurately notes the s. 245(4) gate siting and absence of a notwithstanding formula.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the s. 245(3) avoidance-transaction trigger and the s. 245(4) misuse-or-abuse gate.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Provision contains no override wording; the s. 245(4) gate edge is properly sited on ITA-245-4 as an incoming override.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Typed defLinks field is absent on the pilot record, though s. 245(2) directly uses three defined terms encoded in this slice: 'transaction' (ITA-245-1TR), 'avoidance transaction' (ITA-245-3), and 'tax benefit' (ITA-245-1TB).",
+          "anchor": "Where a transaction is an avoidance transaction"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'tax consequences' (s. 245(1)), extended meaning of 'series of transactions' (s. 248(10)), and illustrative consequences (s. 245(5))",
+          "where": "Income Tax Act ss. 245(1), 245(5), 248(10) (outside slice)",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-245-3",
+      "provision": "245(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French match on the 'one of the main purposes' ('l’un des principaux objets') carve-out and both disjunctive branches (single transaction or part of a series of transactions)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as definition ('the transaction is an avoidance transaction if').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches rule-shape convention for definition rules ('the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both branches (a) and (b) and the main-purposes carve-out (with 'undertaking or arranging' carried in conditions).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the 'unless it may reasonably be considered that obtaining the tax benefit is not one of the main purposes of undertaking or arranging the transaction' carve-out.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges; the 'Unless...' clause is an internal condition of the definition itself.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Typed defLinks field is absent on the pilot record, though s. 245(3) directly uses two defined terms encoded in this slice: 'tax benefit' (ITA-245-1TB) and 'transaction' (ITA-245-1TR).",
+          "anchor": "obtaining the tax benefit is not one of the main purposes for undertaking or arranging a transaction"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Extended meaning of 'series of transactions' in s. 248(10)",
+          "where": "Income Tax Act s. 248(10) (outside slice)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-245-4",
+      "provision": "245(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "English distinguishes 'misuse' in (a) from 'abuse' in (b), whereas French uses 'un abus dans l’application' in both (a) and (b); under R. v. Daoust, the shared meaning unifies both branches around abusive application of specific provisions or of the provisions read as a whole."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Carried as definition of s. 245(2)'s reach with the missing application-gate kind strain explicitly documented in the statement, conforming to docs/rule-shape.md's pilot convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches rule-shape convention for definition/gate rules ('the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully accounts for all five subparagraphs (i)-(v), both branches (a) and (b), the 'without reference to this section' / 'other than this section' exclusion, and documents the typology strain.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the misuse-or-abuse gate condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subjectTo gate edge sits on s. 245(4) where 'Subsection (2) applies to a transaction only if' appears and targets 245(2), matching docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Typed defLinks field is absent on the pilot record, though s. 245(4) uses the defined term 'transaction' encoded in this slice at ITA-245-1TR.",
+          "anchor": "Subsection (2) applies to a transaction only if"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Interpretive framework for 'misuse' and 'abuse' ('abus dans l’application'), and companion s. 245(4.1) if applicable",
+          "where": "Case law and ITA s. 245(4.1) (outside packet/slice)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-248-TP",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English (\"taxpayer includes any person whether or not liable to pay tax\") and French (\"contribuables Sont comprises parmi les contribuables toutes les personnes, même si elles ne sont pas tenues de payer l’impôt\") match in full (French uses plural headword with identical scope)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as definition ('taxpayer includes').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches rule-shape convention for definition rules ('the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exact statement of the s. 248(1) definition of 'taxpayer' and its Act-wide scope.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision contains no numeric amounts, rates, or thresholds.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no computation formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clauses.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses 'person' (defined in s. 248(1) but not encoded in this slice); no encoded definitions in this slice are referenced.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-248-TCG",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English (\"taxable capital gain has the meaning assigned by section 38\") and French (\"gain en capital imposable S’entend au sens de l’article 38\") match verbatim as a cross-reference definition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as definition ('taxable capital gain has the meaning assigned by section 38').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches rule-shape convention for definition rules ('the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the cross-reference to s. 38 (ITA-38-A) and notes that nothing is overridden, following docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 248(1)'s cross-reference definition (the 1/2 inclusion rate lives in s. 38(a), ITA-38-A).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula in s. 248(1)'s cross-reference definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is appropriate for a definition by cross-reference (docs/rule-shape.md).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Typed defLinks field is absent on the pilot record, though this definition explicitly cross-references section 38, which is encoded in this slice at ITA-38-A.",
+          "anchor": "taxable capital gain has the meaning assigned by section 38"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Zero-gain exceptions in s. 38(a.1) to (a.3)",
+          "where": "Income Tax Act s. 38(a.1)-(a.3) (outside slice)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ]
+}

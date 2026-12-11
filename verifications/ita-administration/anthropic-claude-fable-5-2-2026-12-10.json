@@ -1,0 +1,1238 @@
+{
+  "block": "ita-administration",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-0da2d4c1",
+  "layer": "second-reading",
+  "layerNote": "Independent blind bilingual verification run: Anthropic Claude Fable 5.2 (claude-fable-5-2) against both English and French I-3.3.xml. Filed as second-reading because the block's writer model family is not recorded in docs/rules-blocks.json; qualifies as cross-family-judge if ita-administration was not drafted by Anthropic Claude.",
+  "who": "independent blind bilingual judge (1 sitting: all 23 rules, EN and FR), Anthropic Claude Fable 5.2 (claude-fable-5-2; contributed run by muzammilrahimi); qualifies as cross-family-judge if ita-administration was not drafted by Anthropic Claude",
+  "model": "anthropic/claude-fable-5-2",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+  "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 23,
+    "rulesAllOk": 19,
+    "fieldsTotal": 184,
+    "countsByVerdict": {
+      "ok": 178,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 6
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 21,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "actor": {
+        "ok": 22,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 22,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 23,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 23,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 23,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 21,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 23,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 17,
+      "diverge-shared-meaning": 6,
+      "diverge-escalate": 0
+    },
+    "escalationsTotal": 0
+  },
+  "notChecked": [
+    "Case law",
+    "CRA administrative guidance (e.g., IC07-1R1 taxpayer relief criteria)",
+    "Provisions outside the closure (e.g., pilot-ita rules, ss. 150(1.2), 162(2.1)/(11), 166.1(5), 191.5(9), Income Tax Regulations)",
+    "Versions after the pinned consolidation date"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-150-1",
+      "provision": "150(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR state the same duty and deadlines: six months (corporation), 90 days / 90 jours (estate or trust), April 30 / 30 avril, June 15 / 15 juin, later of ordinary date and 6 months after death. FR (b) says 'personne décédée après le 31 octobre' where EN says 'individual who dies after October'; same class."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be filed' / 'doit être présentée': a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Covers the taxpayer, the legal representative or guardian, and the person named by the Minister's notice under (e).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All five paragraphs carried with correct deadlines and carve-outs; prescribed form, reasonable time and external cross-references named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subject-to clause, prescribed form, and the internal carve-outs of (a), (d)(ii)(A) and (e) are recorded.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "6 months and 90 days match the text; April 30 and June 15 are calendar dates carried in the statement, not rational amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One subjectTo edge to 150(1.1), words verbatim, target encoded in block. No other override words in subsection (1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-150-1-1",
+      "provision": "150(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR of subsection (1.1) agree on both exempt classes and the four individual triggers. Observation outside this rule: the adjacent 150(1.2) is drafted 'does not apply ... unless' in EN and 'ne s'applique pas ... que si' in FR, and its (b) reads 'does not exceed $50,000' against 'inférieure à 50 000 $'; (1.2) is an unencoded named gap here."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Takes registered-charity corporations and non-triggering individuals out of the 150(1) duty: an exemption.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "rule-shape reserves the actor 'the Act' for definition rules; an exemption's actor is the class relieved (a corporation that is a registered charity, or an individual with no filing trigger). The meaning is not wrong, but the field does not say who bears the norm.",
+          "anchor": "subsection (1) does not apply to a taxation year of a taxpayer if"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs and subparagraphs (b)(i)-(iv) are correct, including 'throughout the year', resident 'at any time', non-resident 'throughout', and the excluded-disposition carve-out.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subject-to clause and the two classes recorded.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo 150(1.2) (unencoded) and exception to 150(1) (encoded); both sit on the provision containing the words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-150-2",
+      "provision": "150(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'on demand sent by the Minister ... within such reasonable time stipulated in the demand'; FR 'sur mise en demeure du ministre ... dans le délai raisonnable fixé par la mise en demeure'. Same duty."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall ... file' / 'doit ... produire': a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person to whom the demand is sent.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the text, including both 'whether or not' clauses; gaps named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The demand is the sole trigger.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-152-2",
+      "provision": "152(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall send a notice of assessment'; FR 'envoie un avis de cotisation' (present indicative, imperative in federal drafting). Same duty."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty on the Minister.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text; the reference to 152(1) is flagged as outside the block.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Examination of the return precedes the notice.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-152-3-1",
+      "provision": "152(3.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions list the same seven subsections, four years for a mutual fund trust or a corporation other than a CCPC, three years otherwise, each measured from the earlier of the original notice of assessment and the original nil notification."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the meaning of a term for named subsections: a definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act', as rule-shape requires for definitions.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Four-year and three-year limbs, the 'earlier of' start point and the year-end test are all correct.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions beyond the classification carried in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "4 and 3 years match.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "A definition rule; it uses no other in-block definition.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-152-4",
+      "provision": "152(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN opens 'The Minister may at any time make an assessment'; FR says only 'Le ministre peut établir une cotisation', without 'at any time'. The second FR sentence ('Pareille cotisation ne peut être établie après l'expiration de la période normale ... que dans les cas suivants') carries the same time bar, so the shared meaning is the EN reading. Periods agree throughout: trois ans, six ans, dix ans, trente-six mois, quatre ans, une année, quatre-vingt-dixième jour."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may ... make an assessment': a power, with its time limit carried as an edge and a condition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Chapeau, (a)(i)-(ii), the extended windows, the waivers in (c) and (c.1), and (d) are stated correctly; the statement says the enumeration of (b)-(b.95) and (d) triggers is partial.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "States the limit correctly: within the normal reassessment period, or after it only under (a)-(d).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "3 years, 4 years (paragraph (3.1)(a) taxpayers), 6 years (b.4), 10 years (b.9)(ii), 36 months (b.94), (b.941), 1 year and 90 days (d) all match the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'except that ... only if' words are carried as an exception edge, verbatim, target not encoded. The 'Notwithstanding subsections (4) and (5)' words sit on (4.01), not here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses 'normal reassessment period' and links ITA-152-3-1.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-152-7",
+      "provision": "152(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'notwithstanding a return or information so supplied or if no return has been filed'; FR 'indépendamment de la déclaration ou des renseignements ainsi fournis ou de l'absence de déclaration'. Same power."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may ... assess': a power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text; the 'arbitrary/net-worth' label is a gloss, not a claim about the text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding words are carried verbatim against the return or information.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-152-8",
+      "provision": "152(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'deemed to be valid and binding notwithstanding any error, defect or omission'; FR 'réputée être valide et exécutoire malgré toute erreur, tout vice de forme ou toute omission'. Both make it subject to objection, appeal and reassessment."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deeming rule, carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None; the subject-to words are edges, not conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Four subjectTo edges (165(1), 165(3), 169(1), 152(4)), one deeming edge and one notwithstanding edge; every override phrase in the text is accounted for and the single deeming has its edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "A definition rule; uses no other in-block definition.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-158",
+      "provision": "158",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'is payable forthwith by the taxpayer to the Receiver General'; FR 'doit immédiatement verser au receveur général'. Both turn on the Minister mailing ('poste') the notice."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty to pay.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer to whom the notice is mailed.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Mailing of the notice is the trigger.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-161-1",
+      "provision": "161(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN counts amounts paid at or before that time and 'applied as at that time by the Minister'; FR says 'imputé par le ministre, à compter de ce moment'. The shared meaning is application effective at that time. Parts, rate and period agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall pay ... interest': a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement drops the parenthetical that fixes how the Part I.3, VI, VI.1 and VI.2 taxes in (a) are determined, and does not name it as a gap; only the prescribed rate is named. Rule-shape requires an omitted element to be marked.",
+          "anchor": "(determined in accordance with subsection 191.5(9))"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions match the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amounts; the rate is prescribed.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose only; the rate is prescribed by regulation, so a typed formula cannot state it. The statement says so.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-162-1",
+      "provision": "162(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "5 % and 1 % per complete month ('mois entiers'), 'not exceeding 12' / 'jusqu'à concurrence de 12', measured from the due date to the filing date in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Liability to a penalty and its measure.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person who fails to file as required by 150(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "5% plus 1% per complete month to a maximum of 12; the 17% maximum is arithmetically right. Subsections 162(2.1) and 162(11), which adjust the amount, sit outside the encoded rules.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Failure to file and the complete-months cap.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "5/100, 1/100 and 12 match.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(5% x unpaidTax, (1% x unpaidTax) x lesser(months, 12)) matches 'total of' and 'not exceeding 12' in both languages; no floor words in the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-162-2",
+      "provision": "162(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same three conditions and the same measure. FR letters the two amounts a) and b) where EN letters them (d) and (e); rates 10 % and 2 %, cap 20, lookback 'trois années d'imposition précédentes' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The repeat late filer to whom a 150(2) demand was sent.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Conditions (a)-(c) and amounts (d)-(e) correct; 50% maximum is arithmetically right.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three cumulative conditions, including 'before the time of failure' and the 3 preceding years.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "3, 10/100, 2/100 and 20 match.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(10% x unpaidTax, (2% x unpaidTax) x lesser(months, 20)) matches both versions.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-162-7",
+      "provision": "162(7)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'fails to file an information return'; FR 'ne remplit pas une déclaration de renseignements'. EN 'the regulations'; FR 'le Règlement de l'impôt sur le revenu'. EN 'the greater of $100 and the product'; FR 'égale, sans être inférieure à 100 $, au produit'. The measure is the same: $25 a day to 100 days, never below $100. The FR packet text prints '00' where a dash belongs after 'pour chaque défaut'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person other than a registered charity, or partnership.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both failures, the per-failure measure, the residual exception and the three provisions excluded from it are correct; $2,500 cap is arithmetically right.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Registered-charity exclusion, per-failure application and the residual exception are recorded.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$100, $25 and 100 days match.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "greater(100, 25 x lesser(days, 100)) matches 'the greater of' and 'not exceeding 100' in EN and 'sans être inférieure à 100 $' and 'jusqu'à concurrence de 100' in FR.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'except where another provision' words are carried as an exception edge, verbatim.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-163-1-1",
+      "provision": "163(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the lesser of' / FR 'au moins élevé des montants suivants'; 10 %, and 0.5 × (A – B) / 0,5 × (A – B), with A and B described identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the measure of a penalty; rule-shape places the measure under penalty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable under 163(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lesser of 10% of the unreported amount and 0.5 x (A - B), A and B described correctly; the nil floor, the 'reasonably be considered' test and the computation of A are named gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Liability under 163(1) is the sole condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "10/100 and 5/10 match.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(10% x unreported, 0.5 x (A - B)) with the correct comparator. The text of (1.1) has no 'if any' floor words, so the bare subtraction is as written, and the statement names the outside floor as a gap.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'Unreported amount' is defined in 163(1), which is not an in-block definition target.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-164-1",
+      "provision": "164(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In (a)(i) EN caps the refund by 'paragraph (f)' over 'paragraph (g)' of the definition of refundable investment tax credit, while FR cites 'l'alinéa c)' and 'l'alinéa d)' of the FR definition; the lettering follows each language's version of the definition. The three-year filing condition, 'may' / 'peut', 'shall, with all due dispatch' / 'doit ... avec diligence' and the 152(4) period read without paragraph (a) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "One rule of kind duty carries two operative norms. Paragraph (a) is discretionary ('may ... refund') and only paragraph (b) is mandatory ('shall'). The statement says so, but rule-shape asks for one operative statement per rule and a suffix letter where one provision yields several rules; the kind fits (b) only.",
+          "anchor": "(a) may, (i) before sending the notice of assessment for the year"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Three-year filing condition, the discretionary refunds in (a)(i)-(iii), the mandatory refund in (b) and its written-application period are stated correctly; gaps named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions match the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "3 years matches.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the 'not exceeding' caps in (a)(i) and (a)(ii) rest on unencoded definitions, which the statement names as gaps.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The words measure the application period by a hypothetical reading of 152(4); they neither except anything from 152(4) nor displace it. Of the five edge kinds, a counterfactual reading is closer to deeming than to exception, and it may not be an override at all.",
+          "anchor": "if that subsection were read without reference to paragraph 152(4)(a)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Refers to 152(4), not to the defined term; no in-block definition is consumed directly.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-165-1",
+      "provision": "165(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'one year after the taxpayer's filing-due date' and '90 days after the day of sending'; FR 'un an après la date d'échéance de production' and 'le quatre-vingt-dixième jour suivant la date d'envoi'. 'Later of' / 'dernier en date' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may serve': a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The objecting taxpayer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "(a) and (b) deadlines and the class in (a) are correct.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Writing, reasons and facts, and the time limits.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "1 year and 90 days match.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (1); the 'Notwithstanding subsection 165(1)' words sit on (1.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-165-3",
+      "provision": "165(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall, with all due dispatch, reconsider ... and vacate, confirm or vary the assessment or reassess'; FR 'avec diligence, examine de nouveau la cotisation et l'annule, la ratifie ou la modifie ou établit une nouvelle cotisation'. FR omits 'under this section' after the notice; no change in meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty on the Minister.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text; the timing standard is named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Receipt of the notice.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-166.1-1",
+      "provision": "166.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may apply to the Minister to extend the time'; FR 'peut demander au ministre de proroger le délai'. Same trigger: no objection under 165 and no request under 245(6) within time."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may apply': a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer who missed the time limit.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Expiry of the time without service or request.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-166.1-7",
+      "provision": "166.1(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'No application shall be granted under this section unless'; FR 'Il n'est fait droit à la demande que si les conditions suivantes sont réunies'. One year / 'dans l'année suivant', and the three showings in (b), agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The two governing documents disagree on this kind. rule-shape lists seven kinds, says applicationGate does not exist yet and directs that a gate be carried as definition with the strain recorded; error-patterns entry 13 says such a provision must be kind applicationGate. Separately, the text is a bar on the Minister's grant, which also fits prohibition.",
+          "anchor": "No application shall be granted under this section unless"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister is the one who may not grant.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "One-year limit and all of (b)(i)(A) or (B), (ii) and (iii) are correct; judgment standards named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both cumulative conditions recorded.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "1 year matches.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The subjectTo edge targets 166.1(1), the right to apply, but subsection (7) does not limit applying; it limits the grant, which is made under subsection (5). The note admits (5) is the unencoded granting power, so the encoded target is the nearer rule, not the gated one.",
+          "anchor": "(5) On receipt of an application made under subsection 166.1(1), the Minister shall, with all due dispatch, consider the application and grant or refuse it"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-169-1",
+      "provision": "169(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions give the two openings (confirmation or reassessment; 90 days / 90 jours without notice) and bar an appeal after 90 days from the notice sent under section 165."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may appeal': a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The taxpayer who has served an objection.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both openings and the closing 90-day bar are correct.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Objection served, one of the two openings, and the bar written inside the provision.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Both 90-day periods recorded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (1); 'Notwithstanding subsection 169(1)' sits on (2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-220-3-1",
+      "provision": "220(3.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'ten calendar years' / FR 'dix années civiles'; 'waive or cancel all or any portion' / 'renoncer à tout ou partie ... ou l'annuler en tout ou en partie'; 'notwithstanding subsections 152(4) to (5)' / 'Malgré les paragraphes 152(4) à (5)'. FR splits the provision into two sentences and names the Minister as the one who makes the assessment; same meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may ... waive or cancel': a power; the consequential assessment is ancillary and is in the statement.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Ten calendar years, own motion or application, any portion, and the consequential assessment are correct; discretionary criteria named as outside the statute.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The ten-year window is recorded for both routes.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "10 matches.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The range '152(4) to (5)' is split into 152(4) (encoded), the intervening subsections and 152(5) (not encoded), all on the verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Refers to 152(4) to (5) by number; the defined term is not used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-230-4",
+      "provision": "230(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (a) ends 'for such period as is prescribed'; FR (a) states the duration only inside the relative clause 'dont les règlements prévoient la conservation pour une période déterminée'. Both mean retention for the prescribed period. (b) agrees: six years from the end of the last taxation year / 'pendant les six ans qui suivent la fin de la dernière année d'imposition'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall retain' / 'doit conserver': a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every person required by section 230 to keep records.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs correct, with supporting accounts and vouchers; prescribed periods named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The section 230 record-keeping duty is the trigger.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "6 years matches.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (4); (5) to (8) carry their own.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-231.2-1",
+      "provision": "231.2(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'or, for greater certainty, of a tax treaty with another country'; FR 'ou d'un traité fiscal conclu avec un autre pays', with no equivalent of 'for greater certainty'. Both include treaties, so the reach is the same; the forGreaterCertainty edge rests on the EN words only. 'Notwithstanding any other provision' / 'Malgré les autres dispositions' and 'subject to subsection (2)' / 'sous réserve du paragraphe (2)' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may ... require': a power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Purposes, notice under (1.1), reasonable time, and (a) and (b) are correct; gaps named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The subsection (2) limit and the purpose requirement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount that the Expr type must carry, and null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three edges for the three override phrases (notwithstanding, subject to, for greater certainty), each verbatim from the EN text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses neither in-block definition target (ITA-152-3-1, ITA-152-8); empty list is correct.",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

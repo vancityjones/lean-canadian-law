@@ -316,7 +316,7 @@ def rule_OAS_3_3 : Rule :=
     quote := "the amount of a partial monthly pension, for any month, shall bear the same relation to the amount of the full monthly pension for that month as the aggregate period that the applicant has resided in Canada after attaining 18 years of age and before the day on which the application is approved, determined in accordance with subsection (4), bears to 40 years.",
     formula := some (Expr.mul (Expr.var "full") (Expr.rate ⟨1, 40⟩ (Expr.var "years"))),
     amounts := [("adult residence age", ⟨18, 1⟩), ("denominator in years", ⟨40, 1⟩)],
-    defLinks := ["OAS-D-FULLAMT", "OAS-3-4", "OAS-D-APPLICANT", "OAS-D-APPLICATION"] }
+    defLinks := ["OAS-D-FULLAMT", "OAS-3-4", "OAS-D-APPLICANT", "OAS-D-APPLICATION", "OAS-D-PENSION"] }
 
 def rule_OAS_3_4 : Rule :=
   { id := "OAS-3-4",
@@ -330,7 +330,7 @@ def rule_OAS_3_4 : Rule :=
     quote := "the aggregate period described in that subsection shall be rounded to the lower multiple of a year when it is not a multiple of a year.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["OAS-D-PENSION"] }
 
 def rule_OAS_3_5 : Rule :=
   { id := "OAS-3-5",
@@ -570,7 +570,7 @@ def rule_OAS_7_1 : Rule :=
     quote := "The amount of the full monthly pension that may be paid to any person for a month in the payment quarter commencing on January 1, 1985 is two hundred and seventy-three dollars and eighty cents.",
     formula := some (Expr.lit ⟨27380, 100⟩),
     amounts := [("base full monthly pension", ⟨27380, 100⟩)],
-    defLinks := ["OAS-D-PAYQ"] }
+    defLinks := ["OAS-D-PAYQ", "OAS-D-PENSION"] }
 
 def rule_OAS_7_2 : Rule :=
   { id := "OAS-7-2",
@@ -632,7 +632,7 @@ def rule_OAS_7_5 : Rule :=
     quote := "for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4), is increased by 10%.",
     formula := some (Expr.add (Expr.var "full") (Expr.rate ⟨10, 100⟩ (Expr.var "full"))),
     amounts := [("age", ⟨75, 1⟩), ("increase rate", ⟨10, 100⟩)],
-    defLinks := ["OAS-D-PAYQ", "OAS-7-1", "OAS-7-2", "OAS-7-3"] }
+    defLinks := ["OAS-D-PAYQ", "OAS-7-1", "OAS-7-2", "OAS-7-3", "OAS-D-PENSION"] }
 
 def rule_OAS_7_1_1 : Rule :=
   { id := "OAS-7.1-1",
@@ -705,7 +705,7 @@ def rule_OAS_7_1_5 : Rule :=
     quote := "the amount of the full monthly pension, as it is increased under subsection (1), is increased by 10%.",
     formula := some (Expr.add (Expr.var "fullDeferred") (Expr.rate ⟨10, 100⟩ (Expr.var "fullDeferred"))),
     amounts := [("age", ⟨75, 1⟩), ("increase rate", ⟨10, 100⟩)],
-    defLinks := ["OAS-7.1-1", "OAS-D-PAYQ"] }
+    defLinks := ["OAS-7.1-1", "OAS-D-PAYQ", "OAS-D-PENSION"] }
 
 def rule_OAS_7_1_6 : Rule :=
   { id := "OAS-7.1-6",
@@ -719,7 +719,7 @@ def rule_OAS_7_1_6 : Rule :=
     quote := "the amount of the partial monthly pension, as it is increased under subsection (2), is increased by 10%.",
     formula := some (Expr.add (Expr.var "partialDeferred") (Expr.rate ⟨10, 100⟩ (Expr.var "partialDeferred"))),
     amounts := [("age", ⟨75, 1⟩), ("increase rate", ⟨10, 100⟩)],
-    defLinks := ["OAS-7.1-2", "OAS-D-PAYQ"] }
+    defLinks := ["OAS-7.1-2", "OAS-D-PAYQ", "OAS-D-PENSION"] }
 
 def rule_OAS_8_1 : Rule :=
   { id := "OAS-8-1",

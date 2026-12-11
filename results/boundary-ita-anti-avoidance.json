@@ -1,0 +1,17 @@
+{
+ "rules": {
+  "ITA-245-5-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-69-1-2": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-74.4-2": {
+   "cases": 2,
+   "comparators": []
+  }
+ },
+ "theorems": 6
+}

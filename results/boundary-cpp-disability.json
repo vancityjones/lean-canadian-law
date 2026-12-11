@@ -1,0 +1,33 @@
+{
+ "rules": {
+  "CPP-44-2-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "CPP-56-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "CPP-56-2": {
+   "cases": 2,
+   "comparators": []
+  },
+  "CPP-56-3": {
+   "cases": 2,
+   "comparators": []
+  },
+  "CPP-59-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "CPP-59-2": {
+   "cases": 2,
+   "comparators": []
+  },
+  "CPP-59p2": {
+   "cases": 2,
+   "comparators": []
+  }
+ },
+ "theorems": 14
+}

@@ -1,0 +1,1898 @@
+{
+  "header": {
+    "block": "pilot-cc",
+    "title": "Rules pilot slice, Criminal Code",
+    "act": "Criminal Code (C-46)",
+    "statementHash": "stmt-6334193b",
+    "layer": "second-reading",
+    "role": "independent lawyer agent (blind bilingual verification run)",
+    "modelFamilyAndVersion": "Google Gemini (Gemini 4 Hydrogen, High runner; Gemini Pro advisor on escalated second readings)",
+    "sameFamilyAsDrafter": "unknown (pilot-cc registry entry and docs/judgement-queue.json record drafter writerFamily as null / not recorded)",
+    "date": "2026-12-10",
+    "sourceVersion": "Criminal Code (C-46) as consolidated 2026-07-22 (lims:pit-date 2026-07-18, lims:current-date 2026-07-21), justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+    "packetPath": "src-data/laws-lois-xml/eng/acts/C-46.xml, src-data/laws-lois-xml/fra/lois/C-46.xml, results/f6-rules.json (C-46), docs/error-patterns.md",
+    "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass"
+  },
+  "mechanicalLayers": {
+    "check_golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "check_counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "rules_pilot": "C-46: 32 rules, 14 override edges, rendered CriminalCode.lean; all quote, override-words and section checks pass",
+    "accounting": {
+      "exitCode": 1,
+      "unaccountedCount": 2,
+      "items": [
+        {
+          "rule": "CC-22-1",
+          "field": "defLinks",
+          "check": "D1",
+          "evidence": "defined term 'counsel' is used in the provision text but its definition (CC-22-3) is not linked",
+          "target": "CC-22-3"
+        },
+        {
+          "rule": "CC-380-11",
+          "field": "defLinks",
+          "check": "D1",
+          "evidence": "defined term 'indictment' is used in the provision text but its definition (CC-2-IND) is not linked",
+          "target": "CC-2-IND"
+        }
+      ],
+      "note": "Both accounting D1 items (CC-22-1 -> CC-22-3, CC-380-11 -> CC-2-IND) are included as defLinks=missing verdicts."
+    },
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items",
+    "boundary": "not-applicable (0 typed formulas in pilot-cc)",
+    "properties": "not-applicable (0 typed formulas in pilot-cc)"
+  },
+  "summary": {
+    "rulesTotal": 32,
+    "rulesAllEightFieldsOk": 13,
+    "fieldsTotal": 256,
+    "totals": {
+      "ok": 227,
+      "wrong": 10,
+      "missing": 13,
+      "contestable": 6
+    },
+    "byField": {
+      "kind": {
+        "ok": 29,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 29,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 23,
+        "wrong": 5,
+        "missing": 1,
+        "contestable": 3
+      },
+      "conditions": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 4,
+        "contestable": 1
+      },
+      "amounts": {
+        "ok": 28,
+        "wrong": 0,
+        "missing": 4,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 32,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 30,
+        "wrong": 1,
+        "missing": 1,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 29,
+        "wrong": 0,
+        "missing": 3,
+        "contestable": 0
+      }
+    },
+    "gapCallsTotal": 29,
+    "escalationsTotal": 4,
+    "anchorFailures": 0
+  },
+  "notChecked": [
+    "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+    "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+    "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+    "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-2-MD",
+      "provision": "2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"mental disorder means a disease of the mind\" defines a statutory term; kind `definition` matches `docs/rule-shape.md`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`, matching `\"mental disorder means a disease of the mind\"`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states `\"mental disorder means a disease of the mind\"`. Bilingual pass (*R. v. Daoust*): EN `\"a disease of the mind\"` and FR `\"Toute maladie mentale\"` agree under standard French nominal-definition syntax."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach to `\"mental disorder means a disease of the mind\"`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in `\"mental disorder means a disease of the mind\"`."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision `\"mental disorder means a disease of the mind\"` states a lexical definition, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in `\"mental disorder means a disease of the mind\"`."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Defines `\"mental disorder\"` without relying on any other encoded or unencoded statutory definition."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-2-MV",
+      "provision": "2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"motor vehicle means a vehicle that is drawn, propelled or driven by any means other than muscular power, but does not include railway equipment\" is a statutory term definition (`definition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures both `\"drawn, propelled or driven by any means other than muscular power\"` and `\"does not include railway equipment\"`. Bilingual pass: EN and FR `\"À l’exception du matériel ferroviaire, véhicule tiré, mû ou propulsé par tout moyen autre que la force musculaire\"` agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the internal carve-out `\"but does not include railway equipment\"` as a condition per `docs/rule-shape.md`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in the definition of `\"motor vehicle\"`."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States a lexical definition, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No inter-provision override words appear; `\"but does not include railway equipment\"` is an internal definitional exclusion."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 term `\"railway equipment\"` (recorded as gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"railway equipment\" (\"railway equipment means...\")",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-2-IND",
+      "provision": "2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text `\"indictment includes (a) information or a count therein, (b) a plea, replication or other pleading, and (c) any record\"` is a term definition (`definition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully reproduces paragraphs (a) to (c) of `\"indictment includes(a)information or a count therein,(b)a plea, replication or other pleading, and(c)any record\"`. Bilingual pass: EN `\"any record\"` aligns with FR `\"tout procès-verbal ou dossier\"` (shared meaning: formal court record/file)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach to the inclusive definition of `\"indictment\"`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in the definition of `\"indictment\"`."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States an inclusive definition, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges apply; FR `\"Sont assimilés à\"` is standard bilingual drafting for `\"includes\"`, not a deeming override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Relies on no other encoded definition in the slice."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-8-1",
+      "provision": "8(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Under the F6 pilot convention in `docs/rule-shape.md`, territorial scope provisions (`\"The provisions of this Act apply throughout Canada except...\"`) are carried as `definition`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures `\"apply throughout Canada\"` and the territorial inconsistency exceptions for Yukon, the Northwest Territories, and Nunavut. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Territorial inconsistency limits are captured in `overrides` rather than duplicated in `conditions`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 8(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States territorial application, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three `exception` edges sit on `8(1)` and quote `\"in so far as they are inconsistent with the Yukon Act\"`, `\"in so far as they are inconsistent with the Northwest Territories Act\"`, and `\"in so far as they are inconsistent with the Nunavut Act\"` (`targetEncoded = false`, external Acts)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"Act\"` and the three territorial organic Acts (recorded as gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"Act\" and external territorial statutes (Yukon Act, Northwest Territories Act, Nunavut Act)",
+          "whereItLives": "Criminal Code s. 2; Yukon Act; Northwest Territories Act; Nunavut Act",
+          "limitsFields": [
+            "defLinks",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-8-2",
+      "provision": "8(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Under the F6 pilot convention in `docs/rule-shape.md`, scope/continuation provisions (`\"continues in force in the province\"`) are carried as `definition`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states `\"The criminal law of England that was in force in a province immediately before April 1, 1955 continues in force in the province except as altered, varied, modified or affected by this Act or any other Act of the Parliament of Canada.\"` Bilingual pass: EN `\"altered, varied, modified or affected\"` and FR `\"changé, modifié ou atteint\"` agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The pre-April 1, 1955 temporal boundary is stated inside `statement`, and the statutory modification exception is in `overrides`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Date `\"April 1, 1955\"` is a calendar date, not a quantity in `amounts` (`CaLaw/Rules.lean`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States law-continuation scope, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edge sits on `8(2)` quoting `\"except as altered, varied, modified or affected by this Act or any other Act of the Parliament of Canada\"` (`targetEncoded = false`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"Act\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"Act\" and unencoded federal enactments altering English criminal law",
+          "whereItLives": "Criminal Code s. 2; federal statutes",
+          "limitsFields": [
+            "defLinks",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-8-3",
+      "provision": "8(3)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as `permission`, but `\"Every rule and principle of the common law that renders any circumstance a justification or excuse for an act or a defence to a charge continues in force and applies in respect of proceedings for an offence\"` grants no permission to act; like `CC-8-1` and `CC-8-2`, it is a scope/continuation rule (and saving of common-law defences) that belongs under `definition` in the 7-kind pilot taxonomy (or `saving` post-Stage 1)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Encoded as `\"a person whose act or defence the common law covers\"`, which is absent from `\"Every rule and principle of the common law that renders any circumstance a justification or excuse for an act or a defence to a charge continues in force and applies in respect of proceedings\"`; definition rules carry `\"the Act\"`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes `\"Every rule and principle of the common law that renders any circumstance a justification or excuse for an act or a defence to a charge continues in force and applies in respect of proceedings for an offence under this Act or any other Act of Parliament except in so far as they are altered by or are inconsistent with this Act or any other Act of Parliament.\"` Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Proceedings scope is stated in `statement` and the inconsistency limit is in `overrides`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 8(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States applicability of common-law defences, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edge sits on `8(3)` quoting `\"except in so far as they are altered by or are inconsistent with this Act or any other Act of Parliament\"` (`targetEncoded = false`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"Act\"` and common-law rules (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"Act\" and common-law justifications, excuses, and defences",
+          "whereItLives": "Criminal Code s. 2; Canadian criminal common law",
+          "limitsFields": [
+            "defLinks",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-9",
+      "provision": "9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"no person shall be convicted or discharged under section 730\"` states a clear judicial `prohibition`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a court\"` is the adjudicative body exercising conviction/discharge power under `\"no person shall be convicted or discharged under section 730\"` (though the saving clause enumerates `\"a court, judge, justice or provincial court judge\"`)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Paraphrases paragraph (c) `\"of an offence under an Act or ordinance in force in any province, territory or place before that province, territory or place became a province of Canada\"` as `\"a law\"`, which blurs enacted statutes/ordinances with unwritten law barred by paragraph (a), and silently drops `\"that a court, judge, justice or provincial court judge had\"` from the contempt saving. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The April 1, 1955 contempt-power saving is carried in `statement` and `overrides`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Date `\"April 1, 1955\"` is a calendar date, not a quantity (`CaLaw/Rules.lean`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States a prohibition on conviction/discharge, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries both `\"Notwithstanding anything in this Act or any other Act\"` (`notwithstanding`) and the contempt saving `\"but nothing in this section affects the power, jurisdiction or authority that a court, judge, justice or provincial court judge had, immediately before April 1, 1955, to impose punishment for contempt of court\"` (`exception`, worked saving example per `docs/rule-shape.md`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 730 and s. 2 `\"Act\"`, `\"person\"`, `\"justice\"`, `\"provincial court judge\"` (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Discharge power (s. 730) and s. 2 definitions (\"Act\", \"person\", \"justice\", \"provincial court judge\")",
+          "whereItLives": "Criminal Code ss. 2, 730",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-19",
+      "provision": "19",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"Ignorance of the law by a person who commits an offence is not an excuse for committing that offence\"` operates as a `prohibition` on relying on ignorance of the law as an excuse."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a person who commits an offence\"` matches `\"by a person who commits an offence\"`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states `\"Ignorance of the law by a person who commits an offence is not an excuse for committing that offence.\"` Bilingual pass: EN and FR `\"L’ignorance de la loi chez une personne qui commet une infraction n’excuse pas la perpétration de l’infraction\"` agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Actor qualification `\"a person who commits an offence\"` is captured in `actor` and `statement`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 19."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 19."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"person\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-21-1",
+      "provision": "21(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"Every one is a party to an offence who (a) actually commits it; (b) does or omits to do anything for the purpose of aiding any person to commit it; or (c) abets any person in committing it\"` defines `\"party to an offence\"` (`definition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all three disjunctive limbs (a), (b), and (c). Bilingual pass: EN `\"abets\"` and FR `\"encourage\"` agree as established bilingual equivalents in Canadian criminal law."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three alternative modes of participation are carried cleanly in `statement`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 21(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 21(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"every one\"` and `\"person\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definitions of \"every one\" and \"person\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-21-2",
+      "provision": "21(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines secondary party liability under common intention (`definition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures common intention, commission of an offence in carrying it out, and objective/subjective foreseeability. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the essential actus reus condition `\"and any one of them, in carrying out the common purpose, commits an offence\"` from `conditions` (recording only the common intention and foreseeability conditions)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "`\"two or more persons\"` is an actor multiplicity threshold rather than a dollar, rate, or duration quantity (`CaLaw/Rules.lean`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 21(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"person\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\" and Charter/case-law reading down of \"ought to have known\" for murder",
+          "whereItLives": "Criminal Code s. 2; Supreme Court of Canada Charter jurisprudence",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-22-1",
+      "provision": "22(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines party liability through counselling (`definition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states `\"Where a person counsels another person to be a party to an offence and that other person is afterwards a party to that offence, the person who counselled is a party to that offence, notwithstanding that the offence was committed in a way different from that which was counselled.\"`"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries `\"the person counselled is afterwards a party to the offence\"`, while counselling is stated in `statement`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 22(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Encodes `\"notwithstanding that the offence was committed in a way different from that which was counselled\"` (FR: `\"même si l’infraction a été commise d’une manière différente de celle qui avait été conseillée\"`) as a `notwithstanding` override edge targeting a fact (`\"the manner of commission that was counselled\"`). The French `\"même si\"` confirms this is a factual concessive clause, not an override of another legal rule."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Layer 1 accounting (`tools/accounting.py` D1) flags that `\"counselled\"` / `\"counsels\"` uses the encoded definition `CC-22-3` (`22(3)`), which is unlinked; also relies on `\"party to an offence\"` (`CC-21-1`)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definitions of \"person\" and unencoded s. 22(2) foreseeable-consequence counselling liability",
+          "whereItLives": "Criminal Code ss. 2, 22(2)",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-22-3",
+      "provision": "22(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"For the purposes of this Act, counsel includes procure, solicit or incite\"` is an explicit statutory definition (`definition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Encodes only the English text `\"For the purposes of this Act, counsel includes procure, solicit or incite\"`, without noting material *R. v. Daoust* divergences with French `\"conseiller s’entend d’amener et d’inciter, et conseil s’entend de l’encouragement visant à amener ou à inciter\"`: EN is open (`\"includes\"`) with 3 verbs including `\"solicit\"`, whereas FR is exhaustive (`\"s’entend de\"`), has 2 verbs, and separately defines the noun `\"conseil\"`."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach beyond Act-wide scope (`\"For the purposes of this Act\"`)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 22(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 22(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Contrary-intention check: s. 22(3) defines `\"counsel\"` (`\"conseiller\"` / `\"conseil\"`) in the offence-participation sense, displacing s. 2 `\"counsel\"` (`\"barrister or solicitor\"` / `\"avocat\"`). Relies on unencoded s. 2 `\"Act\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"Act\" and case law resolving EN/FR divergence in s. 22(3)",
+          "whereItLives": "Criminal Code s. 2; case law on counselling",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "What is the shared meaning of s. 22(3) given the divergence between English (\"includes procure, solicit or incite\") and French (\"conseiller s’entend d’amener et d’inciter, et conseil s’entend de l’encouragement visant à amener ou à inciter\")?",
+          "readingA": "English inclusive reading (`\"counsel includes procure, solicit or incite\"`), treating soliciting as covered even without explicit mention in French.",
+          "readingB": "French exhaustive shared-meaning reading under *R. v. Daoust* (`\"conseiller s’entend d’amener et d’inciter, et conseil s’entend de l’encouragement visant à amener ou à inciter\"`), limiting `\"counsel\"` to procuring/inciting and defining the noun `\"conseil\"` separately.",
+          "whatTurnsOnIt": "Whether `CC-22-3` is exhaustive or inclusive, and whether soliciting without procuring/inciting falls inside s. 22(3)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-25-1",
+      "provision": "25(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"justified in doing what he is required or authorized to do and in using as much force as is necessary for that purpose\"` grants a statutory justification (`permission`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a person required or authorized by law to do anything in the administration or enforcement of the law\"` accurately captures the chapeau actor (with paragraphs (a)–(d) in `statement`)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all four capacities (a)–(d), reasonable grounds, and necessary-force authorization. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries `\"if he acts on reasonable grounds\"` and `\"using as much force as is necessary for that purpose\"`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 25(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override words sit in s. 25(1) (note `CC-25-3` should point an incoming `exception` edge to `25(1)`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"every one\"`, `\"person\"`, `\"peace officer\"`, `\"public officer\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definitions of \"every one\", \"person\", \"peace officer\", \"public officer\", and unencoded s. 25(2)",
+          "whereItLives": "Criminal Code ss. 2, 25(2)",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-25-3",
+      "provision": "25(3)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as `prohibition`, whereas `\"a person is not justified for the purposes of subsection (1) in using force that is intended or is likely to cause death or grievous bodily harm\"` withholds the `25(1)` justification rather than creating an independent prohibition (`definition` under F6 7-kind convention, or `applicationGate` post-Stage 1), though its conduct-framed disallowance syntax makes it borderline under `docs/rule-shape.md`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a person acting under s. 25(1)\"` matches `\"a person is not justified for the purposes of subsection (1)\"` (conditional on `kind = prohibition`; would become `\"the Act\"` if recast as a `definition`)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures the lethal/GBH force restriction under s. 25(1), self/protected-person preservation exception, and subordination to ss. 25(4) and (5). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the `\"unless the person believes on reasonable grounds...\"` saving condition, while the `\"intended or is likely to cause death or grievous bodily harm\"` trigger sits in `statement`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 25(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Carries `subjectTo` edges to `\"25(4)\"` and `\"25(5)\"`, but omits an `exception` override edge to `\"25(1)\"` anchored to `\"is not justified for the purposes of subsection (1)\"` (Error Pattern 18: missing displacement/carve-out edge)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"bodily harm\"` and `\"person\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definitions of \"bodily harm\" and \"person\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should CC-25-3 be classified as `prohibition` or as `definition` (F6 7-kind gate) / `applicationGate`?",
+          "readingA": "`prohibition` because `\"a person is not justified ... in using force that is intended or is likely to cause death or grievous bodily harm\"` disallows lethal force by a person acting under s. 25(1).",
+          "readingB": "`definition` (F6 7-kind gate) or `applicationGate` because `\"not justified for the purposes of subsection (1)\"` only limits the reach of `25(1)` rather than creating an offence or independent prohibition (ss. 25(4)–(5) and s. 34 remain available).",
+          "whatTurnsOnIt": "Whether `CC-25-3` is represented as a conduct prohibition or an application gate on `CC-25-1`."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-25-4",
+      "provision": "25(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"is justified in using force that is intended or is likely to cause death or grievous bodily harm to a person to be arrested\"` grants a statutory justification (`permission`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a peace officer, and every person lawfully assisting the peace officer\"` verbatim matches the provision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the lethal/GBH arrest justification subject to all five conditions. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Faithfully captures all five conjunctive conditions (a) through (e) (paraphrasing `\"other person using the force\"` as `\"assistant\"` per the chapeau `\"every person lawfully assisting the peace officer\"`)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 25(4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override phrases sit in s. 25(4) (receives `subjectTo` from `CC-25-3`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"bodily harm\"`, `\"peace officer\"`, `\"person\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definitions of \"bodily harm\", \"peace officer\", and \"person\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-25-5",
+      "provision": "25(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"is justified in using force that is intended or is likely to cause death or grievous bodily harm against an inmate who is escaping from a penitentiary\"` grants a statutory justification (`permission`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a peace officer\"` verbatim matches the provision."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Silently omits the binding statutory cross-reference `\"within the meaning of subsection 2(1) of the Corrections and Conditional Release Act\"` restricting `\"penitentiary\"` to federal CCRA facilities (also drops `\"to the peace officer or any other person\"` from `statement`, though present in `conditions`). Bilingual pass: EN `\"who is escaping\"` vs FR `\"qui tente de s’évader\"` agree in shared meaning (actively escaping / attempting to escape)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries `(a)` and `(b)`, but omits the chapeau precondition `\"against an inmate who is escaping from a penitentiary within the meaning of subsection 2(1) of the Corrections and Conditional Release Act\"`, leaving the CCRA s. 2(1) scope limit unstated in both `statement` and `conditions`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 25(5)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override phrases sit in s. 25(5) (receives `subjectTo` from `CC-25-3`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"bodily harm\"`, `\"peace officer\"`, `\"person\"`, and Corrections and Conditional Release Act s. 2(1) `\"penitentiary\"` (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"penitentiary\" (\"within the meaning of subsection 2(1) of the Corrections and Conditional Release Act\") and s. 2 definitions (\"bodily harm\", \"peace officer\", \"person\")",
+          "whereItLives": "Corrections and Conditional Release Act s. 2(1); Criminal Code s. 2",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-34-1",
+      "provision": "34(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"A person is not guilty of an offence if...\"` takes qualifying defensive acts out of criminal liability (`exemption`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a person charged with an offence\"` accurately identifies the `\"person\"` invoking `\"not guilty of an offence\"`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states limbs (a), (b), and (c) and explicitly marks s. 34(2)'s unencoded factor list as a gap (`docs/rule-shape.md` Marked gaps). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Faithfully reproduces all three conjunctive conditions (a), (b), and (c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 34(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override phrases sit in s. 34(1) (receives `exception` from `CC-34-3`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"person\"` and unencoded s. 34(2) factors (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\" and unencoded s. 34(2) mandatory reasonableness factors",
+          "whereItLives": "Criminal Code ss. 2, 34(2)",
+          "limitsFields": [
+            "defLinks",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-34-3",
+      "provision": "34(3)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as `prohibition`, but `\"Subsection (1) does not apply if\"` states no prohibition on an accused; it is an application gate fixing when `34(1)` applies (`definition` under F6 7-kind convention, or `applicationGate` post-Stage 1; Error Pattern 13)."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Encoded as `\"a person charged with an offence\"`, which follows from mis-kinding `\"Subsection (1) does not apply if\"` as a `prohibition`; as a `definition`/`applicationGate` on `34(1)`, the actor is `\"the Act\"`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states when s. 34(1) is disapplied and its `\"unless the person who commits the act that constitutes the offence believes on reasonable grounds that the other person is acting unlawfully\"` proviso. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both the lawful-administration trigger and the `\"unless\"` unlawful-belief proviso."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 34(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries `exception` edge on `34(3)` targeting `\"34(1)\"` quoting `\"Subsection (1) does not apply if\"`."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"person\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-46-1",
+      "provision": "46(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"Every one commits high treason who, in Canada...\"` creates a criminal offence (`prohibition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"every one\"` verbatim matches `\"Every one commits high treason\"`."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Drops paragraph (c)'s operative extent clause `\"whether or not a state of war exists between Canada and the country whose forces they are\"` from `statement` (and `conditions`), leaving that statutory phrase unaccounted for under Step 4. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries `\"the act is done in Canada\"` (while the disjunctive acts (a)–(c) live in `statement`)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 46(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override phrases sit in s. 46(1) (receives `notwithstanding` from `CC-46-3`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"every one\"`, `\"bodily harm\"`, `\"Canadian Forces\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definitions of \"every one\", \"bodily harm\", and \"Canadian Forces\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-46-2",
+      "provision": "46(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"Every one commits treason who, in Canada...\"` creates a criminal offence (`prohibition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"every one\"` verbatim matches `\"Every one commits treason\"`."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "For paragraph (b), drops `\"or makes available\"`, `\"or any sketch, plan, model, article, note or document of a military or scientific character\"`, and the essential fault/prejudice element `\"that he knows or ought to know may be used by that state for a purpose prejudicial to the safety or defence of Canada\"`; and omits paragraph (e) entirely by narrowing `\"those things\"` to high treason and paragraph (a). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Carries only `\"the act is done in Canada\"`, omitting paragraph (b)'s `\"without lawful authority\"` and `\"knows or ought to know may be used by that state for a purpose prejudicial to the safety or defence of Canada\"` limits while `statement` also omits them."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 46(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override phrases sit in s. 46(2) (receives `notwithstanding` from `CC-46-3`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"every one\"`, `\"person\"`, `\"military\"` (contrary-intention check: s. 2 `\"military shall be construed as relating to all or any of the Canadian Forces\"` may or may not narrow `\"military or scientific information\"` in s. 46(2)(b)), and unencoded s. 46(4) (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definitions of \"every one\", \"person\", \"military\" (with contrary-intention question on s. 46(2)(b)), and unencoded s. 46(4) deeming conspiracy an overt act",
+          "whereItLives": "Criminal Code ss. 2, 46(4)",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-46-3",
+      "provision": "46(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Encoded as `prohibition` (same operative kind as ss. 46(1)–(2), extending high treason and treason extraterritorially for citizens and persons owing allegiance)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Retains `\"the Act\"` left over from its prior `definition` encoding; as a `prohibition`, the actor named in the text is `\"a Canadian citizen or a person who owes allegiance to Her Majesty in right of Canada\"`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states extraterritorial treason/high treason liability for citizens and persons owing allegiance notwithstanding ss. 46(1)–(2). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries `\"the person is a Canadian citizen or owes allegiance to Her Majesty in right of Canada\"`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 46(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries two `notwithstanding` edges targeting `\"46(1)\"` and `\"46(2)\"`, quoting `\"Notwithstanding subsection (1) or (2)\"`."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"person\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-47-1",
+      "provision": "47(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"is guilty of an indictable offence and shall be sentenced to imprisonment for life\"` states a mandatory sentence (`penalty`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a court sentencing a person who commits high treason\"` matches `\"shall be sentenced to imprisonment for life\"`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Verbatim-faithful restatement of s. 47(1). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "High treason predicate is carried in `actor` and `statement`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "`\"imprisonment for life\"` is not a numeric quantity (`CaLaw/Rules.lean`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 47(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"every one\"` and unencoded ss. 47(2), 47(4) (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"every one\", unencoded s. 47(2) (punishment for treason), and unencoded s. 47(4) (life sentence as minimum punishment under Part XXIII)",
+          "whereItLives": "Criminal Code ss. 2, 47(2), 47(4)",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-47-3",
+      "provision": "47(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"No person shall be convicted ... unless...\"` states an evidentiary bar against conviction (`prohibition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a court\"` is the adjudicator barred by `\"No person shall be convicted\"`."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Encodes English `\"high treason or treason\"` without flagging the *R. v. Daoust* bilingual divergence: French `\"Nul ne peut être déclaré coupable de haute trahison sur la déposition d’un seul témoin\"` names `\"haute trahison\"` only and omits treason (`\"ou de trahison\"`)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the `\"unless the evidence of that witness is corroborated in a material particular by evidence that implicates the accused\"` condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "`\"only one witness\"` is a witness-count rule rather than a dollar, rate, or duration quantity (`CaLaw/Rules.lean`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 47(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"person\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\" and case law / legislative history resolving EN/FR divergence in s. 47(3)",
+          "whereItLives": "Criminal Code s. 2; case law on s. 47(3)",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the s. 47(3) one-witness corroboration bar apply to both high treason and treason (English) or to high treason only (French)?",
+          "readingA": "English text (`\"No person shall be convicted of high treason or treason on the evidence of only one witness\"`), covering both high treason and treason.",
+          "readingB": "French text under *R. v. Daoust* shared-meaning rule (`\"Nul ne peut être déclaré coupable de haute trahison sur la déposition d’un seul témoin\"`), covering high treason only.",
+          "whatTurnsOnIt": "Whether `CC-47-3` applies to treason charges under s. 46(2) or only high treason under s. 46(1)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-235-1",
+      "provision": "235(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"is guilty of an indictable offence and shall be sentenced to imprisonment for life\"` states a mandatory sentence (`penalty`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a court sentencing a person who commits murder\"` matches `\"shall be sentenced to imprisonment for life\"`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Verbatim-faithful restatement of s. 235(1). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "First/second degree murder predicate is carried in `actor` and `statement`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "`\"imprisonment for life\"` is not a numeric quantity (`CaLaw/Rules.lean`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 235(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"every one\"`, ss. 229–231 (murder classification), and s. 235(2) (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"every one\", murder definitions (ss. 229-231), and unencoded s. 235(2) (life sentence as minimum punishment under Part XXIII)",
+          "whereItLives": "Criminal Code ss. 2, 229-231, 235(2)",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-264-1",
+      "provision": "264(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"Everyone commits an offence who...\"` creates the criminal harassment offence (`prohibition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"everyone\"` verbatim matches `\"Everyone commits an offence\"`."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Drops the explicit statutory qualifier `\"if, in all the circumstances\"` (FR: `\"compte tenu du contexte\"`) from `statement` (and `conditions`), leaving an operative phrase modifying the objective reasonableness test unaccounted for. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Condition 4 omits `\"in all the circumstances\"` from `\"if, in all the circumstances, the conduct could reasonably be expected...\"`, and the parenthetical summary of unencoded s. 264(2) omits `\"in person, by a means of telecommunication or by any other means\"` and `\"any animal known to them\"`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 264(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override phrases sit in s. 264(1) (`CC-264-6` clarifies `\"safety\"` for s. 264)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Relies on `\"safety\"`, which encoded definition `CC-264-6` (`\"For the purposes of this section, and for greater certainty, a person’s safety includes their psychological safety\"`) defines for s. 264, yet `defLinks` is empty."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\" and unencoded s. 264(2) prohibited conduct list (plus ss. 264(4)-(5))",
+          "whereItLives": "Criminal Code ss. 2, 264(2), 264(4)-(5)",
+          "limitsFields": [
+            "defLinks",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-264-3",
+      "provision": "264(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"is (a) guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years; or (b) guilty of an offence punishable on summary conviction\"` states the penalty (`penalty`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a court sentencing a person who commits criminal harassment\"` matches the sentencing court role."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both indictable and summary conviction tiers of s. 264(3). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Offence predicate `\"commits an offence under this section\"` is in `actor` and `statement`."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Stage 1 pilot debt: `\"not more than 10 years\"` (10 years maximum imprisonment) is not carried in `amounts`."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States a statutory maximum term, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 264(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"person\"` and unencoded ss. 264(4)–(5) (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\" and unencoded ss. 264(4)-(5) aggravating sentencing factor and reasons requirement",
+          "whereItLives": "Criminal Code ss. 2, 264(4)-(5)",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-264-6",
+      "provision": "264(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"For the purposes of this section, and for greater certainty, a person’s safety includes their psychological safety\"` defines `\"safety\"` for s. 264 (`definition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Verbatim-faithful restatement of s. 264(6). Bilingual pass: EN `\"for greater certainty\"` and FR `\"Il est entendu que\"` agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach beyond section scope (`\"For the purposes of this section\"`)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 264(6)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries `forGreaterCertainty` edge targeting `\"264\"` quoting `\"For the purposes of this section, and for greater certainty\"`."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"person\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-380-1",
+      "provision": "380(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"Every one who, by deceit, falsehood or other fraudulent means ... defrauds the public or any person\"` creates the fraud offence (`prohibition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"every one\"` verbatim matches `\"Every one who\"`."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Drops two explicit scope-widening phrases: `\"whether or not it is a false pretence within the meaning of this Act\"` (FR: `\"constituant ou non un faux semblant au sens de la présente loi\"`) and `\"whether ascertained or not\"` (FR: `\"déterminée ou non\"`). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits `\"whether or not it is a false pretence within the meaning of this Act\"` and `\"whether ascertained or not\"` from `conditions` while `statement` also omits them."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The $5,000 penalty-tier threshold lives in `CC-380-1A` and `CC-380-1B`, encoded separately."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 380(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"Act\"`, `\"every one\"`, `\"person\"`, `\"property\"`, `\"valuable security\"`, s. 361 `\"false pretence\"`, and unencoded s. 380(2) public-market/securities fraud (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definitions of \"Act\", \"every one\", \"person\", \"property\", \"valuable security\" (s. 2), \"false pretence\" (s. 361), and unencoded s. 380(2) (fraud affecting public market price of stocks, shares, merchandise)",
+          "whereItLives": "Criminal Code ss. 2, 361, 380(2)",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-380-1A",
+      "provision": "380(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"is guilty of an indictable offence and liable to a term of imprisonment not exceeding fourteen years\"` states the upper fraud penalty tier (`penalty`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a court sentencing a person convicted of fraud under s. 380(1)\"` matches the sentencing role."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states `\"testamentary instrument\"`, `\"exceeds five thousand dollars\"`, and `\"not exceeding fourteen years\"`. Bilingual pass: EN and FR agree (minor terminology note: FR s. 380(1)(a) uses `\"titre testamentaire\"` where s. 2 defines `\"acte testamentaire\"`)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries `\"where the subject-matter of the offence is a testamentary instrument or the value of the subject-matter of the offence exceeds five thousand dollars\"`."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Stage 1 pilot debt: `\"five thousand dollars\"` ($5,000 threshold) and `\"fourteen years\"` (14 years maximum) are not carried in `amounts`."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States a threshold and statutory maximum, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 380(1)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"testamentary instrument\"` (gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"testamentary instrument\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-380-1B",
+      "provision": "380(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"is guilty (i) of an indictable offence and is liable to imprisonment for a term not exceeding two years, or (ii) of an offence punishable on summary conviction\"` states the lower fraud penalty tier (`penalty`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a court sentencing a person convicted of fraud under s. 380(1)\"` matches the sentencing role."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully encodes the text of s. 380(1)(b) without inserting an unwritten testamentary-instrument exclusion (the literal overlap with `380(1)(a)` for a testamentary instrument worth <= $5,000 is escalated below). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Faithfully carries `\"where the value of the subject-matter of the offence does not exceed five thousand dollars\"`."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Stage 1 pilot debt: `\"five thousand dollars\"` ($5,000 threshold) and `\"two years\"` (2 years maximum) are not carried in `amounts`."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States a threshold and statutory maximum, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 380(1)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used directly in `(b)`."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "When fraud involves a testamentary instrument whose value does not exceed $5,000, both s. 380(1)(a) and s. 380(1)(b) trigger literally on their text. Does s. 380(1)(a) govern exclusively?",
+          "readingA": "Apply s. 380(1)(a) exclusively (`\"where the subject-matter of the offence is a testamentary instrument\"`), treating s. 380(1)(b) as residual despite the absence of an express exclusion in `(b)`.",
+          "readingB": "Apply both literal conditions (`\"the value of the subject-matter of the offence does not exceed five thousand dollars\"`), leaving sentencing/election overlap to prosecutorial election or case law.",
+          "whatTurnsOnIt": "Maximum penalty (14 years indictable vs 2 years indictable / summary conviction) for fraud involving a testamentary instrument worth $5,000 or less."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-380-11",
+      "provision": "380(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "`\"the court that imposes the sentence shall impose a minimum punishment of imprisonment for a term of two years\"` states a mandatory minimum (`penalty`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "`\"a court sentencing a person convicted on indictment of fraud under s. 380(1)\"` matches `\"the court that imposes the sentence\"`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states prosecution on indictment, conviction of one or more s. 380(1) offences, > $1,000,000 total value, and 2-year minimum imprisonment. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries `\"prosecution on indictment\"` and `\"total value of the subject-matter of the offences exceeds one million dollars\"`."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Stage 1 pilot debt: `\"one million dollars\"` ($1,000,000 threshold) and `\"two years\"` (2 years minimum) are not carried in `amounts`."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States a threshold and mandatory minimum term, not an arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 380(1.1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Layer 1 accounting (`tools/accounting.py` D1) flags that `\"indictment\"` uses encoded definition `CC-2-IND` (`s. 2`), which is unlinked in `defLinks`."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definition of \"person\"",
+          "whereItLives": "Criminal Code s. 2",
+          "limitsFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    },
+    {
+      "rule": "CC-718",
+      "provision": "718",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Under the F6 pilot convention in `docs/rule-shape.md`, purpose and principle statements (`\"The fundamental purpose of sentencing is...\"`) are carried as `definition`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Summarizes paragraphs (a)–(f) in parentheses, dropping `\"where necessary\"` (FR: `\"au besoin\"`) from `(c) \"to separate offenders from society, where necessary\"` and dropping `\"and acknowledgment of the harm done to victims or to the community\"` from `(f) \"to promote a sense of responsibility in offenders, and acknowledgment of the harm done to victims or to the community\"`. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Purposive objectives (a)–(f) are referenced in `statement`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 718."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 718."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in the slice is used; relies on unencoded s. 2 `\"offender\"` and `\"person\"` (gap calls)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Definitions of \"offender\" and \"person\" and Part XXIII sentencing framework",
+          "whereItLives": "Criminal Code s. 2, Part XXIII",
+          "limitsFields": [
+            "defLinks",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law: outside the packet by design; needed for s. 2 'mental disorder' vs 'maladie mentale', s. 21(2) 'ought to have known' constitutional reading down, s. 22(3) 'counsel' EN/FR scope, s. 34(2) factor weighing, s. 47(3) corroboration EN/FR divergence, and s. 380(1)(a)/(b) testamentary instrument overlap",
+        "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+        "provisions outside the closure: ss. 16, 161, 229-231, 361, 464, 730, 810-810.2, Part XXIII, Corrections and Conditional Release Act s. 2(1), Yukon Act, Northwest Territories Act, Nunavut Act, unencoded s. 2 definitions (~82 terms), and unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2), 264(4)-(5), 380(2)",
+        "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc)"
+      ]
+    }
+  ]
+}

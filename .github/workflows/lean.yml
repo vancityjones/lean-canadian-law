@@ -1,5 +1,8 @@
 # CI for lean-canadian-law.
 #
+# This workflow runs automatically on fork pull requests, it uses
+# no secrets, and its token is read only.
+#
 # What a green run proves:
 #   - the hand-written library (CaLaw: Basic, Index, Constitution,
 #     Rules) builds under the pinned toolchain;
@@ -20,6 +23,13 @@
 
 name: lean
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -28,6 +38,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Build the hand-written library
@@ -52,7 +63,7 @@ jobs:
                    Gen/fr-acts-13.lean Gen/en-regs-05.lean \
                    Gen/fr-regs-05.lean; do
             echo "checking $f"
-            lake env lean "$f"
+            sh tools/check-shard.sh "$f"
           done
 
   generated-files:
@@ -65,6 +76,7 @@ jobs:
     # vacuously.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,7 +85,7 @@ jobs:
         run: |
           changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
           echo "$changed"
-          if ! echo "$changed" | grep -qE '^(Gen/|results/|CaLaw/Index\.lean)'; then
+          if ! echo "$changed" | grep -qE '^(Gen/|results/|CaLaw/(Index\.lean|Acts/|Regs/))'; then
             echo "No generated files touched; nothing to check."
             exit 0
           fi

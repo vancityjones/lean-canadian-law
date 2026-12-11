@@ -22,7 +22,7 @@ python3 tools/generate.py parse --cache "$TMP/cache.json" >/dev/null
 python3 tools/generate.py emit --cache "$TMP/cache.json" --out "$TMP/out" >/dev/null
 fail=0
 checked=0
-for f in $(cd "$TMP/out" && find Gen results -type f | sort | grep -v '^results/counts.json$') CaLaw/Index.lean; do
+for f in $(cd "$TMP/out" && find Gen results CaLaw/Acts CaLaw/Regs -type f | sort | grep -v '^results/counts.json$') CaLaw/Index.lean; do
   checked=$((checked + 1))
   if [ ! -f "$f" ]; then
     echo "MISSING in committed tree: $f"
@@ -55,7 +55,7 @@ PYEOF
 then
   fail=1
 fi
-for f in $(find Gen results -type f | sort); do
+for f in $(find Gen results CaLaw/Acts CaLaw/Regs -type f | sort); do
   if [ ! -f "$TMP/out/$f" ]; then
     echo "note: $f is not a generator output (a later tool owns it)"
   fi

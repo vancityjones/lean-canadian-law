@@ -1,0 +1,69 @@
+{
+ "rules": {
+  "ITA-20-16": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-13-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-13-7-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-13-21-UCC": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-1-A-I": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-1-A-VIII": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-1-A-X": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-1-A-XII": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-1-A-XII-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-1-A-XXXVI": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-1-A-XXXIX": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-1-A-XL": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-2": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-3": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-11": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITR-1100-15": {
+   "cases": 2,
+   "comparators": []
+  }
+ },
+ "theorems": 32
+}

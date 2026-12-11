@@ -1,0 +1,3188 @@
+{
+  "block": "ita-anti-avoidance",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-320fd34e",
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual verification: block was drafted and previously second-read only by same-family Google Gemini 4 Neon (claim issue #64, PR #68); this run uses Anthropic Claude Fable 5.2 (claude-fable-5-2) across 2 blind sittings (rules 1-31, 32-62) against both English and French I-3.3.xml.",
+  "who": "independent cross-family blind bilingual judge (2 sittings: rules 1-31, 32-62, EN and FR), Anthropic Claude Fable 5.2 (claude-fable-5-2; contributed run by muzammilrahimi)",
+  "model": "anthropic/claude-fable-5-2",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3), lims pit-date 2026-06-18, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+  "scope": "62 of 62 rules, 496 of 496 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 62,
+    "rulesAllOk": 39,
+    "fieldsTotal": 496,
+    "countsByVerdict": {
+      "ok": 468,
+      "wrong": 1,
+      "missing": 5,
+      "contestable": 22
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 59,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "actor": {
+        "ok": 61,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 57,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 4
+      },
+      "conditions": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 3
+      },
+      "amounts": {
+        "ok": 62,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 58,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 4
+      },
+      "overrides": {
+        "ok": 61,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "defLinks": {
+        "ok": 53,
+        "wrong": 0,
+        "missing": 3,
+        "contestable": 6
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 40,
+      "diverge-shared-meaning": 20,
+      "diverge-escalate": 2
+    },
+    "escalationsTotal": 2
+  },
+  "notChecked": [
+    "Case law (e.g., GAAR misuse/abuse jurisprudence under s. 245(4), series 'in contemplation of' jurisprudence under s. 248(10))",
+    "CRA administrative guidance",
+    "Provisions outside the closure (e.g., ss. 163(2), 251, 251.1, 257, 110.6–110.62, Income Tax Regulations)",
+    "Versions after the pinned consolidation date"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-245-0-1",
+      "provision": "245(0.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN distinguishes \"misuse\" of provisions from \"abuse\" having regard to the provisions as a whole; FR uses \"abus\" for both limbs. Shared meaning is the two-limb test; the statement follows it."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Purpose statement carried as definition, as rule-shape.md directs.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-1-TB",
+      "provision": "245(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN \"includes ... but for a tax treaty\" and FR \"y sont assimilés ... en l'absence d'un traité fiscal\" match; paragraph (c) is conjunctive in both (\"à la fois\")."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Three limbs correct; (c) keeps both sub-conditions conjunctively. \"Including by reason of a tax treaty\" is an acceptable compression of the treaty extension.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-1-TC",
+      "provision": "245(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN \"tax consequences\" and FR \"attribut fiscal\" list the same three limbs."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-1-TR",
+      "provision": "245(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"includes an arrangement or event\"; FR lists three items, \"une convention, un mécanisme ou un événement\". EN \"arrangement\" covers both convention and mécanisme, so the meaning is shared."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-2",
+      "provision": "245(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN \"shall be determined as is reasonable in the circumstances in order to deny\"; FR \"doivent être déterminés de façon raisonnable ... de façon à supprimer\". Same mandatory rule."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The avoidance-transaction trigger is the provision's own condition; the s. 245(4) gate is cross-referenced and its edge sits on ITA-245-4, as rule-shape.md requires.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"but for this section\" is a counterfactual, not an override; no override words in the subsection.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-3",
+      "provision": "245(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions use the \"one of the main purposes\" / \"l'un des principaux objets\" test and the same two limbs."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The \"unless\" carve-out is written inside the provision and is correctly a condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-4",
+      "provision": "245(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses \"misuse\" in (a) and \"abuse\" in (b); FR uses \"abus dans l'application\" in both. FR (b) places \"compte non tenu du présent article\" where EN has \"other than this section\". Shared meaning holds."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate is what error-patterns.md pattern 13 prescribes for this exact provision. rule-shape.md still says the kind does not exist and a gate is carried as definition; the two documents disagree, and the encoding follows the later one. Not an exemption, which is the error to avoid.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to 245(2) sits on the gate where the gating words appear, as required.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "ITA-245-4-1 is an in-block definition-kind rule that says what tends to indicate the misuse or abuse this gate tests. Under pattern 17 a rule consuming an interpretive rule should link it; the gate links only ITA-245-1-TR.",
+          "anchor": "tends to indicate that the transaction results in a misuse under paragraph (4)(a) or an abuse under paragraph (4)(b)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-4-1",
+      "provision": "245(4.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"results in a misuse under paragraph (4)(a) or an abuse under paragraph (4)(b)\"; FR \"constitue un abus en vertu des alinéas (4)a) ou b)\". One French word for both limbs; same reach."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule turns on \"significantly lacking in economic substance\", whose meaning is given by s. 245(4.2) (ITA-245-4-2, an in-block definition-kind rule). The statement itself cites 245(4.2) but the link is absent (pattern 17).",
+          "anchor": "Factors that establish that a transaction or series of transactions is significantly lacking in economic substance"
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-4-2",
+      "provision": "245(4.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Factors match. EN \"entire, or almost entire, purpose\" and FR \"la totalité, ou la presque totalité, des objets\" carry the same test; both lists are non-exhaustive (\"notamment\")."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Non-exhaustiveness is a feature of the list, not strictly a condition, but it is harmless and accurate.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-5",
+      "provision": "245(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR list the same four measures and the same \"notwithstanding any other enactment\" / \"malgré tout autre texte législatif\"."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "forGreaterCertainty edge for \"Without restricting the generality of subsection (2)\" and notwithstanding edge for \"any other enactment\" both present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-5-1",
+      "provision": "245(5.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Formula and 25% rate agree. In C, EN says the s. 163(2) penalty \"did not reduce the penalty payable by the person under this subsection\" (s. 245(5.1)); FR says \"en vertu de ce paragraphe\", which can be read as s. 163(2). EN is unambiguous and FR admits the same reading; the statement follows it."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Non-disclosure under s. 237.3 or 237.4 and application of s. 245(2) are captured; the 245(5.2) exception is cross-referenced and its edge sits on ITA-245-5-2.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "25/100 matches \"25%\" / \"25 %\".",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "(A + B) × 25% − C is encoded as sub(rate 25/100 of (a + b), c): correct rate, grouping and order. The text has no \"if any\" floor; the s. 257 nil floor is outside the block and is named in the statement, so the bare subtraction is as written.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-5-2",
+      "provision": "245(5.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions take a person out of s. 245(5.1) on demonstrated reasonable reliance on identical or almost identical transactions covered by published guidance or court decisions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision takes a class of persons out of a penalty (\"does not apply to a person ... if\"), the same form as rule-shape.md's exemption exemplar, s. 241(3). It is not a gate fixing when s. 245(5.1) applies at all. applicationGate is arguable under pattern 13's wide wording, but exemption fits the text better, and the edge on it is an exception edge, not the subjectTo edge a gate carries.",
+          "anchor": "Subsection (5.1) does not apply to a person in respect of a transaction if"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-5-3",
+      "provision": "245(5.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same list of provisions; \"with such modifications as the circumstances require\" / \"avec les adaptations nécessaires\"."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Applying other provisions with modifications overrides nothing; no edge needed.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-6",
+      "provision": "245(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR adds \"à son égard\" (the Minister assesses the requester); EN (6) omits it but EN (8) says \"with respect to that person\". 180 days in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text entitles \"any person\" other than the notice recipient. The actor adds \"affected by\", a qualifier neither version states.",
+          "anchor": "any person (other than a person referred to in paragraph (a) or (b))"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "180 days, \"within 180 days after the day of sending\" / \"Dans les 180 jours suivant l'envoi\".",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-7",
+      "provision": "245(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN \"shall only be determined through\"; FR \"ne peuvent être déterminés que par\". Same restriction, same notwithstanding clause."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-245-8",
+      "provision": "245(8)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN: assess \"with respect to that person\"; FR: \"en se fondant sur la demande\" with no \"with respect to that person\". EN limits \"only to the extent that\"; FR \"que s'il est raisonnable de considérer\". The shared reading (assessment of the requester, confined to the subsection (6) transaction) is what the statement records."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "notwithstanding 152(4) edge present; the \"except that\" limit is carried as an exception edge and as a condition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-246-1",
+      "provision": "246(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"deemed for the purposes of Part XIII to be a payment\"; FR \"considérée ... comme un paiement\". EN \"amount of the benefit\"; FR \"valeur de l'avantage\". Same effect."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The subsection is an income-inclusion and deeming rule (\"shall ... be included in computing\", \"deemed ... to be a payment\"). By the pilot convention computation and deeming provisions are carried as definition; duty is for someone who must do something. Duty is defensible because of \"shall\", but it sits oddly with the deeming limb in (b).",
+          "anchor": "the amount of the benefit shall"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-246-2",
+      "provision": "246(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN \"bona fide\" and FR \"opération véritable\"; same four conditions and the same \"for the purpose of this section\" scope."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection fixes when s. 246(1) can apply by negating the \"conferred a benefit\" predicate; applicationGate is acceptable under pattern 13 (definition under rule-shape.md would also be).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-248-10",
+      "provision": "248(10)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN \"deemed to include any related transactions or events completed in contemplation of the series\"; FR \"vaut mention des opérations et événements liés terminés en vue de réaliser la série\". FR reads prospectively (done in order to bring the series about); EN \"in contemplation of\" can also look back. The statement quotes the EN phrase and names case law as the gap; it should also name this divergence."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful to EN and flags the case-law gap; see the bilingual note on the FR wording.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-56-4-1",
+      "provision": "56(4.1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "In paragraph (c) EN requires that the particular individual \"was not dealing at arm's length with the creditor or the original transferor, as the case may be\". FR requires that \"le créancier ou la fiducie créancière ... a un lien de dépendance avec le particulier donné\": in the trust case FR tests the creditor trust, EN tests the original transferor. FR also says \"est considéré\" where EN says \"shall be deemed\", and FR (a)(ii) drops \"at any time\" from the residence test. The trust-case divergence changes which periods are attributed and needs a ruling."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The third condition says only \"the parties were not dealing at arm's length\". EN names the creditor or the original transferor; FR names the creditor or the creditor trust. The condition picks neither and hides the divergence.",
+          "anchor": "tout au long desquelles le créancier ou la fiducie créancière réside au Canada et a un lien de dépendance avec le particulier donné"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both deemings carry their own edge; each \"except to the extent\" clause carries edges to 74.1(1), 74.1(2) and 75(2). The s. 56(5) split-income exclusion would sit on s. 56(5), which is not in this sitting.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "s. 56(4.3) (ITA-56-4-3, in-block definition-kind) fixes, for the purposes of this subsection, what counts as income from the property where a loan is repaid. The rule consumes that deemed quantity and carries no link (pattern 17).",
+          "anchor": "For the purposes of subsection 56(4.1), where at any time a particular property is used to repay"
+        }
+      }
+    },
+    {
+      "rule": "ITA-56-4-2",
+      "provision": "56(4.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same three conditions; \"equal to or greater than the lesser of\" / \"égal ou supérieur au moins élevé\"; \"not later than 30 days after\" / \"au plus tard 30 jours après\"."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision takes income out of s. 56(4.1) (\"does not apply to any income ... where\"; marginal note \"Exception\"), the form of rule-shape.md's exemption exemplar. applicationGate is arguable under pattern 13 but the edge it carries is an exception edge, which fits an exemption, not a gate.",
+          "anchor": "subsection 56(4.1) does not apply to any income derived in a particular taxation year where"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30 days matches both paragraphs (b) and (c); comparator \"not later than\" is kept.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The rate floor (lesser of prescribed and arm's length rate) is a condition on rates, correctly kept in prose.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-56-4-3",
+      "provision": "56(4.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN \"that proportion ... that the amount so repaid is of the cost\"; FR \"le produit de la multiplication ... par le rapport entre le montant ainsi remboursé et le coût\". Same proportion."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The proportion needs division by a variable, which Expr cannot state; the statement says so, as rule-shape.md requires.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-67",
+      "provision": "67",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN \"outlay or expense\"; FR \"dépense\". Same rule and same \"except to the extent\" / \"sauf dans la mesure où\" limit."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "\"except to the extent that ... reasonable\" is an extent limit inside the provision's own prohibition; rule-shape.md puts that in conditions (where it already is). The exception edge quotes the whole sentence and targets the deductions s. 67 limits, which are not an exception to anything. If an edge is wanted for \"otherwise deductible under this Act\", its kind and target need rethinking.",
+          "anchor": "except to the extent that the outlay or expense was reasonable in the circumstances"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-68",
+      "provision": "68",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same three paragraphs and six deemings; FR (b) and (c) fold the two deemings into one sentence (\"à la fois\")."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Six deeming edges, one per deeming, as pattern 15 requires.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-69-1",
+      "provision": "69(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (a) and (b) cover \"anything\" acquired or disposed of; FR says \"un bien\" (property). EN (b) deems \"proceeds of disposition\"; FR \"une contrepartie\". The meaning common to both is property."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement takes the wider EN \"anything\" for (a) and (b) without recording that FR is limited to \"un bien\". The shared meaning is the narrower one, and the statement should name the divergence.",
+          "anchor": "le contribuable qui a acquis un bien auprès d’une personne avec laquelle il avait un lien de dépendance"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions hold only the \"except as expressly otherwise provided\" proviso. The triggers of (a), (b) and (c) (non-arm's length, amount above or below fair market value, gift, no change in beneficial ownership) sit in the statement only.",
+          "anchor": "from a person with whom the taxpayer was not dealing at arm’s length"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge for the opening words and one deeming edge per paragraph.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-69-1-1",
+      "provision": "69(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same exclusion of paragraph 69(1)(c) and same cost total."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Paragraph (b) fixes cost as \"the total of\" two amounts, which Expr can state as an addition. rule-shape.md asks new blocks that compute amounts to use the typed form, or to say in the statement why not; the rule does neither, while its sibling ITA-69-1-2 is typed.",
+          "anchor": "the taxpayer shall be deemed to have acquired the property at a cost equal to the total of"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-69-1-2",
+      "provision": "69(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "\"equal to or greater than\" / \"au moins égal\"; \"the greater of\" / \"au plus élevé des montants\". FR letters the two amounts a) and b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Threshold comparator \"equal to or greater than\" kept.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "greater(proceeds, fmv) matches \"the greater of (c) ... and (d)\"; direction correct (pattern 20). fmv is fair market value ignoring the agreement, as the statement says.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-69-4",
+      "provision": "69(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same conditions and same deemed disposition at fair market value at that time."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-69-5",
+      "provision": "69(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same four rules on winding-up."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two deeming edges and two exception edges, one per paragraph.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-69-11",
+      "provision": "69(11)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR restructures: the notwithstanding clause opens the subsection and the three-year condition is repeated inside a) and b). Same content; \"before the day that is 3 years after\" / \"avant le jour qui suit de trois ans\"."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement says s. 251.1 is read \"without s. 251.1(3)\". The text removes only the definition \"controlled\" in s. 251.1(3), not the whole subsection, which holds other definitions.",
+          "anchor": "if section 251.1 were read without reference to the definition controlled in subsection 251.1(3)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "3 years, with \"before the day that is 3 years after\".",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "ss. 69(13) and 69(14) (ITA-69-13, ITA-69-14, in-block definition-kind) deem dispositions, existence and affiliation \"for the purpose of subsection 69(11)\". The rule consumes those deemed facts and links only ITA-248-10 (pattern 17).",
+          "anchor": "For the purpose of subsection 69(11), where a taxpayer is incorporated or otherwise comes into existence"
+        }
+      }
+    },
+    {
+      "rule": "ITA-69-12",
+      "provision": "69(12)",
+      "bilingual": {
+        "status": "agree",
+        "note": "\"Notwithstanding subsections 152(4) to 152(5) ... may at any time\" / \"Malgré les paragraphes 152(4) à (5) ... peut établir en tout temps\"."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the EN and FR text.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the text (or none in text).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation requiring a typed formula, or formula matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the override words in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "In-block definition links are complete and none is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-69-13",
+      "provision": "69(13)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN deems each property disposed of by the corporation; FR deems the corporation to have disposed of each property. Same purpose limit (whether subs. (11) applies), same proceeds: nil / zéro for resource property, cost amount / coût indiqué otherwise."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming in the text, one deeming edge, on the provision containing the words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used; s. 69(11) is the provision served, not a term consumed. Cost amount and resource property are external.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-69-14",
+      "provision": "69(14)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'is incorporated or otherwise comes into existence'; FR only 'est constitué'. 'Constitué' is broad enough to cover both, so the shared meaning matches the encoding. FR (b) repeats 'immédiatement avant le début de la série' where EN says 'at that time'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two deemings (existence, affiliation), two deeming edges (error-patterns 15 satisfied).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "ITA-248-10 (series of transactions) is used and linked; 'affiliated' is external.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.1-1",
+      "provision": "74.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: loan or transfer to or for a spouse or common-law partner (or one who later becomes so), CPP s. 65.1 assignment carved out, income or loss for the period of Canadian residence and spousal status deemed (réputé) the individual's and not that person's."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single deeming, single edge; the pension-assignment carve-out sits in the provision's own text and is carried in the statement and conditions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Empty. Two in-block provisions fix, expressly for s. 74.1, the quantity this rule attributes (income from the lent or transferred property): s. 74.1(3) (ITA-74.1-3) and s. 74.3(1)(a) (ITA-74.3-1). Error-patterns 17 treats a quantity another provision deems as needing a link; whether that reaches prose rules is a convention call.",
+          "anchor": "For the purposes of subsections 74.1(1) and (2)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.1-2",
+      "provision": "74.1(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'is deemed to be income or a loss'; FR 'est considéré comme un revenu ou une perte' (not 'réputé', unlike subs. (1)). Same legal effect. Both: under 18 / moins de 18 ans, non-arm's length or niece/nephew, CCB and UCCB amounts excluded, no attribution if 18 is attained before year end."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "18 is the only number; 'under 18' (strict) and 'attained the age of 18 years' before year end are both stated correctly.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single deeming, single edge; the age-18 'unless' clause is inside the quoted words and carried as a condition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Empty. Same point as ITA-74.1-1: s. 74.1(3) (ITA-74.1-3) and s. 74.3(1)(a) (ITA-74.3-1) fix the income quantity this rule consumes, expressly for subs. 74.1(2) / s. 74.1.",
+          "anchor": "For the purposes of subsections 74.1(1) and (2)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.1-3",
+      "provision": "74.1(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'that proportion ... that the fair market value ... is of the cost'; FR 'le produit de la multiplication ... par le rapport entre la juste valeur marchande ... et le coût'. Same ratio. 'for greater certainty' = 'il est entendu toutefois'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The proportion applies only to income or loss derived from the other property after the time the lent or transferred property was so used, and the FMV is measured at that time. Neither the statement nor the conditions carries this temporal limit.",
+          "anchor": "derived after that time from the other property"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The ratio needs division by a variable, which Expr lacks; prose is right and the statement says so.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The for-greater-certainty clause names subs. 74.1(1) and (2); one edge each, full note on the first.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.2-1",
+      "provision": "74.2(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Paragraphs (a) to (e) correspond one for one. Both versions omit 'in the attribution period' from (c)(ii). 'the amount, if any, by which' = 'l'excédent éventuel'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary; the 'if any' floors are kept and 'so attributed' carries the extent limit in (e). The hypothetical in (c) (no other listed personal property owned) is glossed as 'the same netting'.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Each of (a) to (d) is a plain floored excess that Expr can state (excess(gains, losses) and its mirror). Rule-shape keeps prose only where Expr cannot state the computation. One record cannot hold four formulas, so the choice is between splitting the rule and prose; the statement's reason ('multiple symmetric excesses') is not an Expr limit.",
+          "anchor": "the amount, if any, by which the total determined under subparagraph 74.2(1)(a)(ii) exceeds the total determined under subparagraph 74.2(1)(a)(i)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Five deemings, (a) to (e), five edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Empty. S. 74.3(1)(b) (ITA-74.3-1) deems, expressly for s. 74.2, a taxable capital gain of the designated person from lent or transferred property, which is a quantity this rule nets (error-patterns 17).",
+          "anchor": "for the purposes of section 74.2, an amount equal to the lesser of"
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.2-2",
+      "provision": "74.2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same triggers (subs. (1), 75(2), s. 75.1, former subs. 74(2)) and the same two deemings for ss. 3 and 111 as applied for ss. 110.6 to 110.62."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement labels the whole range ss. 110.6 to 110.62 'lifetime capital gains exemption'. The text gives no such label, and the label is asserted for three sections at once. Rule-shape: state what the text states.",
+          "anchor": "for the purposes of sections 110.6 to 110.62"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two deemings (source of the gain or loss, day of disposition), two edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.2-3",
+      "provision": "74.2(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR says the taxpayer 'est réputé effectuer' the disposition under 128.1(4)b); EN says only 'a disposition ... under paragraph 128.1(4)(b)'. EN 'jointly elect that subsection (1) apply'; FR 'fassent conjointement le choix contraire'. Same rule: no attribution of the emigration disposition unless both elect in the returns for the year of the first later disposition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits: the text fixes when another provision applies (error-patterns 13); it invents no exempt class. Rule-shape still lists seven kinds without this one; error-patterns 13 is the later text.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'does not apply' edge to 74.2(1), encoded target.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.2-4",
+      "provision": "74.2(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN is passive ('any assessment ... shall be made'); FR names the actor ('le ministre établit'). Shared meaning: a duty on the Minister, as encoded. Interest and penalty carve-outs match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be made' / 'le ministre établit' is a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister, explicit in FR and implied in EN.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge to ss. 152(4) to (5) and an exception edge for the preserved interest and penalty computations (a saving, carried as an exception edge as rule-shape directs).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.3-1",
+      "provision": "74.3(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same structure: (a) lesser / moindre of the 12(1)(m) inclusion and the pro-rated trust income; (b) lesser of the 104(21) designation and the floored net taxable capital gains."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both 'lesser of' comparators and the 'if any' floor in (b)(ii) are stated correctly; (B) correctly limited to designated persons.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Paragraph (b) is lesser(designated104_21, excess(trustGains, trustLosses)), which Expr states exactly. The statement justifies prose only by the division in (a)(ii). Typing (b) would need the rule split in two; as it stands a typeable lesser-of and floor go unchecked by the comparator and boundary layers.",
+          "anchor": "for the purposes of section 74.2, an amount equal to the lesser of"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two deemings, (a) and (b), two edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "designated person is used; ITA-74.3-2 and ITA-74.5-5 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.3-2",
+      "provision": "74.3(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Cross-reference definition to subs. 74.5(5) in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition by cross-reference; the reference is in the statement, not an edge.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the text; empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "ITA-74.5-5 is the definition referred to.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.4-1-DP",
+      "provision": "74.4(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Cross-reference definition to subs. 74.5(5) in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition by cross-reference.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the text; empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "ITA-74.5-5 is the definition referred to.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.4-1-EC",
+      "provision": "74.4(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'a share of the capital stock of a corporation'; FR only 'd'action'. EN 'indebtedness'; FR 'titre de créance'. No difference in reach for a share of a corporation; the encoding follows EN and is within the shared meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "One term, one definition rule.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the text; empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.4-2",
+      "provision": "74.4(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR restructures (d) to (g) as a) and b)(i) to (iii) and puts the three period conditions in the chapeau, but the content matches: 'l'excédent éventuel' of prescribed-rate interest over the total of interest received, 82(1)/90(1) dividend inclusions and split-income dividends."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Paragraph (g) counts only where the designated person is a specified individual for the year, and only dividends that can reasonably be considered part of the benefit sought to be conferred. The statement and conditions reduce (g) to 'taxable dividends included in the designated person's split income'; limit (g)(i) appears nowhere, so the variable splitIncomeDividends is wider than the text.",
+          "anchor": "can reasonably be considered to be part of the benefit sought to be conferred"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No literal number; the prescribed rate is set outside the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(prescribedInterest, interestReceived + dividendsIncluded + splitIncomeDividends) matches 'the amount, if any, by which (d) exceeds the total of (e), (f) and (g)': floor present (error-patterns 16), direction right, three subtrahends summed. No literal in the formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming, one edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "designated person, excluded consideration and outstanding amount are all used and linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.4-3",
+      "provision": "74.4(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses one term, 'outstanding amount of a transferred property or loan'; FR uses two, 'valeur impayée' (transfer) and 'montant non remboursé' (loan). Same two computations, each with 'if any' / 'éventuel'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition of a computed amount.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both branches, both floors and the excluded-consideration carve-outs are stated correctly.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Each branch is a floored excess Expr can state: (a) excess(fmvAtTransfer, considerationAtTransfer + laterConsideration), (b) excess(principalOrFmv, repayments). The stated reason for prose (two branches) is not an Expr limit; two rules would carry it. This amount feeds the typed formula of ITA-74.4-2, so its floor is outside the typed checks.",
+          "anchor": "in the case of a transfer of property to a corporation, the amount, if any, by which the fair market value of the property at the time of the transfer exceeds the total of"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the text; empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "excluded consideration used and linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.4-4",
+      "provision": "74.4(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (a): 'a beneficial interest in shares of the corporation held by a trust'; FR a): 'un droit de bénéficiaire sur une fiducie qui détient des actions de la société'. Same situation described from two ends. Remaining conditions match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits: the text fixes when another provision applies (error-patterns 13); it invents no exempt class.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to 74.4(2), encoded, on the words that switch off the purpose test.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "designated person used; both the s. 74.4 cross-reference and ITA-74.5-5 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-1",
+      "provision": "74.5(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same three conditions; 'did not exceed' = 'ne dépasse pas'; 'equal to or greater than the lesser of' = 'égal ou supérieur au moindre'; 'not later than 30 days' = 'au plus tard 30 jours'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits: the text fixes when another provision applies (error-patterns 13); it invents no exempt class.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30 days, twice in the text with the same comparator ('not later than'), carried once and stated as 'within 30 days after'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge plus one 'do not apply' edge per named target; s. 74.2 is pointed at its operative subs. (1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Empty. S. 74.5(6)(d) (ITA-74.5-6) deems, expressly for subs. 74.5(1), consideration received by a third party to be received by the individual. That is an input to condition (a) of this rule (error-patterns 17).",
+          "anchor": "for the purposes of subsection 74.5(1), the consideration received by the third party for the transfer of the property shall be deemed to have been received by the individual"
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-2",
+      "provision": "74.5(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same conditions and comparators as EN; 30-day limit identical."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits: the text fixes when another provision applies (error-patterns 13); it invents no exempt class.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30 days with 'not later than', correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge plus three exception edges, as in ITA-74.5-1.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Empty. S. 74.5(7)(b) (ITA-74.5-7) deems, expressly for paragraphs 74.5(2)(b) and (c), what counts as interest paid on the loan. That is an input to this rule's payment conditions (error-patterns 17).",
+          "anchor": "for the purposes of paragraphs 74.5(2)(b) and (c), the amount of interest that is paid in respect of the loan shall be deemed not to include"
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-3",
+      "provision": "74.5(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both: subs. 74.1(1) off for the separation period automatically; s. 74.2 off for dispositions during separation only on a joint election filed with the individual's return for that year or an earlier one."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits: the text fixes when another provision applies (error-patterns 13); it invents no exempt class.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two notwithstanding edges (74.1(1), s. 74.2) and two exception edges, each on its own words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-4",
+      "provision": "74.5(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'No amount shall be included' = 'Aucun montant ne peut être inclus'; same spouse and separation conditions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits: the text fixes when another provision applies (error-patterns 13); it invents no exempt class. The wording is prohibitory, but its whole effect is to switch off subs. 74.4(2) for a period.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to 74.4(2), encoded.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "designated person used; ITA-74.5-5 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-5",
+      "provision": "74.5(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR folds (b)(i) and (ii) into one line; same two classes and the same 'under 18' / 'moins de 18 ans'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "One term, one definition rule.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "18, strict 'under', correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the text; empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-6",
+      "provision": "74.5(6)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Paragraph (b): EN 'on condition that property be lent or transferred by any person' (any property); FR 'à la condition qu'une personne ... prête ou transfère ce bien' (that same property, and no substituted property). The narrower FR reading would leave (b) with almost nothing beyond (a). Which reading governs needs a legal call. Paragraphs (c) and (d) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement's 'on condition of such a third-party loan/transfer' does not say whether the conditioned loan may be of any property (EN) or must be of the same property (FR). The encoding should record the divergence rather than leave it ambiguous.",
+          "anchor": "prête ou transfère ce bien, directement ou indirectement, à une personne déterminée"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two deemings, (c) and (d), two edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "specified person used; ITA-74.5-8 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-7",
+      "provision": "74.5(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same obligation ('absolutely or contingently' = 'conditionnellement ou non') and the same two deemings."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two deemings, (a) and (b), two edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "specified person used; ITA-74.5-8 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-8",
+      "provision": "74.5(8)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (b): a corporation 'of which a designated person ... would have been a specified shareholder'; FR b): 'dont une personne désignée ... est un actionnaire qui serait ... un actionnaire déterminé', which adds that the person is a shareholder. Same hypothetical reading of the s. 248(1) definition without paragraphs (a) and (d)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "One term, one definition rule.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correctly omits the small-business-corporation modification of 'related corporation', which appears in subs. 74.4(2)(a) but not here.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the text; empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "designated person used; ITA-74.5-5 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-9",
+      "provision": "74.5(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same deeming, same purposes (this section and ss. 74.1 to 74.4)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming, one edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-11",
+      "provision": "74.5(11)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'one of the main reasons' = 'un des principaux motifs'; 'Notwithstanding any other provision' = 'Malgré les autres dispositions'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits: the text fixes when another provision applies (error-patterns 13); it invents no exempt class.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge plus one exception edge for each encoded operative rule in ss. 74.1 to 74.4.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-12",
+      "provision": "74.5(12)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Paragraph (b): EN attaches 'in a taxation year' to the person under 18; FR 'qui est, au cours d'une année d'imposition, son époux ou conjoint de fait ou une personne de moins de 18 ans' attaches it to the spouse as well. No practical difference. Other paragraphs and both repeals match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits: the text fixes when another provision applies (error-patterns 13); it invents no exempt class.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Paragraph (b)(i) is a person who does not deal with the individual at arm's length; the statement says 'related minor'. Non-arm's length is wider than related (it includes factual non-arm's length), so the statement narrows the class.",
+          "anchor": "does not deal with the individual at arm’s length"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Rule-shape puts 'to the extent that' limits in conditions. Paragraph (a) (to the extent the premium is deductible) and paragraph (c) (while held under the TFSA or FHSA, and to the extent there is no excess amount at contribution) are extent limits; the single condition only points at the paragraphs, and the statement turns them into yes/no tests.",
+          "anchor": "to the extent that the premium is deductible in computing the income of the individual for a taxation year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "18, strict 'under', correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One exception edge per encoded operative rule in ss. 74.1 to 74.3.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-74.5-13",
+      "provision": "74.5(13)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same five provisions switched off for amounts in a specified individual's split income."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate fits: the text fixes when another provision applies (error-patterns 13); it invents no exempt class.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Five exception edges for five named targets; 75(2) and former s. 74 correctly marked not encoded.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-103-1",
+      "provision": "103(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'principal reason' = 'objet principal'; 'is the amount that is reasonable' = 'est le montant qui est raisonnable'. Neither version uses deeming or notwithstanding words."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a computed amount (each member's share); definition under the computation convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no deeming, notwithstanding or exception words, so no edge is owed.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'profits and losses' is used; ITA-103-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-103-1-1",
+      "provision": "103(1.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN tests reasonableness against 'the capital invested in or work performed for the partnership by the members thereof' (all members); FR against 'du capital qu'il a investi ... ou du travail qu'il a accompli' (the one member). Both end in 'such other factors as may be relevant' / 'tout autre facteur pertinent', which lets the comparison reach the same result. 'notwithstanding any agreement' = 'indépendamment de toute convention'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming/computation provision carried as definition under the rule-shape convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge and deeming edge, each on its own words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'profits and losses' is not used in subs. (1.1), so no link to ITA-103-2 is owed.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-103-2",
+      "provision": "103(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same definition of 'losses' / 'pertes' within 'profits and losses'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "One term, one definition rule.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches the person the provision addresses.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement matches the provision in both languages.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions in the text are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation the Expr type must carry; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the text; empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used without a link.",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

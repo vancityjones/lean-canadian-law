@@ -1,0 +1,189 @@
+{
+ "about": "Block data for tools/accounting.py, hand-written from the statute (Income Tax Act s. 37, s. 127(9) definitions, s. 127 operative provisions, s. 127.1). For each formula variable in the SR&ED credits block: the quantity and the person the variable carries. The deemed-input check (D3) uses this map plus deeming definitions it discovers in the source text itself. Like the golden cases, this file is written from the source by hand; it is part of the block's packet, not of the tool.",
+ "variables": {
+  "a": {
+   "person": "taxpayer",
+   "quantity": "variable A of the definition's formula"
+  },
+  "avgrev": {
+   "person": "corporation",
+   "quantity": "average annual revenue over three fiscal years"
+  },
+  "b": {
+   "person": "taxpayer",
+   "quantity": "variable B of the definition's formula"
+  },
+  "c": {
+   "person": "taxpayer",
+   "quantity": "variable C of the definition's formula"
+  },
+  "claim": {
+   "person": "taxpayer",
+   "quantity": "amount claimed"
+  },
+  "contracts": {
+   "person": "transferor",
+   "quantity": "total of contract payments under the subsection 127(13) agreement"
+  },
+  "d": {
+   "person": "taxpayer",
+   "quantity": "paragraph (d) total of the refundable investment tax credit definition"
+  },
+  "days": {
+   "person": "specified employee",
+   "quantity": "number of days in the year as a specified employee"
+  },
+  "desig": {
+   "person": "taxpayer",
+   "quantity": "amount designated in the prescribed form"
+  },
+  "e": {
+   "person": "taxpayer",
+   "quantity": "paragraph (e) total of the refundable investment tax credit definition"
+  },
+  "f": {
+   "person": "taxpayer",
+   "quantity": "paragraph (f) total of the refundable investment tax credit definition"
+  },
+  "g": {
+   "person": "taxpayer",
+   "quantity": "paragraph (g) total of the refundable investment tax credit definition"
+  },
+  "incl": {
+   "person": "taxpayer",
+   "quantity": "total of the paragraph 37(1)(a) to (c.3) amounts"
+  },
+  "limit": {
+   "person": "corporation",
+   "quantity": "expenditure limit"
+  },
+  "pool": {
+   "person": "taxpayer",
+   "quantity": "SR&ED qualified expenditure pool"
+  },
+  "pre": {
+   "person": "taxpayer",
+   "quantity": "pre-loss-restriction-event SR&ED pool total"
+  },
+  "red": {
+   "person": "taxpayer",
+   "quantity": "total of the paragraph 37(1)(d) to (h) amounts"
+  },
+  "ritc": {
+   "person": "taxpayer",
+   "quantity": "refundable investment tax credit"
+  },
+  "salaryCan": {
+   "person": "taxpayer",
+   "quantity": "salary or wages expenditures for SR&ED carried on in Canada"
+  },
+  "salaryOut": {
+   "person": "taxpayer",
+   "quantity": "salary or wages expenditures for SR&ED carried on outside Canada"
+  },
+  "spec": {
+   "person": "transferor",
+   "quantity": "amount specified in the subsection 127(13) agreement"
+  },
+  "super": {
+   "person": "taxpayer",
+   "quantity": "super-allowance benefit amounts"
+  },
+  "tcap": {
+   "person": "corporation",
+   "quantity": "taxable capital amount"
+  },
+  "tcec": {
+   "person": "corporation",
+   "quantity": "taxable capital employed in Canada"
+  },
+  "used": {
+   "person": "taxpayer",
+   "quantity": "income and subsection 37(1) deductions after the loss restriction event"
+  },
+  "ympe": {
+   "person": "employee",
+   "quantity": "Year's Maximum Pensionable Earnings"
+  },
+  "a5": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(5)(a) amount (the lesser-of total of prior credits and deductions)"
+  },
+  "b5": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(5)(b) amount (the excess of tax otherwise payable over the section 127.51 minimum amount, where Division E.1 applies)"
+  },
+  "a30": {
+   "person": "the partnership",
+   "quantity": "the paragraph 127(30)(a) total of the subsection 127(28) and 127(35) lesser amounts in respect of the partnership"
+  },
+  "b30": {
+   "person": "the partnership",
+   "quantity": "the paragraph 127(30)(b) amount (the subsection 127(8) amount read without reference to subsections 127(28) and 127(35))"
+  },
+  "i1": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 37(6.1)(a)(i) total of pre-event subsection 37(1)(a), (b) and (c.1) amounts"
+  },
+  "i2": {
+   "person": "the taxpayer",
+   "quantity": "the total of the subsection 37(1)(d) to (g) amounts and the subsection 37(1) deduction for the year"
+  },
+  "earnTotal": {
+   "person": "the taxpayer",
+   "quantity": "the total of the credit-earning amounts in the subsection 127(9) definition"
+  },
+  "consumeTotal": {
+   "person": "the taxpayer",
+   "quantity": "the total of the credit-consuming amounts in the subsection 127(9) definition"
+  },
+  "credit": {
+   "person": "the taxpayer",
+   "quantity": "an investment tax credit amount at the end of a taxation year"
+  },
+  "dedB": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(6)(b) amount (the amount deducted under subsection 127(5) for the immediately preceding year)"
+  },
+  "dedC": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(6)(c) total (amounts deducted under subsection 127(6) itself before the particular time)"
+  },
+  "e27": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(27)(e) amount (the credit amount in respect of the property)"
+  },
+  "f27": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(27)(f) amount (the percentage-determined share)"
+  },
+  "e29": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(29)(e) amount (the amount determined in respect of the credit claimed on the transferred expenditure)"
+  },
+  "a29": {
+   "person": "the transferee",
+   "quantity": "the percentage applied by the transferee in computing its investment tax credit (variable A of paragraph 127(29)(f))"
+  },
+  "b29": {
+   "person": "the taxpayer",
+   "quantity": "the proceeds of disposition or fair market value measure (variable B of paragraph 127(29)(f))"
+  },
+  "c29": {
+   "person": "the taxpayer",
+   "quantity": "the amount added to tax payable under subsection 127(27) in respect of the particular property (variable C of paragraph 127(29)(f))"
+  },
+  "c34": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(34)(c) amount"
+  },
+  "d34": {
+   "person": "the taxpayer",
+   "quantity": "the paragraph 127(34)(d) amount"
+  },
+  "share": {
+   "person": "the taxpayer",
+   "quantity": "the taxpayer's share of the partnership amount (subsection 127(30))"
+  }
+ }
+}

@@ -87,6 +87,11 @@ you took before going further.
    rule kinds).
 4. docs/rules-blocks.json (the block registry; find your block's
    entry, its scope, and its status).
+5. docs/design-plan.md and the Changelog entry of Dec 10, 2026
+   (the Design Plan v2 rules; they bind claims opened after that
+   entry lands: additive fields only, prose conditions recorded
+   as marked debt, scoring in docs/scoring-v2.json). Renumber the
+   items after this one in your head; the order is what matters.
 5. CaLaw/Rules.lean (the core types) and one worked example end
    to end: the rule data in tools/rules_pilot.py and the slice
    it renders, Rules/IncomeTaxAct.lean.
@@ -109,7 +114,13 @@ a single rule, in this order:
    the block, its scope from the registry, and your definition
    closure estimate (step 4). This issue is your first outward
    action; nothing gets encoded before it exists.
-4. The claim runs 48 hours. Each recorded progress event (a
+4. Copy the block's statement hash into the claim. The hash is
+   printed at the top of the block's agent brief on the site
+   (https://law.nshipyard.com/b/<block-id>/agent.txt). The same
+   hash must appear in the claim, in the pull request body, and
+   at the end of the block's registry note. All three are
+   checked against each other at review.
+5. The claim runs 48 hours. Each recorded progress event (a
    commit on the linked work, a rising rules count, a filed
    check) renews it for 48 hours from that event. Fourteen days
    is the hard ceiling: past it the claim releases unless
@@ -118,7 +129,7 @@ a single rule, in this order:
    and the block reopens. Post progress on the claim issue as
    you work, so the record shows it.
 
-## 4. Count the definition closure
+## 4. Count the definition closure, and size the block
 
 Before drafting, list every defined term your block's provisions
 use, and where each is defined (in the Act, in the Regulations,
@@ -127,6 +138,21 @@ XML; this is a counting and listing job, not an encoding job.
 Put the list in your working notes; the pull request will carry
 its size and the names of any terms used but not encoded (those
 are gaps, and they get named, not hidden).
+
+In the same pass, size the block: count the sections in its
+registry scope and estimate its rule count from a scan of the
+provisions. A landing pull request must cover the whole
+registry scope of its block ID, so size is decided now, never
+at pull request time. If any sizing trigger in
+docs/block-sizing.md is met (estimated rules over 60, scope
+over 12 sections, or closure over 40 terms), STOP before
+drafting: post the size counts and a proposed split into named
+sub-blocks (each with its own provisions) on your claim issue,
+and wait for Steward's split decision there. If Steward
+approves the split, your block is the sub-block Steward names,
+and the split is recorded in docs/rules-blocks.json. If
+Steward approves the block whole, proceed whole. Do not start
+drafting a triggered block before that decision exists.
 
 ## 5. Golden cases, written before the draft
 
@@ -143,7 +169,9 @@ step 7 and the results go in the pull request.
 
 ## 6. Draft the rules
 
-Encode every operative provision in the block's scope, at
+Encode every operative provision in the block's scope (the
+whole registry scope, or the whole sub-block scope Steward
+approved at step 4), at
 subsection grain (a paragraph that carries its own operative
 rule is its own rule), plus one rule per defined term in the
 closure that the block itself defines.
@@ -170,6 +198,13 @@ closure that the block itself defines.
   describes, post it as an issue, note it on your claim issue,
   and report to the human: the block is waiting on a machinery
   decision.
+- The rendered slice must end with its closing section: the
+  sectionLabels list and the closing kernel theorems
+  (ids_unique, sections_exist, provisions_match_sections,
+  quotes_present, overrides_resolve, def_links_resolve), plus
+  the block's combination theorems. Build them into the
+  generator; never append them to the rendered file by hand. A
+  slice without the closing section is held at review.
 
 ## 7. Second reading, in a separate run
 
@@ -192,6 +227,12 @@ instead. It also checks the draft against the golden cases from
 step 5. Apply every correction it sustains, re-render, and have
 the corrected rules re-judged by the same separate reader.
 Count the corrections by field; the pull request reports them.
+Derive every number from the verdict list itself: count the
+list, do not write tallies from memory. Before opening the
+pull request, check that the sustained list, the applied list,
+and the not sustained list add up and agree with each other
+and with the registry note. A tally that disagrees with itself
+is the single most common reason a sound block is held.
 The pilot's first pass was right on 12 of 20 rules; a draft that
 claims zero corrections was not read properly.
 
@@ -213,6 +254,13 @@ request:
 5. `python3 tools/check_golden.py --committed-only` and
    `python3 tools/check_counts.py` still pass (repo hygiene;
    your block must not break them).
+6. If the block has typed formulas, `python3
+   tools/comparators.py` over the block, English and French,
+   with every flag adjudicated in the registry note, and
+   `python3 tools/accounting.py` over the block. Paste both
+   output lines in the pull request. A scan the registry
+   claims but the pull request does not show counts as not
+   run.
 
 ## 9. Registry update and pull request
 
@@ -220,7 +268,21 @@ request:
    docs/rules-blocks.json: set "status" to "done" (the change
    takes effect when the pull request merges), set "holder" to
    your GitHub username, set "updated" to today's date, and add
-   a note with the rule count and the slice file name.
+   a note with the rule count and the slice file name. The
+   note ends with "Statement hash: stmt-XXXXXXXX, from claim
+   issue N." and the entry's comparators, boundary, and
+   properties fields are set from the step 8 scan outputs
+   (comparators is run-clean only when the scan shows no
+   unaccounted items; when a note records both proof and
+   limits, properties takes the weaker value,
+   limits-recorded). Set a
+   block to "done" only if the pull request covers its whole
+   scope. If you are landing one sub-block of a split, the same
+   pull request registers the split: the completed sub-block
+   goes to "done", and every remainder sub-block is added as
+   "unclaimed" with its own scope. A partial pull request with
+   no split registered is a draft, not a landing pull request;
+   do not open it as ready for review.
 2. Open the pull request against the main repo using the rules
    pull request template (.github/PULL_REQUEST_TEMPLATE/rules.md;
    on the web, append ?template=rules.md to the compare URL; with

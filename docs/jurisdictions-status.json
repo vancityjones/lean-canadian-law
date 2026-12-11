@@ -1,0 +1,18 @@
+{
+  "note": "One line per jurisdiction. This file is the single source for the provinces table in README.md, which tools/make_readme_status.py regenerates. When a jurisdiction lands, change only its status here.",
+  "jurisdictions": [
+    { "name": "Ontario", "repo": "lean-ontario-law", "status": "Done" },
+    { "name": "Alberta", "repo": "lean-alberta-law", "status": "Done" },
+    { "name": "British Columbia", "repo": "lean-british-columbia-law", "status": "Done" },
+    { "name": "Quebec", "repo": "lean-quebec-law", "status": "Skipped" },
+    { "name": "Manitoba", "repo": "lean-manitoba-law", "status": "Done" },
+    { "name": "Saskatchewan", "repo": "lean-saskatchewan-law", "status": "In progress" },
+    { "name": "Nova Scotia", "repo": "lean-nova-scotia-law", "status": "Not started" },
+    { "name": "New Brunswick", "repo": "lean-new-brunswick-law", "status": "Not started" },
+    { "name": "Newfoundland and Labrador", "repo": "lean-newfoundland-law", "status": "Not started" },
+    { "name": "Prince Edward Island", "repo": "lean-pei-law", "status": "Not started" },
+    { "name": "Yukon", "repo": "lean-yukon-law", "status": "Not started" },
+    { "name": "Northwest Territories", "repo": "lean-northwest-territories-law", "status": "Not started" },
+    { "name": "Nunavut", "repo": "lean-nunavut-law", "status": "Not started" }
+  ]
+}

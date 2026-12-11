@@ -1,0 +1,1739 @@
+{
+  "block": "ita-cca",
+  "act": "Income Tax Act (I-3.3) and Income Tax Regulations (C.R.C., c. 945)",
+  "statementHash": "stmt-264e53ef",
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual verification: block was drafted and previously second-read only by same-family Google Gemini 4 Neon (claim issue #82, PR #84); this run uses Anthropic Claude Fable 5.2 (claude-fable-5-2) against both English and French I-3.3.xml and C.R.C., c. 945 / C.R.C., ch. 945 XML.",
+  "who": "independent cross-family blind bilingual judge (1 sitting: all 33 rules, EN and FR), Anthropic Claude Fable 5.2 (claude-fable-5-2; contributed run by muzammilrahimi)",
+  "model": "anthropic/claude-fable-5-2",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3, lims pit-date 2026-06-18) and Income Tax Regulations (C.R.C., c. 945, lims pit-date 2026-10-23), src-data/laws-lois-xml snapshot 855cdfc, English and French",
+  "scope": "33 of 33 rules, 264 of 264 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 33,
+    "rulesAllOk": 18,
+    "fieldsTotal": 264,
+    "countsByVerdict": {
+      "ok": 236,
+      "wrong": 1,
+      "missing": 4,
+      "contestable": 23
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 32,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 29,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 4
+      },
+      "statement": {
+        "ok": 27,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 5
+      },
+      "conditions": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 5
+      },
+      "amounts": {
+        "ok": 33,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "overrides": {
+        "ok": 31,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 28,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 3
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 24,
+      "diverge-shared-meaning": 9,
+      "diverge-escalate": 0
+    },
+    "escalationsTotal": 0
+  },
+  "notChecked": [
+    "Case law",
+    "CRA administrative guidance (Income Tax Folios S3-F4-C1)",
+    "Income Tax Regulations Schedule II class asset descriptions (outside packet; class rates in s. 1100(1)(a) were checked)",
+    "Provisions outside the closure (e.g., ss. 13(7)(g)-(i) passenger-vehicle cap details, ss. 80(5), 81(6), 1100(12)/(16))",
+    "Versions after the pinned consolidation date"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-20-1A",
+      "provision": "20(1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'there may be deducted ... as is allowed by regulation' and FR 'sont déductibles ... que le règlement autorise' carry the same permission; FR omits the EN 'if any' without change of meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'there may be deducted' / 'sont déductibles' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Chapeau actor: a taxpayer computing income from a business or property.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks paragraph (a); the Part XI / Schedule II pointer is a gloss on \"allowed by regulation\".",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Regulation allowance and the chapeau applicability limit are both carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in paragraph (a).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in paragraph (a).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding words sit in the 20(1) chapeau, not in paragraph (a); statement records they are carried by the chapeau rule in another slice.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Capital cost, the quantity paragraph 20(1)(a) consumes, is deemed for the purposes of section 20 by 13(7) and for the Act by 13(7.1) (in-block targets ITA-13-7, ITA-13-7-1); pattern 17 (quantity another provision deems) arguably calls for those links. No link is carried.",
+          "anchor": "for the purposes of paragraphs 8(1)(j) and 8(1)(p), this section, section 20 and any regulations made for the purpose of paragraph 20(1)(a)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-20-16",
+      "provision": "20(16)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN paragraph (a) says 'depreciable property of a particular class'; FR says 'biens amortissables d’une catégorie prescrite'. Shared meaning is a prescribed class (the UCC definition only operates on prescribed classes); the rule's 'prescribed class' follows it. EN 'there shall be deducted' = FR 'il doit déduire'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'there shall be deducted' / 'il doit déduire' is mandatory: duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer with A to D.1 exceeding E to K and no property left in the class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both conditions, both consequences (c) and (d), and the notwithstanding words are stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "(a), (b) carried; the 20(16.1) exclusion is recorded.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(totalAD1,totalEK) matches \"the amount of the excess determined under paragraph 20(16)(a)\"; direction is correct (A to D.1 over E to K).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three notwithstanding edges (18(1)(a),(b),(h)) and the paragraph (d) bar on 20(1)(a) are present with verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Depreciable property and UCC are the two in-block terms used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-20-16-1",
+      "provision": "20(16.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Subsection (16) does not apply' = FR 'Le paragraphe (16) ne s’applique pas'; $20,000 / 20 000 $, 24 months / 24 mois and the Class 14.1 'unless ... ceased to carry on the business' / 'sauf si' carve-in agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text fixes when subsection (16) applies; error-patterns 13 requires applicationGate. (rule-shape.md still lists the gate kind as not yet existing; the two documents are not aligned, but the kind call matches the text.)",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Gate provision; \"the Act\" is the convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three paragraphs stated accurately; 13(4.3) named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The single condition ('any of the three excluded situations in paragraphs (a), (b), or (c)') restates nothing; the operative conditions (cost over $20,000; the two-limb 24-month similar-property test; Class 14.1 with business not ceased) live only in the statement, where rule-shape puts conditions in the conditions list.",
+          "anchor": "(i) within 24 months after the taxpayer last owned the former property"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$20,000 (\"in excess of\") and 24 months (\"within\") both present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'does not apply' is an exception edge on the gating provision, target 20(16).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-1",
+      "provision": "13(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN conditional form ('If ... exceeds ..., the excess shall be included') and FR direct form ('Tout contribuable doit inclure ... l’excédent') state the same duty and the same direction (E to K over A to D.1)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be included' / 'doit inclure': duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer with E to K exceeding A to D.1 for a prescribed class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; the 13(2) pointer is descriptive and the edge sits on 13(2).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Single condition matches the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(totalEK,totalAD1): correct direction and floor.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "13(1) contains no override words; the 13(2) and 13(3) edges belong on those provisions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Depreciable property and UCC linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-2",
+      "provision": "13(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall not be included ... but shall be deemed' = FR 'n’est pas inclus ... Il est toutefois réputé ... y être inclus'; $20,000 / 20 000 $ with 'in excess of' / 'dépasse'; the 'unless ... designated immediate expensing property' / 'sauf si' carve-out agrees."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "13(2) does not merely fix when 13(1) applies: it takes a class of excess out of the 13(1) inclusion duty (the rule-shape description of an exemption) and then deems that excess included for element B (a deeming, normally carried as definition). Reading it as an application gate is defensible under error-patterns 13 but is not the only reading the text supports; contrast 20(16.1), whose words are 'does not apply'.",
+          "anchor": "that excess amount shall not be included in computing the taxpayer’s income for the year"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text speaks of an excess determined at year-end 'in respect of a passenger vehicle'; 'disposing' and 'Class 10.1' are glosses consistent with the marginal note.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Notwithstanding words, cost threshold, immediate-expensing carve-out, non-inclusion and the B deeming all stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Threshold and carve-out carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$20,000 with 'in excess of'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation of its own.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding 13(1), the non-inclusion exception, and the single deeming are all present with verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC (element B) linked; passenger vehicle is external.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-4",
+      "provision": "13(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'and the taxpayer so elects under this subsection' and FR 'le contribuable peut faire un choix ... pour que les règles suivantes s’appliquent' both make the rule elective; lesser-of / 'du moindre', 24 / 12 months and the later-of timing all agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Elective relief: permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Electing taxpayer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Paragraphs (a)-(d) stated; lesser-of reduction and the deemed proceeds are correct; 13(4.1)-(4.3) named as gaps. The later-of disposition timing in (d) is dropped but does not change the operative statement.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Two limits inside (4)(c)(ii) are not carried: the replacement property must not have been disposed of before the former property was disposed of, and the window is the later of the end of the 2nd/1st following taxation year and 24/12 months (the condition says only '24 months / 12 months'). The 13(4.01) COVID exclusion of time is not named as a gap.",
+          "anchor": "a replacement property of a prescribed class that has not been disposed of by the taxpayer before the time at which the taxpayer disposed of the former property"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "24 and 12 months carried with correct clause labels.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The (4)(c) reduction is lesser(excess(FG, ucc), amountUsed), which the Expr type can state (lesser, excess). The statement discloses that it is carried in prose, but rule-shape reserves prose for computations the expression type cannot state.",
+          "anchor": "shall be reduced by the lesser of"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Reduction of F or G (exception on 13(21)) and the paragraph (d) deeming are both present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Depreciable property, proceeds of disposition and UCC linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-7",
+      "provision": "13(7)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Encoded paragraphs (a)-(d)(i) agree (lesser-of / 'au moindre', 1/2 / 'la moitié', twice / 'le double'). In unencoded paragraph (h)(i) EN reads 'fair market value' and FR 'la juste valeur' (no 'marchande'); the shared meaning is fair market value."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rules are carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "rule-shape: definition rules carry 'the Act'. The actor given also fits only paragraphs (a)-(d); paragraph (e) bears on a person or partnership acquiring from a non-arm's-length transferor, and (g)-(i) on any taxpayer with a passenger vehicle.",
+          "anchor": "where at a particular time a person or partnership (in this paragraph referred to as the “taxpayer”)"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement describes (d)-(i) as 'partial changes of use and non-arm's length transfers'. That mislabels (f) (loss-restriction reacquisition) and (g)-(i), which cap the capital cost of a passenger vehicle at $20,000 / the prescribed amount — the very rule that the block's 13(2) and 20(16.1) Class 10.1 rules depend on. The gap is declared, but under a description that does not match its content.",
+          "anchor": "the capital cost to the taxpayer of the vehicle shall be deemed to be $20,000 or that other prescribed amount, as the case may be"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "70(13) reservation and the change-of-use trigger carried; the purposes limitation is in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "1/2 and twice are present. The $20,000 of paragraphs (g) and (h) is not listed, consistent with those paragraphs being declared gaps.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Paragraph (b) is a computation the Expr type can state: lesser(fmv, cost + 1/2 x excess(fmv, cost + 2 x deduction)). It is carried only in prose ('cost plus 1/2 of the excess of FMV over cost less twice any s. 110.6 deduction', which is also ambiguous as to what the 1/2 multiplies) and the statement does not say the computation stays in prose.",
+          "anchor": "equal to the lesser of (i) the fair market value of the property at that later time, and (ii) the total of"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Edges for 70(13) and for the deemings in (a), (b), (c) twice and (d)(i) are correct. The rule's provision is the whole of 13(7), and the text also carries: a notwithstanding edge in (e), a notwithstanding edge in (h) against (g), and deemings in (d)(ii), (e)(i)-(iii), (e.1), (f), (g), (h), (i). The statement declares (d)(ii)-(i) gaps, so these are disclosed rather than silently dropped, but pattern 15 asks every deeming in the provision to have its edge.",
+          "anchor": "notwithstanding any other provision of this Act except subsection 70(13)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Depreciable property and proceeds of disposition are used in the encoded paragraphs.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-7-1",
+      "provision": "13(7.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall be deemed to be the amount, if any, by which the total of ... exceeds the total of' = FR 'est réputé être l’excédent éventuel du total ... sur le total'; the floor words are present in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming of capital cost: definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "rule-shape: definition rules carry 'the Act'; this definition rule names a taxpayer class instead.",
+          "anchor": "For the purposes of this Act, where section 80 applied"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "'127.44–127.491' reads as a range; the text lists five specific subsections and does not include, for example, 127.46 or 127.47. The rest of the statement is accurate.",
+          "anchor": "127.44(3), 127.45(6), 127.48(3), 127.49(6) or 127.491(10)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Three triggers and the (a)-(b.2) exclusions carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(cost + repaidAssist, totalReductions) matches (c)+(d) over (e)+(f)+(g), floored by \"if any\" / \"éventuel\".",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single deeming, edge present with verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "13(7.2) deems assistance received by a beneficiary or partner to have been received by the trust or partnership expressly 'for the purposes of subsection 13(7.1)'. The assistance amount this rule's formula consumes is therefore a quantity another in-block provision deems (pattern 17); the link to ITA-13-7-2 is absent.",
+          "anchor": "For the purposes of subsection 13(7.1)"
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-7-2",
+      "provision": "13(7.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall be deemed to have been received at that time by the trust or partnership' = FR 'est réputé avoir été reçu à ce moment par la fiducie ou par la société de personnes'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming: definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "rule-shape: definition rules carry 'the Act'. The actor named is the beneficiary or member, while the deeming operates on the trust or partnership.",
+          "anchor": "shall be deemed to have been received at that time by the trust or partnership"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, including the reasonable-attribution limit.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single deeming, edge present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Depreciable property linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-21-DP",
+      "provision": "13(21)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same two limbs in both versions (deduction allowed, or entitlement if owned at year-end and reading without 13(26)); FR orders the clauses differently."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the definition closely.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None attach.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Reading without 13(26) is part of the definition, not an override.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block term used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-21-PD",
+      "provision": "13(21)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN paragraph (g) is bijural ('mortgagee or hypothecary creditor', 'mortgage or hypothec'); FR uses only 'créancier hypothécaire' / 'contrat d’hypothèque'. Shared meaning covers both security forms. 'includes' = 'comprend' (non-exhaustive) in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All eight paragraphs stated; inclusive character preserved.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Paragraph (f) carries an extent limit written in the provision's own text. rule-shape places extent limits and carve-outs in conditions; here it appears only inside the statement and the conditions list is empty.",
+          "anchor": "except to the extent that the compensation or amount, as the case may be, has within a reasonable time after the damage been expended on repairing the damage"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block term used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-21-UCC",
+      "provision": "13(21)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Formula identical. Element B: EN 'to the extent that those amounts relate to' vs FR 'si ces sommes sont relatives à'; EN 'taxation year ending before that time' vs FR 'année d’imposition antérieure à ce moment'. Element F: FR omits 'to the extent that they were made or incurred by the taxpayer'. Shared meaning is the EN extent-limited reading."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition carrying a computation.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Elements are misdescribed. E.1 is the reduction required by subsection 80(5) (debt forgiveness) and E.2 the reduction required by subsection 81(6); neither is a 'terminal loss' or a 'Class 14.1 adjustment' (terminal losses enter through E, total depreciation allowed). G is proceeds of timber resource property and H the new-mine income election; neither is 'replacement-property'. F is also net of outlays and expenses of disposition and excludes timber resource property, which the statement drops.",
+          "anchor": "E.1 is the total of all amounts each of which is an amount by which the undepreciated capital cost to the taxpayer of depreciable property of that class is required (otherwise than because of a reduction in the capital cost to the taxpayer of depreciable property) to be reduced at or before that time because of subsection 80(5)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None attach to the definition itself.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No literals.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "sub(totalAD1,totalEK) matches the formula as written; the text has no \"if any\" floor here, and a bare subtraction is right because 13(1) and 20(16) consume the two signs.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None in the definition; 13(4) and 13(26) carry their own edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Elements C and J are defined by reference to paragraphs 13(7.1)(d) and (f), and element A's capital cost is the quantity 13(7) and 13(7.1) deem. ITA-13-7 and ITA-13-7-1 are in-block definition targets and are not linked (pattern 17).",
+          "anchor": "that would have been included in an amount determined under paragraph 13(7.1)(d) had the repayment been made before the disposition"
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-26",
+      "provision": "13(26)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'no amount shall be included' = FR 'aucun montant n’est inclus'; certified production carve-out and 'available for use' / 'prêt à être mis en service' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'no amount shall be included': prohibition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer computing UCC for 20(1)(a).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; certified production named as gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge on 13(21) with verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "DP, UCC and both available-for-use definitions linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-27",
+      "provision": "13(27)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN states the partial-cost rule for paragraph (f) in closing words after paragraph (k); FR places it inside paragraph f) ('toutefois ...'). Same rule, different position. 'earliest of' / 'premier en date' and 357 days / 357 jours ('more than' / 'plus de') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when property is considered available for use: definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "(a)-(d) stated; (e) onward summarised and flagged as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Building exclusion carried ('depreciable' is a harmless gloss).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "357 days with 'more than'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo 13(29) present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block term required.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-28",
+      "provision": "13(28)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (c) 'the time that is immediately after the beginning' and (d) 'immediately before the disposition'; FR c) 'le moment après le début' and d) 'le moment avant la disposition' drop 'immédiatement' (which FR 13(27)b) and c) keep). The EN reading is the narrower, clear one and is the shared meaning; the rule follows it."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "(a)-(e) and the separate-building rule stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Building condition carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "357 days with 'more than'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo 13(29) present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block term required.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-29",
+      "provision": "13(29)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN letters the two conditions (a), (b) and the two totals (c), (d); FR folds the conditions into the opening words and letters the totals a), b). Content is the same: election, cap at the excess ('if any' / 'éventuel'), and availability immediately before the end of the inclusion year."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Election: permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Electing taxpayer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "'Long-term project' is not in the text, and the effect is stated as 'available for use in the inclusion year' where the text fixes a point in time: immediately before the end of the inclusion year.",
+          "anchor": "shall be considered to have become available for use immediately before the end of the inclusion year"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The acquisition-timing condition is absent from both conditions and statement: the property must be acquired in the 'particular year' (the first taxation year beginning more than 357 days after the end of the year in which the taxpayer first acquired project property after 1989) or a later year. The rental-building exclusion appears only as a parenthesis in the statement.",
+          "anchor": "in the taxpayer’s first taxation year (in this subsection referred to as the “particular year”) that begins more than 357 days after the end of the taxpayer’s taxation year in which the taxpayer first acquired property after 1989"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "357 days carried (the text uses it twice: for the particular year and for the inclusion-year cut-off).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The cap is excess(total (c), total (d)) with statutory floor words; the Expr type can state it. No formula is carried and the statement does not say the computation stays in prose.",
+          "anchor": "that particular portion of the property the capital cost of which does not exceed the amount, if any, by which"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "13(29) carries no override words of its own; the 'subject to' words sit on 13(27) and 13(28).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule turns on property that 'has not otherwise become available for use' and cites 13(27)(b) and 13(28)(c) expressly; ITA-13-27 and ITA-13-28 are the in-block definitions of that state and are not linked (pattern 17). ITA-13-26 links both.",
+          "anchor": "(except where the property has first become available for use before the end of the inclusion year because of this subsection or paragraph 13(27)(b) or 13(28)(c))"
+        }
+      }
+    },
+    {
+      "rule": "ITA-13-34",
+      "provision": "13(34)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'having a cost equal to the lesser of' = FR 'égal au coût ... ou, si elle est moins élevée, à la partie du produit'; both deem a single goodwill property."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming: definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "rule-shape: definition rules carry 'the Act'; this definition rule names a taxpayer class (and 'Class 14.1', which the text of 13(34) does not mention).",
+          "anchor": "there is deemed to be a single goodwill property in respect of the particular business"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "(a)-(d) stated; the alternative triggers through subsections (35) and (37) are omitted without changing the operative rule.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carrying on the business is the trigger.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Lesser-of sits inside the deeming edge; no separate amount is computed by the rule.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both deemings ((a) and (c)(i)) have edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Proceeds of disposition linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-1-A",
+      "provision": "1100(1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the following deductions are allowed ... such amount as the taxpayer may claim ... not exceeding' and FR 'un contribuable peut déduire ... au montant qu’il peut réclamer ... sans dépasser' agree; 'subject to subsection (2)' = 'sous réserve du paragraphe (2)'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claiming CCA.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; unencoded classes and paragraphs named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Subsection (2) reservation carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Rates sit on the per-class rules.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Carried on the per-class rules.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo 1100(2) with verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC and ITR-1100-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-1-A-I",
+      "provision": "1100(1)(a)(i)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(i) of Class 1, 4 per cent' = FR '(i) de la catégorie 1, 4 pour cent'; cap words 'not exceeding' / 'sans dépasser' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission (amount the taxpayer may claim).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claiming CCA on the class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Class and rate match the text. The parenthetical description of what the class contains comes from Schedule II, which is outside the packet, and was not checked.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Class membership.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "4 per cent matches the text in both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, 4/100 x ucc) matches 'such amount as the taxpayer may claim ... not exceeding ... 4 per cent, of the undepreciated capital cost'; cap direction correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'subject to subsection (2)' words sit in the paragraph (a) chapeau and are carried on ITR-1100-1-A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC and ITR-1100-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-1-A-VIII",
+      "provision": "1100(1)(a)(viii)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(viii) of Class 8, 20 per cent' = FR '(viii) de la catégorie 8, 20 pour cent'; cap words 'not exceeding' / 'sans dépasser' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission (amount the taxpayer may claim).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claiming CCA on the class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Class and rate match the text. The parenthetical description of what the class contains comes from Schedule II, which is outside the packet, and was not checked.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Class membership.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "20 per cent matches the text in both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, 20/100 x ucc) matches 'such amount as the taxpayer may claim ... not exceeding ... 20 per cent, of the undepreciated capital cost'; cap direction correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'subject to subsection (2)' words sit in the paragraph (a) chapeau and are carried on ITR-1100-1-A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC and ITR-1100-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-1-A-X",
+      "provision": "1100(1)(a)(x)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(x) of Class 10, 30 per cent' = FR '(x) de la catégorie 10, 30 pour cent'; cap words 'not exceeding' / 'sans dépasser' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission (amount the taxpayer may claim).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claiming CCA on the class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Class and rate match the text. The parenthetical description of what the class contains comes from Schedule II, which is outside the packet, and was not checked.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Class membership.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30 per cent matches the text in both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, 30/100 x ucc) matches 'such amount as the taxpayer may claim ... not exceeding ... 30 per cent, of the undepreciated capital cost'; cap direction correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'subject to subsection (2)' words sit in the paragraph (a) chapeau and are carried on ITR-1100-1-A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC and ITR-1100-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-1-A-XII",
+      "provision": "1100(1)(a)(xii)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(xii) of Class 12, 100 per cent' = FR '(xii) de la catégorie 12, 100 pour cent'; cap words 'not exceeding' / 'sans dépasser' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission (amount the taxpayer may claim).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claiming CCA on the class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Class and rate match the text. The parenthetical description of what the class contains comes from Schedule II, which is outside the packet, and was not checked.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Class membership.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "100 per cent matches the text in both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, 100/100 x ucc) matches 'such amount as the taxpayer may claim ... not exceeding ... 100 per cent, of the undepreciated capital cost'; cap direction correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'subject to subsection (2)' words sit in the paragraph (a) chapeau and are carried on ITR-1100-1-A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC and ITR-1100-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-1-A-XII-1",
+      "provision": "1100(1)(a)(xii.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(xii.1) of Class 14.1, 5 per cent' = FR '(xii.1) de la catégorie 14.1, 5 pour cent'; cap words 'not exceeding' / 'sans dépasser' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission (amount the taxpayer may claim).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claiming CCA on the class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Class and rate match the text. The parenthetical description of what the class contains comes from Schedule II, which is outside the packet, and was not checked.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Class membership.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "5 per cent matches the text in both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, 5/100 x ucc) matches 'such amount as the taxpayer may claim ... not exceeding ... 5 per cent, of the undepreciated capital cost'; cap direction correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'subject to subsection (2)' words sit in the paragraph (a) chapeau and are carried on ITR-1100-1-A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC and ITR-1100-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-1-A-XXXVI",
+      "provision": "1100(1)(a)(xxxvi)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(xxxvi) of Class 50, 55 per cent' = FR '(xxxvi) de la catégorie 50, 55 pour cent'; cap words 'not exceeding' / 'sans dépasser' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission (amount the taxpayer may claim).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claiming CCA on the class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Class and rate match the text. The parenthetical description of what the class contains comes from Schedule II, which is outside the packet, and was not checked.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Class membership.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "55 per cent matches the text in both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, 55/100 x ucc) matches 'such amount as the taxpayer may claim ... not exceeding ... 55 per cent, of the undepreciated capital cost'; cap direction correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'subject to subsection (2)' words sit in the paragraph (a) chapeau and are carried on ITR-1100-1-A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC and ITR-1100-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-1-A-XXXIX",
+      "provision": "1100(1)(a)(xxxix)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(xxxix) of Class 53, 50 per cent' = FR '(xxxix) de la catégorie 53, 50 pour cent'; cap words 'not exceeding' / 'sans dépasser' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission (amount the taxpayer may claim).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claiming CCA on the class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Class and rate match the text. The parenthetical description of what the class contains comes from Schedule II, which is outside the packet, and was not checked.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Class membership.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "50 per cent matches the text in both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, 50/100 x ucc) matches 'such amount as the taxpayer may claim ... not exceeding ... 50 per cent, of the undepreciated capital cost'; cap direction correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'subject to subsection (2)' words sit in the paragraph (a) chapeau and are carried on ITR-1100-1-A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC and ITR-1100-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-1-A-XL",
+      "provision": "1100(1)(a)(xl)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(xl) of Class 54, 30 per cent' = FR '(xl) de la catégorie 54, 30 pour cent'; cap words 'not exceeding' / 'sans dépasser' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission (amount the taxpayer may claim).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer claiming CCA on the class.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Class and rate match the text. The parenthetical description of what the class contains comes from Schedule II, which is outside the packet, and was not checked.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Class membership.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30 per cent matches the text in both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(claim, 30/100 x ucc) matches 'such amount as the taxpayer may claim ... not exceeding ... 30 per cent, of the undepreciated capital cost'; cap direction correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'subject to subsection (2)' words sit in the paragraph (a) chapeau and are carried on ITR-1100-1-A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "UCC and ITR-1100-2 linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-2",
+      "provision": "1100(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Formula A(B) + A.1(B.1) − 0.5(C) identical (FR '0,5'); 'positive or negative amount' = 'montant positif ou négatif'. FR cross-references the nested formulas by ordinal ('la quatrième formule'), EN by letter."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision: definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is the convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "C is described as 'net non-AIIP additions for the year'. The description of F excludes whole categories from C (among them most of Class 12, Classes 13, 14, 15, 23, 24, 27, 29, 34, 52 and 54 to 56, and property available for use under 13(27)(b) or (28)(c)). These exclusions are neither stated nor named as a gap, and they decide whether the half-year rule reaches the block's own Class 12 and Class 54 rules. B and B.1 are also net of E and E.1, which is not said.",
+          "anchor": "(b) is not in respect of (i) property included in paragraph (1)(v), in paragraph (w) of Class 10 or in any of paragraphs (a) to (c), (e) to (i), (k), (l) and (p) to (s) of Class 12"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None attach to the chapeau.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "0.5 carried as 1/2; the A and A.1 factors are declared gaps.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "sub(add(A*B, A1*B1), 1/2*C) matches the formula as written, sign included.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "1100(2) directs that the subsection (1) deduction be determined 'as if' year-end UCC were adjusted: it displaces the amount 1100(1) would otherwise use (pattern 18). The relation is carried only from the other side, by the subjectTo edge on ITR-1100-1-A; the displacing provision itself has an empty override list.",
+          "anchor": "is to be determined as if the undepreciated capital cost to the taxpayer at the end of the taxation year"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "B, B.1 and C all turn on property that 'became available for use' in the year, and F(b)(v) cites 13(27)(b) and (28)(c) by number. ITA-13-27 and ITA-13-28 are in-block targets and are not linked. Contestable rather than missing because those definitions are expressed to apply for the purposes of subsection 13(26).",
+          "anchor": "property considered to have become available for use by the taxpayer in the taxation year by reason of paragraph 13(27)(b) or (28)(c) of the Act"
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-3",
+      "provision": "1100(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall not exceed that proportion of the maximum amount otherwise allowable that the number of days in the taxation year is of 365' = FR 'ne peut dépasser le produit du montant maximal autrement déductible par le rapport entre le nombre de jours ... et 365'; the excluded paragraphs match letter for letter."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall not exceed': prohibition (cap).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer with a short taxation year.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'less than 12 months' and the excluded subsection and paragraphs carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "12 months and 365 days.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "maxCca x days/365 is the cap as written.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The cap displaces the amount otherwise allowable under the section; an edge is present. 'exception' is the nearest of the five edge kinds, and the target is narrowed to the encoded 1100(1)(a) although the text reaches the whole section.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block term used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-11",
+      "provision": "1100(11)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'in no case shall the aggregate of deductions ... exceed the amount, if any, by which (a) ... exceeds (b)' = FR 'en aucun cas le total des déductions ... ne doit excéder la fraction, si fraction il y a ... qui est en sus'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition (cap).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer with rental property.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, including the partnership shares and computation without 20(1)(a).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Subsection (12) takes life insurance corporations, principal-business real estate corporations and their partnerships out of subsection (11). The carve-out is in a separate, unencoded provision, so it is not a condition 'inside the provision's own text', but neither conditions nor statement names it as a gap, and without it the rule reads as applying to every taxpayer.",
+          "anchor": "subsection (11) does not apply in respect of a taxation year of a taxpayer that was, throughout the year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(rentalIncome, rentalLoss) matches 'the amount, if any, by which (a) exceeds (b)'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Despite subsections (0.1) and (1)' carried as two notwithstanding edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Rental property is defined in 1100(14), outside the listed targets.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1100-15",
+      "provision": "1100(15)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'in no case shall the aggregate ... exceed' vs FR 'le total des déductions ... ne peut dépasser' (FR drops 'en aucun cas', which FR 1100(11) keeps); EN 'the taxpayer’s share of such income' vs FR 'la contribution du contribuable à un tel revenu' in (a)(ii), where FR (b)(ii) says 'participation'. Shared meaning is the taxpayer's share."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition (cap).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer with leasing property.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; omits that income from property that would be leasing property but for subsections (18) to (20) is also counted, without changing the cap's structure.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Subsection (16) takes principal-business leasing corporations and their partnerships out of subsection (15). As with 1100(11)/(12), the carve-out sits in a separate unencoded provision and is not named as a gap in the statement or conditions.",
+          "anchor": "Subsection (15) does not apply in respect of a taxation year of a taxpayer that was, throughout the year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(leasingIncome, leasingLoss) matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Despite subsections (0.1) and (1)' carried as two notwithstanding edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Leasing property is defined in 1100(17), outside the listed targets.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1101-1",
+      "provision": "1101(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'a separate class is hereby prescribed' = FR 'une catégorie distincte est prescrite'; EN 'from another business or from the property' = FR 'd’une autre entreprise ou des biens'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prescribes a class: definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act (convention).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block term used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1102-1",
+      "provision": "1102(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'shall be deemed not to include' vs FR 'sont censées ne pas comprendre' (older deeming verb; FR (1a) uses 'réputées'). In (e)(iii) EN lists 'an engraving, etching, lithograph, woodcut, map or chart' and FR 'une gravure, une lithographie, une gravure sur bois ou une carte' (no separate etching, one word for map and chart). In (h) FR 'ne traitant pas à distance' for non-arm's length. Thresholds agree: 200 $, 215 $ le mètre carré, plus de 100 ans, 1 000 $, 5 000 $."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming of class content: definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act (convention).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "'Non-Canadian art/tapestries/antiques' over-reads the carve-out: the Canadian-creator exception reaches only subparagraphs (i) and (ii); pre-1900 engravings (iii) and antiques (iv) are excluded whoever made them. Paragraphs (f)-(l) are called 'summarized in prose' but are not summarised.",
+          "anchor": "other than any property described in subparagraph (i) or (ii) where the individual who created the property was a Canadian"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Paragraph (e) applies only to property acquired after November 12, 1981, and not to property acquired from a non-arm's-length person where subsection (14) applies. Neither limit appears in the conditions (empty) or the statement.",
+          "anchor": "that was acquired by the taxpayer after November 12, 1981"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$200, $215 per square metre and $1,000 ('not less than'), 100 years ('more than'), $5,000 ('exceeded') all present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single deeming phrase governs every paragraph; edge present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block term used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITR-1102-2",
+      "provision": "1102(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall be deemed not to include the land' = FR 'sont censées ne pas comprendre le terrain'; 'constructed or is situated' = 'ont été construits ou sont situés'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming of class content: definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "the Act (convention).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None attach.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "None.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge present with verbatim words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block term used.",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

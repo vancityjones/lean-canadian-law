@@ -41,7 +41,10 @@ Usage:
   python3 tools/boundary.py --rules results/stage1-cwb-rules.json \
       --module CaLaw.Rules.CanadaWorkersBenefit \
       --out tests/boundary/BoundaryCWB.lean \
-      [--report report.json]
+      [--report report.json] [--open CaLaw.Rules.SomeBlock]
+
+--open names the slice's own namespace when its rules are not at
+top level (a slice rendered inside `namespace CaLaw.Rules.X`).
 
 The emitted file is a test artifact. It is not imported by the
 library (CaLaw.lean) and CI does not treat it as law; run it
@@ -351,9 +354,9 @@ def main():
     ap.add_argument("--module", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--report")
-    ap.add_argument("--open", action="append", default=[],
-                    help="extra namespace to open (a slice that wraps "
-                         "its rules in a namespace); repeatable")
+    ap.add_argument("--open", default="",
+                    help="namespace to open, for a slice whose rules sit "
+                         "in their own namespace (e.g. CaLaw.Rules.OasAllowance)")
     args = ap.parse_args()
 
     data = json.load(open(args.rules))
@@ -364,8 +367,7 @@ def main():
         "-- in the run record. Do not edit by hand; regenerate.",
         "-- Test artifact only: not imported by CaLaw.lean, not law.",
         f"import {args.module}",
-        "open CaLaw.Rules",
-    ] + [f"open {ns}" for ns in args.open] + [
+        "open CaLaw.Rules" + (f" {args.open}" if args.open else ""),
         "set_option maxRecDepth 8192",
         "set_option maxHeartbeats 0",
         "",

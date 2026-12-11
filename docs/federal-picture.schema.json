@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "federalPicture, a section of the site-data output of tools/make-site-data.mjs",
+  "type": "object",
+  "required": ["schemaVersion", "layers", "blockStages"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "generatedFrom": {
+      "type": "object",
+      "properties": {
+        "counts": { "const": "results/counts.json" },
+        "registry": { "const": "docs/rules-blocks.json" }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "required": ["structural", "coverage", "lifting", "coherence"],
+      "properties": {
+        "structural": {
+          "type": "object",
+          "properties": {
+            "sections": { "type": "integer" },
+            "tablesResolved": { "type": "integer" },
+            "tablesTotal": { "type": "integer" },
+            "definitionsClosed": { "type": "integer" },
+            "definitionsTotal": { "type": "integer" },
+            "duplicatesFederal": { "type": "integer" },
+            "danglingRefs": { "type": "integer" },
+            "refsToTombstones": { "type": "integer" }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "blocksDone": { "type": "integer" },
+            "blocksTotal": { "type": "integer" }
+          }
+        },
+        "lifting": {
+          "type": "object",
+          "properties": {
+            "blocksLifted": { "type": "integer" },
+            "bilingualVerified": { "type": "integer" }
+          }
+        },
+        "coherence": {
+          "type": "object",
+          "properties": {
+            "crossRegimeProofs": { "type": "integer" },
+            "bilingualProofs": { "type": "integer" },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["title", "foundBy"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "foundBy": { "enum": ["lean-decide", "m2", "m3", "audit"] },
+                  "href": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "blockStages": {
+      "type": "object",
+      "description": "Overlay keyed by block ID. A block with no entry is prose-encoded. The registry does not carry this field, so block pull requests cannot conflict with it.",
+      "additionalProperties": { "enum": ["prose-encoded", "logic-lifted", "bilingual-m3-verified"] }
+    }
+  }
+}

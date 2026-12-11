@@ -714,6 +714,36 @@ files.
   modes; tools/check_counts.py passes; no sorry, no
   native_decide. Draft, verdicts and re-verdicts are kept
   with the run records outside the repo.
+  Completion (Dec 10, 2026): the cross-family judge
+  (google/gemini-4-neon, Layer 4) found 2 real defects in
+  the slice, both missing definition links, and both are
+  now fixed. CWB-D-ESPOUSE links CWB-D-EIND; CWB-D-DEI-1186
+  links the s. 118.6(1) definition of qualifying student,
+  which was itself unencoded and is now encoded as
+  CWB-D-QSTUD-1186, closing the closure gap the judge
+  named. The slice now stands at 42 rules, 14 definition
+  rules and 91 definition links; the counts above describe
+  the stage as it landed on Dec 9. The new rule names two
+  smaller gaps of its own (the s. 118.6(1) definitions of
+  qualifying educational program and specified educational
+  program, recorded in results/stage1-cwb-summary.json).
+  A fresh second reading of the three changed rules (24
+  fields) found every field ok, after one correction made
+  during that reading (the subparagraph (a)(ii) carve-out
+  in the new rule). All checks re-run green: the Layer 0
+  checker, the accounting layer (the same two recorded
+  false positives as before the fix, no new flags),
+  comparator accounting, the boundary suite, the golden
+  corpus and the counts check, and lake build CaLaw. The
+  registry entry for ita-cwb is flipped to done; the
+  judge's own record, including the completion rerun of
+  the 10 rules its first run could not judge, is in
+  verifications/ita-cwb/. One correction to the stage 1
+  record above: it says 7 override edges are marked
+  encoded; the data and the 5 kernel-proved edge theorems
+  say 5 (the other 31 are marked unencoded). The count in
+  results/stage1-cwb-summary.json is corrected to 5 in
+  this run; the stage text above is left as written.
 
 ## Roadmap decision (approved Dec 8, 2026, 21:19 EST)
 

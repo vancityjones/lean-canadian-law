@@ -12,7 +12,7 @@ trap 'rm -rf "$TMPD"' EXIT INT TERM
 FAILED=0
 for f in Gen/en-acts-17.lean Gen/en-acts-18.lean; do
   echo "== sequential recheck $f"
-  if lake env lean "$f"; then
+  if sh tools/check-shard.sh "$f"; then
     echo "PASS $f"
   else
     echo "FAIL $f"
@@ -23,7 +23,7 @@ grep '^PASS ' results/build-log.txt | sed 's/^PASS //' | sort > "$TMPD/passed.tx
 ls Gen/*.lean | sort > "$TMPD/allshards.txt"
 comm -13 "$TMPD/passed.txt" "$TMPD/allshards.txt" | grep -v -E 'en-acts-1[78]\.lean' > "$TMPD/remaining.txt"
 echo "remaining shards: $(wc -l < "$TMPD/remaining.txt")"
-if ! xargs -P 2 -I{} sh -c 'echo "== checking $1"; lake env lean "$1" && echo "PASS $1" || { echo "FAIL $1"; exit 1; }' _ {} < "$TMPD/remaining.txt"; then
+if ! xargs -P 2 -I{} sh -c 'echo "== checking $1"; sh tools/check-shard.sh "$1" && echo "PASS $1" || { echo "FAIL $1"; exit 1; }' _ {} < "$TMPD/remaining.txt"; then
   FAILED=1
 fi
 if [ "$FAILED" -ne 0 ]; then

@@ -1,0 +1,198 @@
+{
+ "rules": 60,
+ "rules_with_formulas": 23,
+ "rules_out_of_scope": [
+  "ITA-37-1-1",
+  "ITA-37-1-2",
+  "ITA-37-1-3",
+  "ITA-37-1-4",
+  "ITA-37-2",
+  "ITA-37-3",
+  "ITA-37-4",
+  "ITA-37-5",
+  "ITA-37-6",
+  "ITA-37-7-APPR",
+  "ITA-37-8",
+  "ITA-37-9",
+  "ITA-37-9-2",
+  "ITA-37-9-4",
+  "ITA-37-9-5",
+  "ITA-37-10",
+  "ITA-37-11",
+  "ITA-37-11-1",
+  "ITA-37-12",
+  "ITA-37-13",
+  "ITA-127-9-GA",
+  "ITA-127-9-NGA",
+  "ITA-127-9-CP",
+  "ITA-127-9-TS",
+  "ITA-127-9-QE",
+  "ITA-127-9-ECPC",
+  "ITA-127-7",
+  "ITA-127-10-21",
+  "ITA-127-10-22",
+  "ITA-127-10-3",
+  "ITA-127.1-2-EC",
+  "ITA-127.1-2-QC",
+  "ITA-127.1-2-1",
+  "ITA-127.1-2-2",
+  "ITA-127.1-2-3",
+  "ITA-127.1-3",
+  "ITA-127.1-4"
+ ],
+ "flags": [
+  {
+   "rule": "ITA-37-9-3",
+   "lang": "en",
+   "check": "C1",
+   "evidence": "formula uses amount 365 as 'cap' but no comparator phrase attaches to that amount in the en provision text",
+   "value": "365",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127-10-2",
+   "lang": "en",
+   "check": "C1",
+   "evidence": "formula uses amount 60000000 as 'cap' but no comparator phrase attaches to that amount in the en provision text",
+   "value": "60000000",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127-10-2",
+   "lang": "en",
+   "check": "C1",
+   "evidence": "formula uses amount 15000000 as 'excess-base' but no comparator phrase attaches to that amount in the en provision text",
+   "value": "15000000",
+   "kind": "excess-base"
+  },
+  {
+   "rule": "ITA-127-10-6",
+   "lang": "en",
+   "check": "C1",
+   "evidence": "formula uses amount 60000000 as 'cap' but no comparator phrase attaches to that amount in the en provision text",
+   "value": "60000000",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127-10-6",
+   "lang": "en",
+   "check": "C1",
+   "evidence": "formula uses amount 15000000 as 'excess-base' but no comparator phrase attaches to that amount in the en provision text",
+   "value": "15000000",
+   "kind": "excess-base"
+  },
+  {
+   "rule": "ITA-127.1-2-QIL",
+   "lang": "en",
+   "check": "C1",
+   "evidence": "formula uses amount 60000000 as 'cap' but no comparator phrase attaches to that amount in the en provision text",
+   "value": "60000000",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127.1-2-QIL",
+   "lang": "en",
+   "check": "C1",
+   "evidence": "formula uses amount 15000000 as 'excess-base' but no comparator phrase attaches to that amount in the en provision text",
+   "value": "15000000",
+   "kind": "excess-base"
+  },
+  {
+   "rule": "ITA-127-10-2",
+   "lang": "en",
+   "check": "C2",
+   "evidence": "the en text attaches 'excess-base' to amount 15 but no formula of the rules encoding this text (ITA-127-10-2) uses it as 'excess-base'",
+   "value": "15",
+   "kind": "excess-base"
+  },
+  {
+   "rule": "ITA-127-10-2",
+   "lang": "en",
+   "check": "C2",
+   "evidence": "the en text attaches 'cap' to amount 60 but no formula of the rules encoding this text (ITA-127-10-2) uses it as 'cap'",
+   "value": "60",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127-10-6",
+   "lang": "en",
+   "check": "C2",
+   "evidence": "the en text attaches 'excess-base' to amount 15 but no formula of the rules encoding this text (ITA-127-10-6) uses it as 'excess-base'",
+   "value": "15",
+   "kind": "excess-base"
+  },
+  {
+   "rule": "ITA-127-10-6",
+   "lang": "en",
+   "check": "C2",
+   "evidence": "the en text attaches 'cap' to amount 60 but no formula of the rules encoding this text (ITA-127-10-6) uses it as 'cap'",
+   "value": "60",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127.1-2-QIL",
+   "lang": "en",
+   "check": "C2",
+   "evidence": "the en text attaches 'excess-base' to amount 15 but no formula of the rules encoding this text (ITA-127.1-2-QIL) uses it as 'excess-base'",
+   "value": "15",
+   "kind": "excess-base"
+  },
+  {
+   "rule": "ITA-127.1-2-QIL",
+   "lang": "en",
+   "check": "C2",
+   "evidence": "the en text attaches 'cap' to amount 60 but no formula of the rules encoding this text (ITA-127.1-2-QIL) uses it as 'cap'",
+   "value": "60",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-37-9-3",
+   "lang": "fr",
+   "check": "C1",
+   "evidence": "formula uses amount 365 as 'cap' but no comparator phrase attaches to that amount in the fr provision text",
+   "value": "365",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127-10-2",
+   "lang": "fr",
+   "check": "C1",
+   "evidence": "formula uses amount 60000000 as 'cap' but no comparator phrase attaches to that amount in the fr provision text",
+   "value": "60000000",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127-10-6",
+   "lang": "fr",
+   "check": "C1",
+   "evidence": "formula uses amount 60000000 as 'cap' but no comparator phrase attaches to that amount in the fr provision text",
+   "value": "60000000",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127.1-2-QIL",
+   "lang": "fr",
+   "check": "C1",
+   "evidence": "formula uses amount 60000000 as 'cap' but no comparator phrase attaches to that amount in the fr provision text",
+   "value": "60000000",
+   "kind": "cap"
+  },
+  {
+   "rule": "ITA-127.1-2-QIL",
+   "lang": "fr",
+   "check": "C1",
+   "evidence": "formula uses amount 15000000 as 'excess-base' but no comparator phrase attaches to that amount in the fr provision text",
+   "value": "15000000",
+   "kind": "excess-base"
+  },
+  {
+   "rule": "ITA-127-9-POOL",
+   "lang": "fr",
+   "check": "C2",
+   "evidence": "the fr text attaches 'cap' to amount 2000 but no formula of the rules encoding this text (ITA-127-9-POOL, ITA-127-9-SAB, ITA-127-9-ITC, ITA-127-9-ITC-A1) uses it as 'cap'",
+   "value": "2000",
+   "kind": "cap"
+  }
+ ],
+ "unaccounted": 19
+}

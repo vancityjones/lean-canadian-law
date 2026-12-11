@@ -1,0 +1,37 @@
+{
+ "rules": {
+  "ITA-111-1-A-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-111-1-C": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-111-3": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-111-5-1": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-111-8-FL": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-111-8-NCL": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-111-8-NONCL": {
+   "cases": 2,
+   "comparators": []
+  },
+  "ITA-111-12": {
+   "cases": 2,
+   "comparators": []
+  }
+ },
+ "theorems": 16
+}

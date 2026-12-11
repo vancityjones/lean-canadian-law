@@ -1,0 +1,78 @@
+name: Publish site data JSON
+
+# Builds site-data.json, every number and status the public site
+# shows, and publishes it to the site-data branch of this repo.
+# The site reads that file at page load from the raw address, so
+# the site stays current with no site deploy and no commit to main.
+# Triggers: pushes to main, pull request and claim issue activity,
+# a daily run as a safety net, and manual runs.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, closed, reopened, synchronize]
+  pull_request_review:
+    types: [submitted]
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened, closed, reopened]
+  check_run:
+    types: [completed]
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # A finished check run is what flips a pull request from "checks
+    # running" to passed or failed in the data. Regenerate then, but
+    # never on this workflow's own publish check, or it would loop.
+    if: github.event_name != 'check_run' || github.event.check_run.name != 'publish'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate site-data.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/make-site-data.mjs site-data.json
+      - name: Publish to the site-data branch
+        # Fork pull requests get a read-only token, so the push can
+        # never succeed from one. Skipping the step keeps the check
+        # green on outside contributors' pull requests; the data is
+        # published when the pull request merges (push to main) and
+        # by the issue, comment, review, and daily triggers.
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git config user.name "site-data-bot"
+          git config user.email "site-data-bot@users.noreply.github.com"
+          cp site-data.json /tmp/site-data.json
+          rm -f site-data.json
+          if git ls-remote --exit-code origin site-data >/dev/null 2>&1; then
+            git fetch origin site-data
+            git checkout site-data
+          else
+            git checkout --orphan site-data
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp /tmp/site-data.json site-data.json
+          git add site-data.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "data: site data $(date -u +%FT%TZ)"
+            git push origin site-data
+          fi

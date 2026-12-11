@@ -1,0 +1,123 @@
+{
+ "rules": {
+  "EIA-23-4-STD": {
+   "cases": 14,
+   "comparators": [
+    {
+     "path": [],
+     "op": "lesser",
+     "value": "40",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    },
+    {
+     "path": [
+      0,
+      0
+     ],
+     "op": "lesser",
+     "value": "35",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    },
+    {
+     "path": [
+      0,
+      1
+     ],
+     "op": "lesser",
+     "value": "35",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "EIA-23-4-EXT": {
+   "cases": 14,
+   "comparators": [
+    {
+     "path": [],
+     "op": "lesser",
+     "value": "69",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    },
+    {
+     "path": [
+      0,
+      0
+     ],
+     "op": "lesser",
+     "value": "61",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    },
+    {
+     "path": [
+      0,
+      1
+     ],
+     "op": "lesser",
+     "value": "61",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "EIA-23.1-8": {
+   "cases": 2,
+   "comparators": [
+    {
+     "path": [],
+     "op": "lesser",
+     "value": "26",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "EIA-23.2-8": {
+   "cases": 2,
+   "comparators": [
+    {
+     "path": [],
+     "op": "lesser",
+     "value": "35",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  },
+  "EIA-23.3-6": {
+   "cases": 2,
+   "comparators": [
+    {
+     "path": [],
+     "op": "lesser",
+     "value": "15",
+     "flip_discriminated": true,
+     "shift_discriminated": true,
+     "flip_inert_on_sample": false,
+     "shift_inert_on_sample": false
+    }
+   ]
+  }
+ },
+ "theorems": 34
+}

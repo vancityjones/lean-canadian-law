@@ -1,0 +1,1478 @@
+{
+ "run": {
+  "role": "lawyer agent, independent verification run (judge only; no fixes, no drafting)",
+  "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is also not recorded (judgement-queue writerFamily: null), so whether this is a cross-family run cannot be established. Filed as second-reading, not cross-family-judge.",
+  "modelFamily": "unknown (Grok Bot)",
+  "model": "unknown",
+  "date": "2026-12-09",
+  "block": "pilot-ita",
+  "statementHash": "stmt-32704352 (as given by the brief; not verifiable from the repo)",
+  "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), fetched fresh by tools/fetch-source.sh on 2026-12-09; the pilot-ita registry entry records no sourceVersion, and this is the snapshot the ita-cwb entry records. All 31 quotes and 15 edge-word strings verify against it.",
+  "packetPath": "packets/ (per-rule JSON plus English and French section and provision texts extracted from the snapshot)",
+  "repoCommit": "fb9d8ec0328e77977354d47e3aa881a1cbbe9466",
+  "scope": "31 of 31 rules. Fields kind, actor, statement, conditions and overrides judged for every rule (155 fields) against the full official provision text, English and French operative phrases. amounts, formula and defLinks are not in the pilot record shape (93 slots notApplicable).",
+  "procedureNote": "Layer 0 clean. Layer 1: no accounting vars file for this block, so accounting is not required by docs/judge-prompt.md; it was run ad hoc and recorded. Layer 2: no golden fact patterns exist for this prose-only block. Absence was read as 'not applicable', not as 'unclean', and judging proceeded. Maintainers may read step 2 of docs/lawyer-agent.md more strictly.",
+  "blindness": "The F6 second-reading findings (results/f6-summary.json, results/f6-sample.csv) were read only after every verdict in this file was written."
+ },
+ "mechanical": {
+  "rules_pilot.py": "C-46: 32 rules, 14 override edges, rendered CriminalCode.lean | I-3.3: 31 rules, 15 override edges, rendered IncomeTaxAct.lean | all quote, override-words and section checks pass",
+  "edges": "15 total; 8 resolved inside the block (targetEncoded true); 7 marked unencoded (2 of them deeming edges, never encoded by convention)",
+  "lake build CaLaw": "succeeds (Lean 4.23.0, Lake 5.0.0-src+50aaf68); deprecation/linter warnings only",
+  "lake env lean Rules/IncomeTaxAct.lean": "exit 0 (committed slice; also exit 0 on the re-render)",
+  "grep sorry|native_decide in CaLaw, Rules": "no matches",
+  "check_golden.py --committed-only": "GOLDEN CHECK PASSED (committed-only)",
+  "check_counts.py": "COUNTS CHECK PASSED",
+  "observation": "Re-running tools/rules_pilot.py on a fresh parse does not reproduce the committed Rules/IncomeTaxAct.lean byte for byte. The committed sectionLabels list carries a spurious label '“85' (a quoted 'as read' section label, error pattern 3) that a fresh parse does not emit. Rules/CriminalCode.lean has the same kind of one-line diff. The rules and theorems are unaffected and both files check either way. Not a field defect; a regeneration-drift note for the maintainers. The working tree was restored to the committed files."
+ },
+ "accounting": {
+  "note": "tools/accounting.py run ad hoc over the pilot's ITA rules (no vars file exists for this block, and the pilot shape has no defLinks or formula fields, so most flags are shape artifacts). Recorded, not re-decided.",
+  "result": "31 rules, 52 unaccounted items: 19 D1 (the pilot shape has no defLinks field), 15 T1 (2 inside unencoded s. 20(1) paragraphs, 13 deeming mentions inside the s. 163(2) measure paragraphs), 2 T4 floor-word flags (prose rules), 16 N1 amounts (13 in unencoded paragraphs of ss. 8(1) and 20(1); 3 in s. 117(2), which concur with defect D4).",
+  "report": "accounting.log, accounting-report.json"
+ },
+ "totals": {
+  "rulesJudged": 31,
+  "rulesTotal": 31,
+  "fieldsJudged": 155,
+  "fieldsNotApplicable": 93,
+  "ok": 144,
+  "wrong": 7,
+  "contestable": 4,
+  "missing": 0,
+  "byField": {
+   "kind": {
+    "ok": 31
+   },
+   "actor": {
+    "ok": 30,
+    "contestable": 1
+   },
+   "statement": {
+    "ok": 26,
+    "wrong": 5
+   },
+   "conditions": {
+    "ok": 28,
+    "contestable": 2,
+    "wrong": 1
+   },
+   "overrides": {
+    "ok": 29,
+    "wrong": 1,
+    "contestable": 1
+   },
+   "formula": {
+    "notApplicable": 31
+   },
+   "amounts": {
+    "notApplicable": 31
+   },
+   "defLinks": {
+    "notApplicable": 31
+   }
+  },
+  "distinctDefects": 5,
+  "rulesWithAtLeastOneWrongField": 6
+ },
+ "defects": [
+  {
+   "id": "D1",
+   "rules": [
+    "ITA-163-2"
+   ],
+   "fields": [
+    "statement",
+    "conditions"
+   ],
+   "class": "wrong scope / omitted operative content (paragraph range)",
+   "summary": "Penalty base stated as paragraphs (2)(a) to (g); the s. 163(2) total runs over (a) to (i), so (h) and (i) are dropped.",
+   "anchor": "(i)the amount, if any, by which(i)the amount that would be deemed by any of subsections 125.7(2) to (2.2) to have been an overpayment"
+  },
+  {
+   "id": "D2",
+   "rules": [
+    "ITA-245-1TB"
+   ],
+   "fields": [
+    "statement"
+   ],
+   "class": "over-compressed paraphrase narrowing a definition",
+   "summary": "Paragraph (c) of 'tax benefit' summarised as 'a change to an amount'; the text says 'a reduction, increase or preservation of an amount', and preservation is not a change.",
+   "anchor": "a reduction, increase or preservation of an amount that could at a subsequent time"
+  },
+  {
+   "id": "D3",
+   "rules": [
+    "ITA-248-TCG",
+    "ITA-38-A"
+   ],
+   "fields": [
+    "statement",
+    "overrides (edge note)"
+   ],
+   "class": "mischaracterised carve-out",
+   "summary": "Paragraphs 38(a.1) to (a.3) called 'the zero-gain cases'; (a.3) is a lesser-of cap, not zero.",
+   "anchor": "is equal to the lesser of(i)that taxable capital gain determined without reference to this paragraph"
+  },
+  {
+   "id": "D4",
+   "rules": [
+    "ITA-117-2"
+   ],
+   "fields": [
+    "statement"
+   ],
+   "class": "incomplete prose schedule (number accounting) plus a limit taken from a marginal note (pattern 10)",
+   "summary": "Only the first threshold is stated; $114,750, $177,882 and $253,414 are missing. 'For taxation years after 2024' rests only on the marginal note.",
+   "anchor": "if the amount taxable is greater than $114,750, but is equal to or less than $177,882"
+  },
+  {
+   "id": "D5",
+   "rules": [
+    "ITA-8-1"
+   ],
+   "fields": [
+    "statement"
+   ],
+   "class": "marked-gap description incomplete",
+   "summary": "Unencoded list named as paragraphs (b) to (s); s. 8(1) runs to (t).",
+   "anchor": "(t)if the taxpayer is an eligible tradesperson for the year"
+  }
+ ],
+ "contestable": [
+  {
+   "rule": "ITA-18-1A",
+   "field": "conditions",
+   "summary": "'remains deductible' turns the paragraph's carve-out into a permission it does not grant."
+  },
+  {
+   "rule": "ITA-117-2",
+   "field": "conditions",
+   "summary": "Indexing phrase applied to all thresholds; in the text it appears only in paragraph (a). Indexing lives in s. 117.1, outside the closure."
+  },
+  {
+   "rule": "ITA-241-1",
+   "field": "overrides",
+   "summary": "'Except as authorized by this section' pointed at s. 241(3), which disapplies rather than authorizes."
+  },
+  {
+   "rule": "ITA-241-2",
+   "field": "actor",
+   "summary": "The official is the protected person, not the norm-bearer."
+  }
+ ],
+ "gapCalls": [
+  {
+   "rule": "ITA-117-2",
+   "what": "Indexing of the s. 117(2) thresholds",
+   "where": "s. 117.1 (outside the closure)",
+   "limits": [
+    "statement",
+    "conditions"
+   ]
+  },
+  {
+   "rule": "ITA-245-4",
+   "what": "Subsections 245(4.1) and (4.2) (economic substance), which the text makes 'an important consideration' in applying paragraphs (4)(a) and (4)(b)",
+   "where": "s. 245(4.1), (4.2), inside the section but not encoded; the rule does not name them",
+   "limits": [
+    "statement",
+    "conditions"
+   ]
+  }
+ ],
+ "escalations": [
+  {
+   "rule": "ITA-231-1",
+   "question": "Is the purpose limb 'for any purpose related to the administration or enforcement of this Act' (English) the same as 'pour l'application et l'exécution de la présente loi' (French)?",
+   "readingA": "Broader English reading, as encoded: any purpose related to administration or enforcement. Basis: 'for any purpose related to the administration or enforcement of this Act'.",
+   "readingB": "Narrower shared meaning from the French: for the administration and enforcement of the Act. Basis: 'pour l’application et l’exécution de la présente loi'.",
+   "turnsOn": "Whether an inspection for a purpose only related to administration (not itself administration) falls within the power. The rule's condition follows the English. Settling it needs case law outside the packet."
+  }
+ ],
+ "guidanceNotes": [
+  {
+   "rule": "ITA-117-2",
+   "field": "statement",
+   "note": "The 'after 2024' limit reads as application or marginal-note knowledge. Text-only reading: s. 117(2) as consolidated states no year limit."
+  },
+  {
+   "rule": "ITA-245-2",
+   "field": "actor",
+   "note": "'(in practice, the Minister and the courts)' rests on practice knowledge for 'the courts'. Text-only reading: s. 245(7) says consequences are determined only through a notice of assessment, reassessment, additional assessment or determination."
+  }
+ ],
+ "perRule": {
+  "ITA-2-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "A charging duty: 'An income tax shall be paid'."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Matches 'every person resident in Canada at any time in the year'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Restates s. 2(1) verbatim, 'this Act' rendered as the Income Tax Act."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Residence at any time in the year is carried in the actor; no further condition in the text."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words in s. 2(1)."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-2-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Computation carried as definition by the stated convention."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act' per convention."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Restates s. 2(2); the French ('les ajouts prévus à la section C et moins les déductions qui y sont permises') confirms both additions and deductions are Division C's."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None in the text."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None in the text."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-2-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Charging duty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Matches 'a person who is not taxable under subsection 2(1)'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "All three branches (a)-(c), the time limb and Division D carried."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "The three branches and 'at any time in the year or a previous year' carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-4-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Computation/assumption rule carried as definition by convention."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Paragraph (a)'s single-source assumption and deduction limits are carried; paragraph (b) is named in the statement."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Both limbs of the assumption carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-8-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Permission: 'there may be deducted'."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Taxpayer with office or employment income."
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement's marked gap names the unencoded list as paragraphs (b) to (s), but s. 8(1) runs to paragraph (t) (eligible tradesperson temporary relocation deduction). The gap description omits (t). Minor: the encoded chapeau is right; the description of what is not encoded is short by one paragraph.",
+    "anchor": "(t)if the taxpayer is an eligible tradesperson for the year",
+    "anchorSource": "s8(1).en.txt",
+    "recordQuote": "the listed amounts (paragraphs (b) to (s)) are not"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Both chapeau limbs ('wholly applicable' / 'such part ... as may reasonably be regarded as applicable') carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words in the chapeau."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-9-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition of business/property income."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "subjectTo 'this Part', unencoded target, words present in s. 9(1)."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('Sous réserve des autres dispositions de la présente partie')"
+  },
+  "ITA-9-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition of loss."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful, including 'with such modifications as the circumstances require'."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "subjectTo s. 31, unencoded, words present."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree (French omits 'if any'; no difference in effect)"
+  },
+  "ITA-18-1A": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Prohibition: 'no deduction shall be made in respect of'."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Taxpayer computing business or property income."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful: no deduction except to the extent made or incurred to gain or produce income."
+   },
+   "conditions": {
+    "verdict": "contestable",
+    "reason": "The condition says the income-earning extent 'remains deductible'. Paragraph (a) only lifts its own prohibition for that extent ('except to the extent that'); it does not itself make the amount deductible, and other paragraphs of s. 18(1) (for example (b) and (h), encoded in this slice) can still deny it. Recording the carve-out as 'outside the prohibition' would match the text; 'remains deductible' states a permission the paragraph does not grant.",
+    "anchor": "an outlay or expense except to the extent that it was made or incurred by the taxpayer for the purpose of gaining or producing income",
+    "anchorSource": "s18(1)(a).en.txt",
+    "recordQuote": "remains deductible"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words in (a)."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('les dépenses, sauf dans la mesure où')"
+  },
+  "ITA-18-1B": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Prohibition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "As 18-1A."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "All listed capital items and 'except as expressly permitted by this Part' carried."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carve-out carried as the exception edge."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "exception to 'this Part', words present."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-18-1H": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Prohibition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "As 18-1A."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Travel-expense carve-out carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-20-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Permission."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Business/property taxpayer."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Chapeau faithful; the marked gap says the listed amounts are not encoded, which accounts for the accounting tool's T1/N1 flags inside the unencoded paragraphs."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Both chapeau limbs carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Three notwithstanding edges from the words in s. 20(1) to the three encoded s. 18(1) rules; direction correct."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('Malgré les alinéas 18(1)a), b) et h)')"
+  },
+  "ITA-38-A": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "One half, subject to (a.1) to (a.3): faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None beyond the edge."
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "The edge itself is right (words present, target unencoded), but its note calls paragraphs (a.1) to (a.3) 'the zero-gain cases'. Only (a.1) and (a.2) set the gain to zero; (a.3) sets it to the lesser of the ordinary amount and one half of a computed excess. A reader relying on the note would misread (a.3).",
+    "anchor": "is equal to the lesser of(i)that taxable capital gain determined without reference to this paragraph",
+    "anchorSource": "s38.en.txt",
+    "recordQuote": "The zero-gain cases in paragraphs (a.1) to (a.3)"
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-104-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Deeming carried as definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Both deemings carried, with the trustee-liability saving."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "All conditions of both deemings carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Two deeming edges, one per deeming sentence (pattern 15 cleared); words present."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('substantially all' / 'dans l'ensemble, tous les biens')"
+  },
+  "ITA-117-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Rate schedule carried as definition by convention."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement carries the rate schedule in prose (rule-shape.md names ITA-117-2 as the worked example of a rate schedule inside the statement) but states only the first threshold; the three higher thresholds are referred to as 'the stated thresholds' without being stated. Number accounting flags all three. Separately, the opening limit 'For taxation years after 2024' has no basis in the enacted words of s. 117(2); it comes from the marginal note 'Rates for taxation years after 2024', which is not enacted text (error pattern 10).",
+    "anchor": "if the amount taxable is greater than $114,750, but is equal to or less than $177,882",
+    "anchorSource": "s117(2).en.txt",
+    "recordQuote": "then 20.5 percent, 26 percent, 29 percent and 33 percent on the successive slices above the stated thresholds"
+   },
+   "conditions": {
+    "verdict": "contestable",
+    "reason": "The condition applies 'the amount determined for the taxation year in respect of' to all thresholds, but in s. 117(2) that phrase appears only in paragraph (a); paragraphs (b) to (e) use bare dollar figures. The indexing of the others comes from outside the packet (s. 117.1 is outside the closure). The reading may be right in effect, but it is not supported by the packet text.",
+    "anchor": "the amount taxable is equal to or less than the amount determined for the taxation year in respect of $57,375",
+    "anchorSource": "s117(2).en.txt",
+    "recordQuote": "the amounts are those determined for the taxation year in respect of the stated thresholds"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words in s. 117(2)."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [
+    {
+     "what": "Indexing of the s. 117(2) thresholds",
+     "where": "s. 117.1 (outside the closure)",
+     "limits": [
+      "statement",
+      "conditions"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [
+    {
+     "field": "statement",
+     "note": "The 'after 2024' limit reads as application or marginal-note knowledge. Text-only reading: s. 117(2) as consolidated states no year limit."
+    }
+   ],
+   "bilingual": "versions agree (French (a) 'la somme déterminée pour l'année par rapport à 57 375 $', (b)-(e) bare amounts, same as the English)"
+  },
+  "ITA-152-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Duty on the Minister."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Minister'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful summary of the chapeau and (a)/(b)."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "'with all due dispatch' carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('avec diligence')"
+  },
+  "ITA-153-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Withholding and remittance duty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "The payer of a listed amount."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Operative tail faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Prescribed amount, prescribed time and prescribed-person remittance route carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words in the operative tail."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions diverge in wording: English 'on account of the payee’s tax', French 'au titre de l’impôt du bénéficiaire ou du dépositaire'. The rule follows the English, which is the narrower common meaning; no escalation."
+  },
+  "ITA-163-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Penalty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "A repeat non-reporter."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "All three cumulative conditions (a)-(c) carried; the amount rule (1.1) named as unencoded."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried, including 'equal to or greater than $500'."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None in (1)."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-163-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Penalty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "A person who makes or takes part in a false statement or omission."
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement says the 50 percent runs over 'the total of the amounts computed under paragraphs (2)(a) to (g)'. The total in s. 163(2) runs over paragraphs (a) to (i) ((b) repealed): paragraph (h) (the s. 125.6(2) or (2.1) deemed amounts) and paragraph (i) (the s. 125.7 overpayments) are part of the total and are dropped. Also, 'return' carries the subsection's extended meaning ('a return, form, certificate, statement or answer (in this section referred to as a “return”)'), which the statement does not signal.",
+    "anchor": "(i)the amount, if any, by which(i)the amount that would be deemed by any of subsections 125.7(2) to (2.2) to have been an overpayment",
+    "anchorSource": "s163(2).en.txt",
+    "recordQuote": "50 percent of the total of the amounts computed under paragraphs (2)(a) to (g)"
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "Same range error in the measure condition: '(a) to (g)' should be (a) to (i).",
+    "anchor": "(h)the amount, if any, by which(i)the amount that would be deemed by subsection 125.6(2) or (2.1)",
+    "anchorSource": "s163(2).en.txt",
+    "recordQuote": "50 percent of the paragraph (2)(a) to (g) total"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words in the chapeau; the 'deemed' occurrences the accounting tool flags are inside the measure paragraphs, which compute amounts and do not deem anything for this rule."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('sans être inférieure à 100 $, à 50 % du total des montants suivants')"
+  },
+  "ITA-230-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Record-keeping duty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Both classes of person carried."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Place and form limbs carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-231-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Power."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'an authorized person'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Paragraphs (a)-(e) summarised; the dwelling-house limit pointed to ITA-231-1C."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "'at all reasonable times' and the purpose limb carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words in the chapeau."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "Is the purpose limb 'for any purpose related to the administration or enforcement of this Act' (English) the same as 'pour l'application et l'exécution de la présente loi' (French)?",
+     "readingA": "Broader English reading, as encoded: any purpose related to administration or enforcement. Basis: 'for any purpose related to the administration or enforcement of this Act'.",
+     "readingB": "Narrower shared meaning from the French: for the administration and enforcement of the Act. Basis: 'pour l’application et l’exécution de la présente loi'.",
+     "turnsOn": "Whether an inspection for a purpose only related to administration (not itself administration) falls within the power. The rule's condition follows the English. Settling it needs case law outside the packet."
+    }
+   ],
+   "guidanceNotes": [],
+   "bilingual": "versions diverge in wording on the purpose limb; escalated (see escalations)"
+  },
+  "ITA-231-1C": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Limit on entry into a dwelling-house, carried as a prohibition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'an authorized person'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "exception edge to the parent power 231.1(1); words present in the provision."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-241-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Prohibition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Official or other representative of a government entity."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "All three branches and 'knowingly' carried."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "'knowingly' in each branch carried."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "The edge reads 'Except as authorized by this section' as pointing at s. 241(3). But s. 241(3) does not authorize anything; it disapplies subsections (1) and (2) for listed proceedings ('do not apply in respect of'). The authorizations the words point to are other subsections of s. 241, none of them encoded. The (3) carve-out is already carried by ITA-241-3's own exception edge, so this edge doubles that link and names an 'authorization' that is not one. The note's honest statement that other subsections are outside the slice does not cure the target choice.",
+    "anchor": "Subsections 241(1) and 241(2) do not apply in respect of",
+    "anchorSource": "s241(3).en.txt",
+    "recordQuote": "Subsection (3) is the encoded instance"
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('Sauf autorisation prévue au présent article'); the defined term differs in label ('taxpayer information' / 'renseignement confidentiel'), definitions in s. 241(10) not compared"
+  },
+  "ITA-241-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "A 'may not happen' prohibition (compellability bar)."
+   },
+   "actor": {
+    "verdict": "contestable",
+    "reason": "The actor field is 'who bears the norm', but the official bears nothing here. The subsection protects the official from being compelled ('shall be required'); the restriction falls on whoever would compel evidence in legal proceedings. The official is the protected person, not the norm-bearer.",
+    "anchor": "no official or other representative of a government entity shall be required",
+    "anchorSource": "s241(2).en.txt",
+    "recordQuote": "an official or other representative of a government entity"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "notwithstanding 'any other Act of Parliament or other law', unencoded."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-241-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Exemption (rule-shape.md's worked example)."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Both branches carried."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried in full, including the provincial-tax limb."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Two exception edges to 241(1) and 241(2); words present; direction correct."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-245-1TB": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "Paragraph (c) is summarised as 'a change to an amount that could later produce such an effect'. The text says 'a reduction, increase or preservation of an amount'. Preservation is the absence of a change, so the summary narrows the definition: keeping an amount (for example an attribute) intact for later use is a tax benefit under (c) but not a 'change'. The French agrees with the English ('réduction, augmentation ou préservation d’un montant'). The summary also drops the conjunctive two-limb test in (c)(i) and (ii).",
+    "anchor": "a reduction, increase or preservation of an amount that could at a subsequent time",
+    "anchorSource": "s245.en.txt",
+    "recordQuote": "or a change to an amount that could later produce such an effect"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None recorded; the definition has no conditions beyond its own terms."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree; the French confirms 'préservation'"
+  },
+  "ITA-245-1TR": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verbatim."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "not compared beyond the term (French 'opération')"
+  },
+  "ITA-245-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Duty (operative GAAR direction)."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "The person determining tax consequences. s. 245(7) (in the packet) ties this to assessments."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful; the gate is pointed to ITA-245-4."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Avoidance transaction and the (4) gate carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words in (2); the edge sits on (4), correctly (pattern of mis-siting cleared)."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [
+    {
+     "field": "actor",
+     "note": "'(in practice, the Minister and the courts)' rests on practice knowledge for 'the courts'. Text-only reading: s. 245(7) says consequences are determined only through a notice of assessment, reassessment, additional assessment or determination."
+    }
+   ],
+   "bilingual": "versions agree (French 'attributs fiscaux' for 'tax consequences')"
+  },
+  "ITA-245-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition of avoidance transaction."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Both branches and the main-purpose exception carried."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Main-purpose exception carried with 'undertaking or arranging'."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "ITA-245-4": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Application gate carried as definition, the convention rule-shape.md prescribes (pattern 13 cleared)."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Full gate carried."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "subjectTo edge on the gate provision, pointing at 245(2); words present."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [
+    {
+     "what": "Subsections 245(4.1) and (4.2) (economic substance), which the text makes 'an important consideration' in applying paragraphs (4)(a) and (4)(b)",
+     "where": "s. 245(4.1), (4.2), inside the section but not encoded; the rule does not name them",
+     "limits": [
+      "statement",
+      "conditions"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions diverge in terms: English (4)(a) 'misuse' and (4)(b) 'abuse', French 'un abus' in both paragraphs. The encoded disjunction holds under either reading, so nothing in this rule turns on it. Recorded, not escalated."
+  },
+  "ITA-248-TP": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verbatim."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('Sont comprises parmi les contribuables toutes les personnes, même si elles ne sont pas tenues de payer l’impôt')"
+  },
+  "ITA-248-TCG": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition by cross-reference."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The statement glosses s. 38 as 'one half of the capital gain, subject to the zero-gain cases'. The s. 38(a) carve-outs are (a.1) to (a.3), and (a.3) is not a zero-gain case: it caps the gain at the lesser of the ordinary amount and one half of a computed excess. Same error as the ITA-38-A edge note.",
+    "anchor": "is equal to the lesser of(i)that taxable capital gain determined without reference to this paragraph",
+    "anchorSource": "s38.en.txt",
+    "recordQuote": "subject to the zero-gain cases"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Cross-reference carried in the statement, as the convention requires."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged; prose amounts are judged under statement and conditions."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('S’entend au sens de l’article 38')"
+  }
+ },
+ "disagreements": [
+  {
+   "rule": "ITA-163-2",
+   "field": "statement",
+   "thisRun": "wrong",
+   "prior": "right (F6 second reading, after fix cycle, 20 of 20)",
+   "basis": "paragraphs (h) and (i) of s. 163(2) belong to the total; the rule says (a) to (g)"
+  },
+  {
+   "rule": "ITA-163-2",
+   "field": "conditions",
+   "thisRun": "wrong",
+   "prior": "right (F6 second reading, after fix cycle)",
+   "basis": "same range error"
+  }
+ ],
+ "notChecked": [
+  "French version: partly. A bilingual pass was run on every rule's provision, but on the operative phrases only. The s. 241(10) definitions of 'taxpayer information' / 'renseignement confidentiel' and the full French text of the unencoded paragraphs of ss. 8(1), 20(1), 153(1) and 163(2) were not compared.",
+  "case law: outside the packet by design; one escalation (s. 231.1(1) purpose limb) needs it.",
+  "guidance divergence: no CRA guidance consulted; two guidance notes record where a field leans on practice knowledge (ITA-117-2 year limit, ITA-245-2 actor).",
+  "provisions outside the closure: ss. 117.1 (indexing), 31, 245(4.1)/(4.2) as encoded rules, the s. 241 authorizing subsections, s. 163(1.1); and the unencoded paragraphs of ss. 8(1) and 20(1), judged only for the chapeau-only gap marking.",
+  "versions after the pinned date: not checked.",
+  "Fields amounts, formula and defLinks: not judged for any rule (93 field slots). The pilot record shape has no such fields; recorded as notApplicable, not ok.",
+  "Golden fact patterns (Layer 2): the block has none (no rule goldens, no typed formulas, no boundary suite), so no golden cross-check was possible.",
+  "Statement hash stmt-32704352: taken from the brief; no generator in the repo computes it, so it was not verified."
+ ]
+}

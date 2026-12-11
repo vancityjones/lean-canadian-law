@@ -1,0 +1,265 @@
+{
+ "about": "Block data for tools/accounting.py, hand-written from the statute (Income Tax Act ss. 118 to 118.95, the ita-non-refundable-credits block). For each formula variable: the quantity and the person the variable carries. The deemed-input check (D3) uses this map plus deeming definitions it discovers in the source text itself. Like the golden cases, this file is written from the source by hand; it is part of the block's packet, not of the tool.",
+ "variables": {
+  "ageInc": {
+   "person": "individual",
+   "quantity": "income for the year for the age amount, net of s. 79 gains and para. 20(1)(ww)"
+  },
+  "amtTax": {
+   "person": "individual",
+   "quantity": "amount taxable for the year, for the gift credit's top band"
+  },
+  "ap": {
+   "person": "individual",
+   "quantity": "the appropriate percentage for the year"
+  },
+  "apRatio": {
+   "person": "individual",
+   "quantity": "the ratio of the current to the preceding year's appropriate percentage"
+  },
+  "appliedPortion": {
+   "person": "donee",
+   "quantity": "portion of the value applied to the property under s. 118.1(17)"
+  },
+  "attCare": {
+   "person": "individual",
+   "quantity": "attendant care amount paid in the year"
+  },
+  "bkTotal": {
+   "person": "individual",
+   "quantity": "total deductible over the year's taxation years in the calendar year of bankruptcy"
+  },
+  "bpa": {
+   "person": "individual",
+   "quantity": "basic personal amount for the year"
+  },
+  "careAmt": {
+   "person": "individual",
+   "quantity": "care or supervision amount for the disability supplement under 18"
+  },
+  "carryUsed": {
+   "person": "individual",
+   "quantity": "amount deducted under s. 118.61(2) for the year"
+  },
+  "charGifts": {
+   "person": "individual",
+   "quantity": "total of charitable gifts for the year"
+  },
+  "considRecvd": {
+   "person": "donee",
+   "quantity": "fair market value of the consideration received for the disposition"
+  },
+  "cpiFactor": {
+   "person": "Minister",
+   "quantity": "indexation factor (A/B) - 1, prescribed and rounded"
+  },
+  "credTotal": {
+   "person": "individual",
+   "quantity": "total of the credits deducted for the year for the top-up tax credit"
+  },
+  "ctcDeemed": {
+   "person": "individual",
+   "quantity": "amount deemed paid under s. 122.91(1) in respect of the year"
+  },
+  "culGifts": {
+   "person": "individual",
+   "quantity": "total of cultural gifts for the year"
+  },
+  "depDisCred": {
+   "person": "dependant",
+   "quantity": "amount deductible under s. 118.3(1) for the dependant"
+  },
+  "depInc": {
+   "person": "dependant",
+   "quantity": "dependent person's income for the year"
+  },
+  "depMedExp": {
+   "person": "dependant",
+   "quantity": "medical expenses in respect of the dependant"
+  },
+  "depMedInc": {
+   "person": "dependant",
+   "quantity": "dependant's income for the year, for the 3 percent limit"
+  },
+  "depTax": {
+   "person": "dependant",
+   "quantity": "tax payable by the dependant before the Division E deductions"
+  },
+  "donCredit": {
+   "person": "individual",
+   "quantity": "amount deducted for the year for gifts"
+  },
+  "ecoGifts": {
+   "person": "individual",
+   "quantity": "total of ecological gifts for the year"
+  },
+  "empInc": {
+   "person": "individual",
+   "quantity": "income for the year from an office or employment"
+  },
+  "examFees": {
+   "person": "individual",
+   "quantity": "fees paid for an examination"
+  },
+  "fmvEarlier": {
+   "person": "donee",
+   "quantity": "fair market value of the security at the particular time"
+  },
+  "fmvLater": {
+   "person": "donee",
+   "quantity": "fair market value of the security at the subsequent time"
+  },
+  "fmvOrig": {
+   "person": "donee",
+   "quantity": "fair market value of the original property"
+  },
+  "fmvOther": {
+   "person": "donee",
+   "quantity": "fair market value of the gift otherwise determined"
+  },
+  "fmvPart": {
+   "person": "donee",
+   "quantity": "fair market value of the particular property transferred back"
+  },
+  "fullAmt": {
+   "person": "individual",
+   "quantity": "amount deductible had the individual been resident throughout the year"
+  },
+  "giftExclE": {
+   "person": "individual",
+   "quantity": "total over the gifts of the amounts excluded under the gift definition (E)"
+  },
+  "giftGainB": {
+   "person": "individual",
+   "quantity": "total of the gains under the gift definition (B)"
+  },
+  "giftGainC": {
+   "person": "individual",
+   "quantity": "total of the gains under the gift definition (C)"
+  },
+  "giftRecapD": {
+   "person": "individual",
+   "quantity": "total of the recapture amounts under the gift definition (D)"
+  },
+  "inc": {
+   "person": "individual",
+   "quantity": "income for the year"
+  },
+  "landReduction": {
+   "person": "donee",
+   "quantity": "reduction in the fair market value of land by the gift"
+  },
+  "loanInt": {
+   "person": "individual",
+   "quantity": "interest paid on a student loan"
+  },
+  "loanbackTotal": {
+   "person": "donee",
+   "quantity": "consideration given by the donee to acquire the security held"
+  },
+  "medDep": {
+   "person": "individual",
+   "quantity": "total of medical expenses in respect of dependants net of their limits"
+  },
+  "medExp": {
+   "person": "individual",
+   "quantity": "medical expenses of the individual"
+  },
+  "movingExp": {
+   "person": "individual",
+   "quantity": "moving expenses amount for a medical-expense purpose"
+  },
+  "noBkAmt": {
+   "person": "individual",
+   "quantity": "amount deductible had the individual not become bankrupt"
+  },
+  "nqsFmv": {
+   "person": "donee",
+   "quantity": "fair market value of the non-qualifying security acquired by the donee"
+  },
+  "optConsOpt": {
+   "person": "individual",
+   "quantity": "consideration received for the option"
+  },
+  "optConsProp": {
+   "person": "individual",
+   "quantity": "consideration received for the property"
+  },
+  "optFmv": {
+   "person": "individual",
+   "quantity": "fair market value of the property at the particular time"
+  },
+  "optPaid": {
+   "person": "donee",
+   "quantity": "consideration paid by the donee for the option"
+  },
+  "optProceeds": {
+   "person": "individual",
+   "quantity": "proceeds of disposition under paragraph (a)"
+  },
+  "partAmt": {
+   "person": "individual",
+   "quantity": "part of the deduction reasonably applicable to the resident period"
+  },
+  "priorAmt": {
+   "person": "Minister",
+   "quantity": "amount used for the preceding taxation year"
+  },
+  "renoExp": {
+   "person": "individual",
+   "quantity": "qualifying home renovation expenditures"
+  },
+  "sepClaimed": {
+   "person": "taxpayer",
+   "quantity": "total of the deductions claimed in all the returns"
+  },
+  "sepLimit": {
+   "person": "taxpayer",
+   "quantity": "total deductible if no separate returns were filed"
+  },
+  "spouseInc": {
+   "person": "spouse",
+   "quantity": "income for the year of the spouse or common-law partner"
+  },
+  "subExp": {
+   "person": "individual",
+   "quantity": "qualifying digital news subscription amounts paid"
+  },
+  "taxLimit": {
+   "person": "individual",
+   "quantity": "tax payable under Part I before the Division credits"
+  },
+  "totGifts": {
+   "person": "individual",
+   "quantity": "total gifts for the year"
+  },
+  "tuitCredB": {
+   "person": "individual",
+   "quantity": "total deducted under s. 118.5 for the year"
+  },
+  "tuitFees": {
+   "person": "individual",
+   "quantity": "fees paid for the individual's tuition in respect of the year"
+  },
+  "tuitXfer": {
+   "person": "individual",
+   "quantity": "tuition credit transferred for the year"
+  },
+  "unusedPrev": {
+   "person": "individual",
+   "quantity": "unused credits at the end of the preceding year"
+  },
+  "unusedRaw": {
+   "person": "individual",
+   "quantity": "unused credits at the end of the preceding year before rescaling"
+  },
+  "vanCost": {
+   "person": "individual",
+   "quantity": "cost of a van adapted for a wheelchair"
+  },
+  "vanM": {
+   "person": "individual",
+   "quantity": "limit amount for the van conversion"
+  }
+ }
+}

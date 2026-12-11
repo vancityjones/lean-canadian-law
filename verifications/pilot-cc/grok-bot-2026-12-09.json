@@ -1,0 +1,1533 @@
+{
+ "run": {
+  "role": "lawyer agent, independent verification run (judge only; no fixes, no drafting)",
+  "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is also not recorded (judgement-queue writerFamily: null), so whether this is a cross-family run cannot be established. Filed as second-reading, not cross-family-judge.",
+  "modelFamily": "unknown (Grok Bot)",
+  "model": "unknown",
+  "date": "2026-12-09",
+  "block": "pilot-cc",
+  "statementHash": "stmt-6334193b (as given by the brief; not verifiable from the repo)",
+  "sourceVersion": "Criminal Code as consolidated 2026-07-22 (lims point-in-time date 2026-07-18, current-date 2026-07-21), from the justicecanada/laws-lois-xml snapshot 855cdfc (2026-11-16), fetched fresh by tools/fetch-source.sh on 2026-12-09; the pilot-cc registry entry records no sourceVersion. All 32 quotes and 14 edge-word strings verify against it (tools/rules_pilot.py checks).",
+  "packetPath": "packets/provisions/ (English and French section texts, marginal notes stripped, extracted from the snapshot)",
+  "repoCommit": "fb9d8ec0328e77977354d47e3aa881a1cbbe9466",
+  "scope": "32 of 32 rules. Fields kind, actor, statement, conditions and overrides judged for every rule (160 fields) against the full official provision text, English and French operative phrases. amounts, formula and defLinks are not in the pilot record shape (96 slots notApplicable).",
+  "procedureNote": "Layer 0 clean. Layer 1: no accounting vars file for this block; run ad hoc and recorded. Layer 2: no golden fact patterns exist. Absence was read as 'not applicable', not 'unclean', and judging proceeded.",
+  "blindness": "The F6 second-reading material (results/f6-summary.json, results/f6-sample.csv) was read only after every verdict in this file was written."
+ },
+ "mechanical": {
+  "rules_pilot.py": "C-46: 32 rules, 14 override edges, rendered CriminalCode.lean | all quote, override-words and section checks pass",
+  "edges": "14 total; 5 resolved inside the block (CC-25-3 x2, CC-34-3, CC-46-3 x2); 9 marked unencoded (CC-8-1 x3, CC-8-2, CC-8-3, CC-9 x2, CC-22-1, CC-264-6)",
+  "lake build CaLaw": "Build completed successfully (Lean 4.23.0, Lake 5.0.0)",
+  "lake env lean Rules/CriminalCode.lean": "exit 0 (committed slice)",
+  "grep sorry|native_decide in CaLaw, Rules": "no matches",
+  "check_golden.py --committed-only": "GOLDEN CHECK PASSED (committed-only)",
+  "check_counts.py": "COUNTS CHECK PASSED",
+  "observation": "Re-running tools/rules_pilot.py on a fresh parse does not reproduce the committed Rules/CriminalCode.lean byte for byte. The committed sectionLabels list carries combined labels ('157 and 158', '594 to 596', '614 to 619', '636 and 637', '668 and 669', '672.65 and 672.66', '796 and 797'), which a fresh parse splits into single labels (error pattern 2, combined labels). Rules and theorems are unaffected. The working tree was restored to the committed files."
+ },
+ "accounting": {
+  "note": "tools/accounting.py run ad hoc over the pilot's 32 CC rules against C-46.xml (no vars file exists for this block; the pilot shape has no defLinks field). Recorded, not re-decided.",
+  "result": "32 rules, 1 unaccounted item: CC-380-11 [defLinks/D1] defined term 'indictment' is used in the provision text but its definition (CC-2-IND) is not linked. That is a shape artifact (no defLinks field), but the definition is in this block, so it is the one cross-link a future shape should carry.",
+  "report": "accounting.log, accounting-report.json"
+ },
+ "totals": {
+  "rulesJudged": 32,
+  "rulesTotal": 32,
+  "fieldsJudged": 160,
+  "fieldsNotApplicable": 96,
+  "ok": 155,
+  "wrong": 3,
+  "contestable": 2,
+  "missing": 0,
+  "byField": {
+   "kind": {
+    "ok": 30,
+    "contestable": 2
+   },
+   "actor": {
+    "ok": 31,
+    "wrong": 1
+   },
+   "statement": {
+    "ok": 31,
+    "wrong": 1
+   },
+   "conditions": {
+    "ok": 31,
+    "wrong": 1
+   },
+   "overrides": {
+    "ok": 32
+   },
+   "formula": {
+    "notApplicable": 32
+   },
+   "amounts": {
+    "notApplicable": 32
+   },
+   "defLinks": {
+    "notApplicable": 32
+   }
+  },
+  "distinctDefects": 3,
+  "rulesWithAtLeastOneWrongField": 3
+ },
+ "defects": [
+  {
+   "id": "D1",
+   "rules": [
+    "CC-46-2"
+   ],
+   "fields": [
+    "statement"
+   ],
+   "class": "omitted operative branch and dropped fault element (over-compressed paraphrase)",
+   "summary": "The (b)-(e) summary drops paragraph (b)'s knowledge and purpose element, which makes passing any military or scientific information to a foreign agent treason. It also omits paragraph (e), conspiring or forming and manifesting an intention to do the (b) act.",
+   "anchor": "that he knows or ought to know may be used by that state for a purpose prejudicial to the safety or defence of Canada",
+   "secondAnchor": "(e)conspires with any person to do anything mentioned in paragraph (b) or forms an intention to do anything mentioned in paragraph (b) and manifests that intention by an overt act"
+  },
+  {
+   "id": "D2",
+   "rules": [
+    "CC-46-3"
+   ],
+   "fields": [
+    "actor"
+   ],
+   "class": "actor left over from a kind fix",
+   "summary": "Re-kinded from definition to prohibition in the F6 cycle, but the actor is still 'the Act'. The norm-bearer is a Canadian citizen or a person owing allegiance to Her Majesty in right of Canada.",
+   "anchor": "a Canadian citizen or a person who owes allegiance to Her Majesty in right of Canada"
+  },
+  {
+   "id": "D3",
+   "rules": [
+    "CC-21-2"
+   ],
+   "fields": [
+    "conditions"
+   ],
+   "class": "missing main condition",
+   "summary": "The conditions omit that one of the parties, in carrying out the common purpose, commits an offence.",
+   "anchor": "and any one of them, in carrying out the common purpose, commits an offence"
+  }
+ ],
+ "contestable": [
+  {
+   "rule": "CC-8-3",
+   "field": "kind",
+   "summary": "A continuation of common-law defences ('continues in force and applies') carried as a permission. The parallel s. 8(2) continuation is carried as a definition by the scope convention, and it is arguably a saving."
+  },
+  {
+   "rule": "CC-34-3",
+   "field": "kind",
+   "summary": "A disapplication ('Subsection (1) does not apply if') carried as a prohibition. The same form is an exemption at ITA-241-3, and the exception edge already does the work."
+  }
+ ],
+ "gapCalls": [
+  {
+   "rule": "CC-22-1",
+   "what": "s. 22(2) (counsellor liable for every offence the counselled person commits that the counsellor knew or ought to have known was likely)",
+   "where": "s. 22(2), inside the slice's listed section but not encoded and not named",
+   "limits": [
+    "CC-22-1 statement (neighbouring liability rule absent)"
+   ]
+  },
+  {
+   "rule": "CC-25-1",
+   "what": "s. 25(2) (good-faith execution of defective process or sentence)",
+   "where": "s. 25(2), not encoded or named",
+   "limits": [
+    "coverage of s. 25"
+   ]
+  },
+  {
+   "rule": "CC-46-2",
+   "what": "s. 46(4) (conspiring is an overt act of treason) and the s. 47(2) treason penalty",
+   "where": "ss. 46(4), 47(2), not encoded or named; the slice encodes the treason offence but not its punishment",
+   "limits": [
+    "CC-46-2",
+    "CC-47-1 coverage"
+   ]
+  },
+  {
+   "rule": "CC-47-1",
+   "what": "s. 47(4) (the life sentence is a minimum punishment for Part XXIII)",
+   "where": "s. 47(4), not encoded",
+   "limits": [
+    "CC-47-1"
+   ]
+  },
+  {
+   "rule": "CC-264-1",
+   "what": "s. 264(4) and (5) (aggravating factor and reasons)",
+   "where": "s. 264(4)-(5), not encoded or named",
+   "limits": [
+    "coverage of s. 264"
+   ]
+  },
+  {
+   "rule": "CC-380-1",
+   "what": "s. 380(2) (fraud affecting public market price)",
+   "where": "s. 380(2), not encoded or named",
+   "limits": [
+    "coverage of s. 380"
+   ]
+  }
+ ],
+ "escalations": [
+  {
+   "rule": "CC-2-MD",
+   "question": "Does 'mental disorder' mean the same in both versions?",
+   "readingA": "English, as encoded: 'mental disorder means a disease of the mind'.",
+   "readingB": "French: 'troubles mentaux Toute maladie mentale' ('any mental illness'), on its face a medical rather than a legal category.",
+   "turnsOn": "The scope of the term wherever the Code uses it. The rule follows the English. A shared meaning cannot be settled from the packet: it needs case law on 'disease of the mind'."
+  },
+  {
+   "rule": "CC-22-3",
+   "question": "Is 'counsel' inclusive and three-limbed in both versions?",
+   "readingA": "English, as encoded: 'counsel includes procure, solicit or incite' (inclusive, three verbs).",
+   "readingB": "French: 'conseiller s’entend d’amener et d’inciter, et conseil s’entend de l’encouragement visant à amener ou à inciter' (exhaustive 's’entend', two verbs, with no counterpart to 'solicit').",
+   "turnsOn": "Whether conduct that is only soliciting, or counselling outside the listed verbs, is 'counselling' under ss. 22 and 464. The shared meaning on its face is the narrower French. The rule records only the English."
+  },
+  {
+   "rule": "CC-47-3",
+   "question": "Does the one-witness corroboration rule cover treason as well as high treason?",
+   "readingA": "English, as encoded: 'No person shall be convicted of high treason or treason on the evidence of only one witness'.",
+   "readingB": "French: 'Nul ne peut être déclaré coupable de haute trahison sur la déposition d’un seul témoin', high treason only.",
+   "turnsOn": "Whether a treason conviction (s. 46(2)) may rest on one uncorroborated witness. The narrower common meaning on the face of the two texts is high treason only. The rule states the broader English without recording the divergence."
+  }
+ ],
+ "guidanceNotes": [],
+ "perRule": {
+  "CC-2-MD": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verbatim."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "Does 'mental disorder' mean the same in both versions?",
+     "readingA": "English, as encoded: 'mental disorder means a disease of the mind'.",
+     "readingB": "French: 'troubles mentaux Toute maladie mentale' ('any mental illness'), on its face a medical rather than a legal category.",
+     "turnsOn": "The scope of the term wherever the Code uses it. The rule follows the English. A shared meaning cannot be settled from the packet: it needs case law on 'disease of the mind'."
+    }
+   ],
+   "guidanceNotes": [],
+   "bilingual": "versions diverge in wording ('a disease of the mind' / 'Toute maladie mentale'); escalated"
+  },
+  "CC-2-MV": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful, railway-equipment exclusion carried."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Exclusion carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-2-IND": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Inclusive definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "All three limbs."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree ('Sont assimilés à un acte d’accusation')"
+  },
+  "CC-8-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Scope provision carried as definition by convention."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None beyond the edges."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Three inconsistency-limit exception edges, one per territory, words present, unencoded targets."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-8-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Continuation carried as definition by convention."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Exception edge to all federal legislation, unencoded."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-8-3": {
+   "kind": {
+    "verdict": "contestable",
+    "reason": "Section 8(3) continues common-law justifications, excuses and defences in force ('continues in force and applies'). That is the same continuation form as s. 8(2), which the pilot carries as a definition by the scope convention, yet 8(3) is carried as a permission. A permission ('something may be ... done') does not describe a provision that preserves a body of law. On rule-shape.md's own terms this is closer to a saving (no kind yet) or the scope convention than to a permission.",
+    "anchor": "continues in force and applies in respect of proceedings for an offence under this Act",
+    "anchorSource": "s8.en.txt"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Within the permission framing, the person whose act or defence the common law covers."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None beyond the edge."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Inconsistency-limit exception edge, unencoded."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-9": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Prohibition on conviction or discharge."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "A court, which is who convicts or discharges."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "All three paragraphs and the contempt saving carried."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Notwithstanding edge plus the contempt saving as an exception edge, per the saving convention."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-19": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Carried as a prohibition on relying on the excuse; the statement states the strain."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "The person who commits an offence."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-21-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Party definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Three branches carried."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree in substance (English 'abets', French 'encourage')"
+  },
+  "CC-21-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Party definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Carries the offence committed by one of them in carrying out the purpose."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "The conditions list omits a core element of the provision: that one of the parties, in carrying out the common purpose, actually commits an offence. Without it, the list states liability on common intention and foresight alone. This is the 'missing main condition' class the F6 reading fixed on CC-34-3.",
+    "anchor": "and any one of them, in carrying out the common purpose, commits an offence",
+    "anchorSource": "s21.en.txt"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-22-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Party definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Notwithstanding edge aimed at a fact, unencoded, as noted."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [
+    {
+     "what": "s. 22(2) (counsellor liable for every offence the counselled person commits that the counsellor knew or ought to have known was likely)",
+     "where": "s. 22(2), inside the slice's listed section but not encoded and not named",
+     "limits": [
+      "CC-22-1 statement (neighbouring liability rule absent)"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-22-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verbatim to the English."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "Is 'counsel' inclusive and three-limbed in both versions?",
+     "readingA": "English, as encoded: 'counsel includes procure, solicit or incite' (inclusive, three verbs).",
+     "readingB": "French: 'conseiller s’entend d’amener et d’inciter, et conseil s’entend de l’encouragement visant à amener ou à inciter' (exhaustive 's’entend', two verbs, with no counterpart to 'solicit').",
+     "turnsOn": "Whether conduct that is only soliciting, or counselling outside the listed verbs, is 'counselling' under ss. 22 and 464. The shared meaning on its face is the narrower French. The rule records only the English."
+    }
+   ],
+   "guidanceNotes": [],
+   "bilingual": "versions diverge (inclusive three-verb English / exhaustive two-verb French); escalated"
+  },
+  "CC-25-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Justification carried as permission."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "All four capacities (a)-(d) carried."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Reasonable grounds and necessary-force limits carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None in (1)."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [
+    {
+     "what": "s. 25(2) (good-faith execution of defective process or sentence)",
+     "where": "s. 25(2), not encoded or named",
+     "limits": [
+      "coverage of s. 25"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-25-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Limit on the s. 25(1) justification."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "A person acting under s. 25(1)."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Self-preservation exception carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Two subjectTo edges to the encoded 25(4) and 25(5); direction correct."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-25-4": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Justification."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Peace officer and lawful assistants."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "All five paragraphs (a)-(e) carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None in (4)."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-25-5": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Justification."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Peace officer."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Both paragraphs carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-34-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Defence carried as exemption."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Person charged."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Three cumulative conditions carried; the s. 34(2) factor list is named as not encoded."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None in (1)."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-34-3": {
+   "kind": {
+    "verdict": "contestable",
+    "reason": "Section 34(3) disapplies the s. 34(1) defence ('Subsection (1) does not apply if'). It takes a class of cases out of the defence; it does not prohibit conduct. The pilot carries the same 'does not apply' form as kind exemption at ITA-241-3. Carrying it here as a prohibition is inconsistent with that, and the exception edge already does the work.",
+    "anchor": "Subsection (1) does not apply if the force is used or threatened by another person",
+    "anchorSource": "s34.en.txt"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Person charged."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Trigger and unless-clause both carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Exception edge to 34(1), on the provision containing the words."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-46-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Offence."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'every one'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "In-Canada limit carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-46-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Offence."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'every one'."
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The summary of paragraphs (b) to (e) drops operative content. Paragraph (b)'s fault and purpose element ('that he knows or ought to know may be used by that state for a purpose prejudicial to the safety or defence of Canada') is gone, so the summary makes passing any military or scientific information to a foreign agent treason. Paragraph (e) (conspiring, or forming and manifesting an intention, to do the (b) act) is not carried: 'those things' in the summary refers back only to high treason and the force offence.",
+    "anchor": "that he knows or ought to know may be used by that state for a purpose prejudicial to the safety or defence of Canada",
+    "anchorSource": "s46.en.txt",
+    "recordQuote": "passes military or scientific information to a foreign agent without lawful authority"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "In-Canada limit carried; the paragraph elements are in the statement by the rule's own design."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [
+    {
+     "what": "s. 46(4) (conspiring is an overt act of treason) and the s. 47(2) treason penalty",
+     "where": "ss. 46(4), 47(2), not encoded or named; the slice encodes the treason offence but not its punishment",
+     "limits": [
+      "CC-46-2",
+      "CC-47-1 coverage"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree (French (b) 'alors qu’il sait ou devrait savoir que cet État peut s’en servir à des fins préjudiciables', confirming the dropped element)"
+  },
+  "CC-46-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Operative extension carried as prohibition (the F6 fix)."
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The rule is now a prohibition, but its actor is still 'the Act', the definition-kind convention. The persons who bear the norm are named in the text: a Canadian citizen or a person owing allegiance to Her Majesty in right of Canada. The kind was fixed in the F6 cycle and the actor was not.",
+    "anchor": "a Canadian citizen or a person who owes allegiance to Her Majesty in right of Canada",
+    "anchorSource": "s46.en.txt",
+    "recordQuote": "the Act"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Citizenship or allegiance carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Notwithstanding edges to 46(1) and (2); words present; direction correct."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-47-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Penalty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Sentencing court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verbatim."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [
+    {
+     "what": "s. 47(4) (the life sentence is a minimum punishment for Part XXIII)",
+     "where": "s. 47(4), not encoded",
+     "limits": [
+      "CC-47-1"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-47-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Corroboration bar."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "A court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful to the English."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Corroboration exception carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "Does the one-witness corroboration rule cover treason as well as high treason?",
+     "readingA": "English, as encoded: 'No person shall be convicted of high treason or treason on the evidence of only one witness'.",
+     "readingB": "French: 'Nul ne peut être déclaré coupable de haute trahison sur la déposition d’un seul témoin', high treason only.",
+     "turnsOn": "Whether a treason conviction (s. 46(2)) may rest on one uncorroborated witness. The narrower common meaning on the face of the two texts is high treason only. The rule states the broader English without recording the divergence."
+    }
+   ],
+   "guidanceNotes": [],
+   "bilingual": "versions diverge (English 'high treason or treason' / French 'haute trahison' only); escalated"
+  },
+  "CC-235-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Penalty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Sentencing court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verbatim."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-264-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Offence."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'everyone'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Mental element, lawful authority, conduct list and reasonable-belief test carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [
+    {
+     "what": "s. 264(4) and (5) (aggravating factor and reasons)",
+     "where": "s. 264(4)-(5), not encoded or named",
+     "limits": [
+      "coverage of s. 264"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-264-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Penalty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Sentencing court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-264-6": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Greater-certainty definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Verbatim."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "forGreaterCertainty edge to the section, unencoded."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-380-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Offence."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'every one'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful; the widening phrases ('whether or not it is a false pretence', 'whether ascertained or not') are in the quote."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [
+    {
+     "what": "s. 380(2) (fraud affecting public market price)",
+     "where": "s. 380(2), not encoded or named",
+     "limits": [
+      "coverage of s. 380"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-380-1A": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Penalty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Sentencing court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-380-1B": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Penalty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Sentencing court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-380-11": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Mandatory minimum penalty."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Sentencing court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Carried."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  },
+  "CC-718": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Purpose statement carried as definition by convention."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "'the Act'."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Faithful, objectives (a)-(f) named."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "None."
+   },
+   "formula": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "amounts": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "defLinks": {
+    "verdict": "notApplicable",
+    "reason": "The pilot record shape has no such field (docs/rule-shape.md: the pilot carries computation in prose, 'recorded here as debt'; no amounts, formula or defLinks fields). Not judged."
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "bilingual": "versions agree"
+  }
+ },
+ "disagreements": [
+  {
+   "rule": "CC-46-3",
+   "field": "actor",
+   "thisRun": "wrong",
+   "prior": "F6 second reading (sample F6-S08) fixed the kind (definition to prohibition) and did not record an actor defect",
+   "basis": "a prohibition needs a norm-bearer; s. 46(3) names it"
+  },
+  {
+   "rule": "CC-34-3",
+   "field": "kind",
+   "thisRun": "contestable",
+   "prior": "F6 sample F6-S07 accepted prohibition (it fixed conditions only)",
+   "basis": "disapplication form; ITA-241-3 carries the same form as exemption"
+  },
+  {
+   "rule": "CC-46-2",
+   "field": "statement",
+   "thisRun": "wrong",
+   "prior": "not in the F6 sample; f6-summary says statements built from partial quotes were 'judged against the full provisions'",
+   "basis": "(b)'s fault element and (e) are not carried"
+  }
+ ],
+ "notChecked": [
+  "French version: partly. A bilingual pass was run on every rule's provision, at the level of operative phrases. The French texts of s. 2 outside the three encoded definitions, and of unencoded subsections, were not compared beyond reading.",
+  "case law: outside the packet by design. The three escalations (s. 2 'mental disorder', s. 22(3) 'counsel', s. 47(3) corroboration) need it, and the s. 34(2) factor weighing and the s. 21(2) 'ought to have known' limb (constitutional reading down for murder) are case-law territory not judged.",
+  "guidance divergence: none consulted; the Code has no administrative guidance counterpart comparable to CRA guidance.",
+  "provisions outside the closure: ss. 16, 464, 730, Part XXIII, s. 161, 810-810.2 and the Corrections and Conditional Release Act s. 2(1) (penitentiary), referred to by the slice but not read beyond the cross-reference; the unencoded subsections ss. 22(2), 25(2), 34(2), 46(4), 47(2), 47(4), 235(2), 264(2) (summarised in CC-264-1), 264(4)-(5), 380(2) were read for gap calls only.",
+  "versions after the pinned date: not checked.",
+  "Fields amounts, formula and defLinks: not judged for any rule (96 field slots). The pilot record shape has no such fields; recorded as notApplicable, not ok.",
+  "Golden fact patterns (Layer 2): the block has none, so no golden cross-check was possible.",
+  "Statement hash stmt-6334193b: taken from the brief; no generator in the repo computes it, so it was not verified."
+ ]
+}

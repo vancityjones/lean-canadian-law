@@ -127,6 +127,7 @@
   "formula": null,
   "amounts": [],
   "defLinks": [
+   "CWB-D-EIND",
    "CWB-D-IIND",
    "CWB-D-COHAB"
   ]
@@ -260,7 +261,42 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [
+   "CWB-D-QSTUD-1186"
+  ]
+ },
+ {
+  "id": "CWB-D-QSTUD-1186",
+  "provision": "118.6(1)",
+  "section": "118.6",
+  "kind": "definition",
+  "actor": "an individual, for a month in a taxation year",
+  "statement": "A qualifying student for a month in a taxation year is an individual who, in the month, is enrolled in a qualifying educational program as a full-time student at a designated educational institution, or is not described in subparagraph (i) and is enrolled at a designated educational institution in a specified educational program that provides that each student in the program spend not less than 12 hours in the month on courses in the program; who, if requested by the Minister, proves the enrolment by filing with the Minister a certificate in prescribed form issued by the designated educational institution and containing prescribed information; who, in the case of enrolment in a program (other than a program at the post-secondary school level) at an institution described in subparagraph (a)(i) of the definition designated educational institution, or in a program at an institution described in subparagraph (a)(ii) of that definition, has attained the age of 16 years before the end of the year and is enrolled in the program to obtain skills for, or improve the individual's skills in, an occupation; and who, in the case of enrolment at an institution described in paragraph (c) of the definition designated educational institution, is enrolled in a program that is at the post-secondary level.",
+  "conditions": [
+   "Branch (a)(i): in the month, enrolled in a qualifying educational program as a full-time student at a designated educational institution",
+   "Branch (a)(ii): in the month, not described in subparagraph (i) and enrolled at a designated educational institution in a specified educational program that provides that each student in the program spend not less than 12 hours in the month on courses in the program",
+   "Branch (b): if requested by the Minister, proves the enrolment by filing with the Minister a certificate in prescribed form issued by the designated educational institution and containing prescribed information",
+   "Branch (c): in the cases it describes, has attained the age of 16 years before the end of the year and is enrolled in the program to obtain skills for, or improve the individual's skills in, an occupation",
+   "Branch (d): in the case it describes, is enrolled in a program that is at the post-secondary level"
+  ],
+  "overrides": [],
+  "quote": "qualifying student , for a month in a taxation year, means an individual who, (a) in the month, (i) is enrolled in a qualifying educational program as a full-time student at a designated educational institution, or",
+  "formula": null,
+  "amounts": [
+   [
+    "specified educational program monthly hours threshold",
+    12,
+    1
+   ],
+   [
+    "age threshold in paragraph (c)",
+    16,
+    1
+   ]
+  ],
+  "defLinks": [
+   "CWB-D-DEI-1186"
+  ]
  },
  {
   "id": "CWB-D-CHILD-252",

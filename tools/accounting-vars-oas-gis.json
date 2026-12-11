@@ -1,0 +1,73 @@
+{
+  "about": "Block data for tools/accounting.py, hand-written from the Old Age Security Act (O-9), Part II (ss. 10-18.2) and s. 2 income definition. For each formula variable in the oas-gis block: the quantity and the person the variable carries.",
+  "variables": {
+    "bRounded": {
+      "person": "individual",
+      "quantity": "full monthly pension multiplied by special qualifying factor, rounded up to multiple of $4"
+    },
+    "baseSupp": {
+      "person": "individual",
+      "quantity": "monthly supplement otherwise payable"
+    },
+    "combined": {
+      "person": "individual",
+      "quantity": "combined reduced employment income and positive reduced self-employment earnings"
+    },
+    "empInc": {
+      "person": "individual",
+      "quantity": "income from office or employment for the year"
+    },
+    "fullPension": {
+      "person": "individual",
+      "quantity": "amount of the full monthly pension"
+    },
+    "inc": {
+      "person": "individual",
+      "quantity": "income for the base calendar year"
+    },
+    "incSpouse": {
+      "person": "spouse",
+      "quantity": "income for the base calendar year"
+    },
+    "maxSupp": {
+      "person": "individual",
+      "quantity": "maximum monthly supplement that might otherwise be paid"
+    },
+    "mbiRounded": {
+      "person": "individual",
+      "quantity": "monthly base income rounded down to a multiple of $2"
+    },
+    "otherPension": {
+      "person": "spouse",
+      "quantity": "monthly pension payable to the other pensioner"
+    },
+    "otherSupp": {
+      "person": "spouse",
+      "quantity": "monthly supplement payable to the other pensioner"
+    },
+    "pension": {
+      "person": "individual",
+      "quantity": "pensioner's monthly pension"
+    },
+    "sec121": {
+      "person": "individual",
+      "quantity": "total amounts deductible under ITA s. 121"
+    },
+    "sqf": {
+      "person": "individual",
+      "quantity": "pensioner's special qualifying factor for the month"
+    },
+    "suppIfSingle": {
+      "person": "individual",
+      "quantity": "monthly supplement payable if the other spouse or common-law partner were not a pensioner"
+    },
+    "taxOtherwise": {
+      "person": "individual",
+      "quantity": "tax for the year otherwise payable under ITA Part I (s. 126(7))"
+    },
+    "topupA": {
+      "person": "individual",
+      "quantity": "amount otherwise determined for A in s. 12.1(1) or (2)"
+    }
+  }
+}

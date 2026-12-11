@@ -1,0 +1,213 @@
+{
+ "rules": 60,
+ "terms": {
+  "approved": [
+   "ITA-37-7-APPR"
+  ],
+  "contract payment": [
+   "ITA-127-9-CP"
+  ],
+  "eligible canadian public corporation": [
+   "ITA-127-9-ECPC"
+  ],
+  "excluded corporation": [
+   "ITA-127.1-2-EC"
+  ],
+  "government assistance": [
+   "ITA-127-9-GA"
+  ],
+  "investment tax credit": [
+   "ITA-127-9-ITC-A1"
+  ],
+  "nongovernment assistance": [
+   "ITA-127-9-NGA"
+  ],
+  "qualified expenditure": [
+   "ITA-127-9-QE"
+  ],
+  "qualifying corporation": [
+   "ITA-127.1-2-QC"
+  ],
+  "qualifying income limit": [
+   "ITA-127.1-2-QIL"
+  ],
+  "refundable investment tax credit": [
+   "ITA-127.1-2-RITC"
+  ],
+  "sr&ed qualified expenditure pool": [
+   "ITA-127-9-POOL"
+  ],
+  "superallowance benefit amount": [
+   "ITA-127-9-SAB"
+  ],
+  "taxable supplier": [
+   "ITA-127-9-TS"
+  ]
+ },
+ "flags": [
+  {
+   "rule": "ITA-37-1",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ...or any preceding taxation year, and (h) if the taxpayer was subject to a loss restriction event before the end of the year, the amount deter..."
+  },
+  {
+   "rule": "ITA-37-6-1",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ...e\") before the end of a taxation year of the taxpayer, last subject to a loss restriction event, the amount determined for the purposes of p..."
+  },
+  {
+   "rule": "ITA-37-9",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ...axpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed, because of the employee's presence ..."
+  },
+  {
+   "rule": "ITA-127-9-ITC",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ...ears immediately preceding the year, (j) if the taxpayer is subject to a loss restriction event at any time before the end of the year, the ..."
+  },
+  {
+   "rule": "ITA-127-9-ITC",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ...9.1) in respect of the taxpayer, and (k) if the taxpayer is subject to a loss restriction event at any time after the end of the year, the a..."
+  },
+  {
+   "rule": "ITA-127-9-ITC",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...eequipment or second term shareduseequipment, respectively, is deemed to have been incurred by the taxpayer in that first taxation year, exc..."
+  },
+  {
+   "rule": "ITA-127-9-ITC-A1",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ...ears immediately preceding the year, (j) if the taxpayer is subject to a loss restriction event at any time before the end of the year, the ..."
+  },
+  {
+   "rule": "ITA-127-9-ITC-A1",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ...9.1) in respect of the taxpayer, and (k) if the taxpayer is subject to a loss restriction event at any time after the end of the year, the a..."
+  },
+  {
+   "rule": "ITA-127-9-ITC-A1",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...eequipment or second term shareduseequipment, respectively, is deemed to have been incurred by the taxpayer in that first taxation year, exc..."
+  },
+  {
+   "rule": "ITA-127-9-ITC-A1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'contract payment' is used in the provision text but its definition (ITA-127-9-CP) is not linked",
+   "target": "ITA-127-9-CP"
+  },
+  {
+   "rule": "ITA-127-9-ITC-A1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'government assistance' is used in the provision text but its definition (ITA-127-9-GA) is not linked",
+   "target": "ITA-127-9-GA"
+  },
+  {
+   "rule": "ITA-127-9-ITC-A1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'nongovernment assistance' is used in the provision text but its definition (ITA-127-9-NGA) is not linked",
+   "target": "ITA-127-9-NGA"
+  },
+  {
+   "rule": "ITA-127-5",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'investment tax credit' is used in the provision text but its definition (ITA-127-9-ITC-A1) is not linked",
+   "target": "ITA-127-9-ITC-A1"
+  },
+  {
+   "rule": "ITA-127-5",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'qualified expenditure' is used in the provision text but its definition (ITA-127-9-QE) is not linked",
+   "target": "ITA-127-9-QE"
+  },
+  {
+   "rule": "ITA-127-6",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'investment tax credit' is used in the provision text but its definition (ITA-127-9-ITC-A1) is not linked",
+   "target": "ITA-127-9-ITC-A1"
+  },
+  {
+   "rule": "ITA-127-7",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ciary under a trust that is a graduated rate estate or that is deemed to be in existence by section 143, an amount is determined in respect ..."
+  },
+  {
+   "rule": "ITA-127-10-1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'investment tax credit' is used in the provision text but its definition (ITA-127-9-ITC-A1) is not linked",
+   "target": "ITA-127-9-ITC-A1"
+  },
+  {
+   "rule": "ITA-127-10-1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'qualified expenditure' is used in the provision text but its definition (ITA-127-9-QE) is not linked",
+   "target": "ITA-127-9-QE"
+  },
+  {
+   "rule": "ITA-127-27",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'investment tax credit' is used in the provision text but its definition (ITA-127-9-ITC-A1) is not linked",
+   "target": "ITA-127-9-ITC-A1"
+  },
+  {
+   "rule": "ITA-127-29",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'investment tax credit' is used in the provision text but its definition (ITA-127-9-ITC-A1) is not linked",
+   "target": "ITA-127-9-ITC-A1"
+  },
+  {
+   "rule": "ITA-127-34",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'investment tax credit' is used in the provision text but its definition (ITA-127-9-ITC-A1) is not linked",
+   "target": "ITA-127-9-ITC-A1"
+  },
+  {
+   "rule": "ITA-127.1-1",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'investment tax credit' is used in the provision text but its definition (ITA-127-9-ITC-A1) is not linked",
+   "target": "ITA-127-9-ITC-A1"
+  },
+  {
+   "rule": "ITA-127.1-2-2",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'investment tax credit' is used in the provision text but its definition (ITA-127-9-ITC-A1) is not linked",
+   "target": "ITA-127-9-ITC-A1"
+  },
+  {
+   "rule": "ITA-37-8",
+   "field": "amounts",
+   "check": "N1",
+   "evidence": "fraction 1/2 in the provision text appears in no formula, amounts, conditions, or statement of the rules encoding it (ITA-37-8)"
+  },
+  {
+   "rule": "ITA-127-9-ITC",
+   "field": "amounts",
+   "check": "N1",
+   "evidence": "fraction 1/4 in the provision text appears in no formula, amounts, conditions, or statement of the rules encoding it (ITA-127-9-ITC, ITA-127-9-ITC-A1)"
+  }
+ ],
+ "unaccounted": 25
+}

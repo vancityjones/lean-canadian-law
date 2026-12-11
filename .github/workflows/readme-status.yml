@@ -1,0 +1,46 @@
+name: README status
+
+# Regenerates the marked status sections of README.md from their
+# sources (docs/rules-blocks.json and docs/jurisdictions-status.json)
+# so the roadmap counts and the provinces table never go stale by
+# hand. Runs when either source changes on main, daily as a safety
+# net, and on demand. It touches only the marked sections.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/rules-blocks.json"
+      - "docs/jurisdictions-status.json"
+      - "tools/make_readme_status.py"
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-status
+  cancel-in-progress: false
+
+jobs:
+  readme-status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/make_readme_status.py
+      - name: Commit if the marked sections changed
+        run: |
+          if [ -n "$(git status --porcelain README.md)" ]; then
+            git config user.name "readme-status"
+            git config user.email "actions@github.com"
+            git add README.md
+            git commit -m "README status: regenerate counts and provinces table"
+            git push
+          else
+            echo "README status sections already current."
+          fi

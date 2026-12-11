@@ -1,0 +1,3429 @@
+[
+ {
+  "id": "BIA-102-1",
+  "provision": "102(1)",
+  "section": "102",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "Subject to 102(1.1), the trustee must inquire into the names and addresses of the bankrupt's creditors and, within five days after appointment, send the bankrupt, every known creditor and the Superintendent notice of the bankruptcy and of the first meeting of creditors, to be held within 21 days after the appointment at the office of the official receiver in the bankrupt's locality (or another place the official receiver authorizes). What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "Within five days after the trustee's appointment",
+   "The first meeting is held within the 21-day period following the appointment"
+  ],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "102(1.1)",
+    "targetEncoded": true,
+    "words": "Subject to subsection (1.1)",
+    "note": "The official receiver may extend the 21-day period."
+   }
+  ],
+  "quote": "it is the duty of the trustee to inquire as to the names and addresses of the creditors of a bankrupt",
+  "formula": null,
+  "amounts": [
+   [
+    "days to send notice",
+    5,
+    1
+   ],
+   [
+    "days to hold the first meeting",
+    21,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-102-1-OR",
+  "provision": "102(1)",
+  "section": "102",
+  "kind": "power",
+  "actor": "the official receiver",
+  "statement": "The official receiver may, when it deems it expedient, authorize the first meeting to be held at the office of another official receiver or at another place it fixes.",
+  "conditions": [
+   "The official receiver deems it expedient"
+  ],
+  "overrides": [],
+  "quote": "the official receiver may, when the official receiver deems it expedient, authorize the meeting to be held at the office of any other official receiver",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-102-1.1",
+  "provision": "102(1.1)",
+  "section": "102",
+  "kind": "power",
+  "actor": "the official receiver",
+  "statement": "The official receiver in the bankrupt's locality may extend the period for the first meeting by ten days, or by up to thirty days if special circumstances exist, if satisfied the extension will not be detrimental to the creditors and is in the general interests of the administration of the estate.",
+  "conditions": [
+   "Satisfied the extension is not detrimental to the creditors",
+   "Satisfied it is in the general interests of the administration",
+   "Up to thirty days only where special circumstances exist"
+  ],
+  "overrides": [],
+  "quote": "may extend the period during which the first meeting of creditors must be held",
+  "formula": null,
+  "amounts": [
+   [
+    "days, ordinary extension",
+    10,
+    1
+   ],
+   [
+    "days, extension in special circumstances",
+    30,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-102-2",
+  "provision": "102(2)",
+  "section": "102",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "With the 102(1) notice the trustee must include a list of creditors with claims of $25 or more and their amounts, with a proof of claim and a proxy in the prescribed form; no name may be inserted in the proxy before it is sent. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "The list covers creditors with claims of $25 or more"
+  ],
+  "overrides": [],
+  "quote": "a list of the creditors with claims amounting to twenty-five dollars or more and the amounts of their claims",
+  "formula": null,
+  "amounts": [
+   [
+    "claim threshold for the list, dollars",
+    25,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-102-3",
+  "provision": "102(3)",
+  "section": "102",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "In the bankruptcy of an individual, the trustee must set out in the notice information on the bankrupt's financial situation and any obligation to make s. 68 payments to the estate. Section 68 is encoded by block bia-surplus-income. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "The bankrupt is an individual"
+  ],
+  "overrides": [],
+  "quote": "information concerning the financial situation of the bankrupt and the obligation of the bankrupt, if any, to make payments required under section 68 to the estate of the bankrupt",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-102-4",
+  "provision": "102(4)",
+  "section": "102",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "The trustee must publish a notice in a local newspaper as soon as possible after the bankruptcy and at least five days before the first meeting. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "Published not later than five days before the first meeting"
+  ],
+  "overrides": [],
+  "quote": "be published in a local newspaper by the trustee",
+  "formula": null,
+  "amounts": [
+   [
+    "days before the first meeting, at least",
+    5,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-102-5",
+  "provision": "102(5)",
+  "section": "102",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "The purpose of the first meeting is to consider the bankrupt's affairs, affirm the trustee's appointment or substitute another, appoint inspectors and give the trustee directions on the administration of the estate.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The purpose of the first meeting of creditors shall be to consider the affairs of the bankrupt",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-103-1",
+  "provision": "103(1)",
+  "section": "103",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "The trustee may call a meeting of creditors at any time, and must when directed by the court, or when requested in writing by a majority of the inspectors or by 25 per cent in number of the creditors holding 25 per cent in value of the proved claims.",
+  "conditions": [
+   "Directed by the court, or",
+   "Requested in writing by a majority of the inspectors, or",
+   "Requested in writing by 25% in number of the creditors holding 25% in value of the proved claims"
+  ],
+  "overrides": [],
+  "quote": "The trustee may at any time call a meeting of creditors and he shall do so when directed by the court",
+  "formula": null,
+  "amounts": [
+   [
+    "per cent of creditors in number",
+    25,
+    1
+   ],
+   [
+    "per cent of proved claims in value",
+    25,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-103-2",
+  "provision": "103(2)",
+  "section": "103",
+  "kind": "power",
+  "actor": "a majority of the inspectors",
+  "statement": "A majority of the inspectors may convene a meeting of creditors when no trustee is available to call one, or the trustee neglected or failed to do so when the inspectors directed it.",
+  "conditions": [
+   "No trustee is available to call a meeting, or the trustee neglected or failed to call one when directed by the inspectors"
+  ],
+  "overrides": [],
+  "quote": "A meeting of the creditors may be convened by a majority of the inspectors at any time",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-104-1",
+  "provision": "104(1)",
+  "section": "104",
+  "kind": "duty",
+  "actor": "the person calling the meeting (the trustee, or the inspectors under 103(2))",
+  "statement": "Meetings other than the first are called by sending each creditor, at the address in its proof of claim, notice of the time and place with an agenda and a reasonable explanation of each item, at least five days before the meeting. The provision is in the passive; the person calling the meeting carries the duty.",
+  "conditions": [
+   "The meeting is not the first meeting",
+   "Sent not less than five days before the meeting"
+  ],
+  "overrides": [],
+  "quote": "Meetings of creditors other than the first shall be called by sending a notice of the time and place of the meeting together with an agenda",
+  "formula": null,
+  "amounts": [
+   [
+    "days before the meeting, at least",
+    5,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-104-2",
+  "provision": "104(2)",
+  "section": "104",
+  "kind": "exemption",
+  "actor": "the trustee",
+  "statement": "After the first meeting, notice of a meeting or proceeding need be given only to creditors who have proved their claims.",
+  "conditions": [
+   "After the first meeting of creditors",
+   "The creditor has not proved its claim"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "104(1)",
+    "targetEncoded": true,
+    "words": "need not be given to any creditors other than those who have proved their claims",
+    "note": "Narrows who must receive the 104(1) notice."
+   }
+  ],
+  "quote": "notice of any meeting or of any proceeding need not be given to any creditors other than those who have proved their claims",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-105-1",
+  "provision": "105(1)",
+  "section": "105",
+  "kind": "power",
+  "actor": "the official receiver or its nominee",
+  "statement": "The official receiver or its nominee chairs the first meeting and decides questions and disputes arising at it; any creditor may appeal a decision to the court.",
+  "conditions": [
+   "At the first meeting of creditors"
+  ],
+  "overrides": [],
+  "quote": "shall be the chair at the first meeting of creditors and shall decide any questions or disputes arising at the meeting",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-105-2",
+  "provision": "105(2)",
+  "section": "105",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "At meetings other than the first, the trustee is the chair unless the meeting appoints another person by resolution.",
+  "conditions": [
+   "The meeting is not the first meeting",
+   "No other person is appointed by resolution"
+  ],
+  "overrides": [],
+  "quote": "the trustee shall be the chair unless by resolution at the meeting some other person is appointed",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-105-3",
+  "provision": "105(3)",
+  "section": "105",
+  "kind": "power",
+  "actor": "the chair",
+  "statement": "The chair of a meeting of creditors has a second or casting vote in case of a tie.",
+  "conditions": [
+   "The vote is tied"
+  ],
+  "overrides": [],
+  "quote": "shall, in the case of a tie, have a second or casting vote",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-105-4",
+  "provision": "105(4)",
+  "section": "105",
+  "kind": "duty",
+  "actor": "the chair",
+  "statement": "The chair must, within a reasonable time after each meeting, have minutes prepared, signed by the chair or the chair of the next meeting and kept with the s. 26 records of the estate. Section 26 is outside the block.",
+  "conditions": [
+   "Within a reasonable time after the meeting"
+  ],
+  "overrides": [],
+  "quote": "cause minutes of the proceedings at the meeting to be prepared",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-105-5",
+  "provision": "105(5)",
+  "section": "105",
+  "kind": "saving",
+  "actor": "the Act",
+  "statement": "Proceedings and resolutions at a meeting of creditors are valid even though some creditors did not receive notice, unless the court orders otherwise.",
+  "conditions": [
+   "Some creditors had not received notice",
+   "The court has not ordered otherwise"
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "104(1)",
+    "targetEncoded": true,
+    "words": "notwithstanding that some creditors had not received notice",
+    "note": "A saving: the meeting stands despite a failure of the notice duty."
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "102(1)",
+    "targetEncoded": true,
+    "words": "notwithstanding that some creditors had not received notice",
+    "note": "Also the first meeting's notice."
+   }
+  ],
+  "quote": "are valid, notwithstanding that some creditors had not received notice",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-106-1",
+  "provision": "106(1)",
+  "section": "106",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "One creditor entitled to vote, or its representative, is a quorum for a meeting of creditors.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "One creditor entitled to vote, or the representative of such a creditor, constitutes a quorum for a meeting of creditors.",
+  "formula": null,
+  "amounts": [
+   [
+    "creditors for a quorum",
+    1,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-106-2-a",
+  "provision": "106(2)(a)",
+  "section": "106",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "If there is no quorum at the first meeting, the trustee's appointment is deemed confirmed.",
+  "conditions": [
+   "No quorum at the first meeting of creditors"
+  ],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "the trustee's appointment, as confirmed",
+    "targetEncoded": false,
+    "words": "the appointment of the trustee shall be deemed to be confirmed",
+    "note": ""
+   }
+  ],
+  "quote": "the appointment of the trustee shall be deemed to be confirmed",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-106-2-b",
+  "provision": "106(2)(b)",
+  "section": "106",
+  "kind": "duty",
+  "actor": "the chair",
+  "statement": "If there is no quorum at the first meeting, the chair must adjourn it, to a time and place the chair fixes or without fixing one.",
+  "conditions": [
+   "No quorum at the first meeting of creditors"
+  ],
+  "overrides": [],
+  "quote": "the chair shall adjourn the meeting",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-106-2.1",
+  "provision": "106(2.1)",
+  "section": "106",
+  "kind": "duty",
+  "actor": "the chair",
+  "statement": "If there is no quorum at a meeting other than the first, the chair must adjourn it to a time and place the chair fixes.",
+  "conditions": [
+   "No quorum",
+   "The meeting is not the first meeting"
+  ],
+  "overrides": [],
+  "quote": "the chair shall adjourn the meeting to such time and place as the chair fixes",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-106-3",
+  "provision": "106(3)",
+  "section": "106",
+  "kind": "power",
+  "actor": "the chair",
+  "statement": "The chair may, with the meeting's consent, adjourn it from time to time.",
+  "conditions": [
+   "The meeting consents"
+  ],
+  "overrides": [],
+  "quote": "may with the consent of the meeting adjourn the meeting from time to time",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-107",
+  "provision": "107",
+  "section": "107",
+  "kind": "power",
+  "actor": "the court",
+  "statement": "Every class of creditors may express its views separately; in a dispute, and subject to the Act, the effect given to them is in the court's discretion.",
+  "conditions": [
+   "There is a dispute"
+  ],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "the Act",
+    "targetEncoded": false,
+    "words": "subject to this Act",
+    "note": "The court's discretion yields to the rest of the Act."
+   }
+  ],
+  "quote": "be in the discretion of the court",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-108-1",
+  "provision": "108(1)",
+  "section": "108",
+  "kind": "power",
+  "actor": "the chair",
+  "statement": "The chair may admit or reject a proof of claim for voting, subject to appeal to the court.",
+  "conditions": [
+   "For the purpose of voting only"
+  ],
+  "overrides": [],
+  "quote": "has power to admit or reject a proof of claim for the purpose of voting",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-108-2",
+  "provision": "108(2)",
+  "section": "108",
+  "kind": "power",
+  "actor": "the chair",
+  "statement": "Despite anything in the Act, the chair may, for voting, accept a letter or printed matter sent by telecommunication as proof of a creditor's claim.",
+  "conditions": [
+   "For the purpose of voting only"
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "124(2)",
+    "targetEncoded": true,
+    "words": "Notwithstanding anything in this Act",
+    "note": "Overrides the prescribed form of proof in 124(2) for voting; the words reach the whole Act."
+   }
+  ],
+  "quote": "accept any letter or printed matter transmitted by any form or mode of telecommunication as proof of the claim of a creditor",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-108-3",
+  "provision": "108(3)",
+  "section": "108",
+  "kind": "duty",
+  "actor": "the chair",
+  "statement": "When in doubt whether to admit a proof, the chair must mark it objected to and let the creditor vote, the vote to be declared invalid if the objection is sustained.",
+  "conditions": [
+   "The chair is in doubt whether the proof should be admitted"
+  ],
+  "overrides": [],
+  "quote": "he shall mark the proof as objected to and allow the creditor to vote",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-109-1",
+  "provision": "109(1)",
+  "section": "109",
+  "kind": "prohibition",
+  "actor": "a person",
+  "statement": "A person may not vote as a creditor unless it has duly proved a claim provable in bankruptcy and filed the proof with the trustee before the time set for the meeting.",
+  "conditions": [
+   "The person has not duly proved a claim provable in bankruptcy, or",
+   "The proof was not filed with the trustee before the time set for the meeting"
+  ],
+  "overrides": [],
+  "quote": "A person is not entitled to vote as a creditor at any meeting of creditors unless the person has duly proved a claim provable in bankruptcy",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "BIA-121-1"
+  ]
+ },
+ {
+  "id": "BIA-109-2",
+  "provision": "109(2)",
+  "section": "109",
+  "kind": "permission",
+  "actor": "a creditor",
+  "statement": "A creditor may vote in person or by proxy.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "A creditor may vote either in person or by proxy.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-109-3",
+  "provision": "109(3)",
+  "section": "109",
+  "kind": "saving",
+  "actor": "the Act",
+  "statement": "A proxy is not invalid merely because it is a letter or printed matter sent by telecommunication.",
+  "conditions": [
+   "The proxy is a letter or printed matter sent by telecommunication"
+  ],
+  "overrides": [],
+  "quote": "A proxy is not invalid merely because it is in the form of a letter or printed matter",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-109-4",
+  "provision": "109(4)",
+  "section": "109",
+  "kind": "prohibition",
+  "actor": "a debtor",
+  "statement": "A debtor may not be appointed proxyholder at a meeting of its own creditors.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "A debtor may not be appointed a proxyholder to vote at any meeting of the debtor’s creditors.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-109-5",
+  "provision": "109(5)",
+  "section": "109",
+  "kind": "permission",
+  "actor": "a corporation",
+  "statement": "A corporation may vote by an authorized proxyholder.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "A corporation may vote by an authorized proxyholder at meetings of creditors.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-109-6",
+  "provision": "109(6)",
+  "section": "109",
+  "kind": "duty",
+  "actor": "the chair",
+  "statement": "If the chair thinks the outcome of a vote was decided by a creditor not at arm's length with the debtor at any time from one year before the date of the initial bankruptcy event to the date of the bankruptcy, the chair must redetermine the outcome without that vote; the redetermined outcome stands unless the court, on application within 10 days, includes the vote and determines another outcome. Arm's length and related persons (s. 4) are not encoded. The date of the initial bankruptcy event (s. 2) is not encoded.",
+  "conditions": [
+   "The chair is of the opinion the outcome was determined by the vote of a creditor not at arm's length with the debtor",
+   "Not at arm's length at any time from one year before the date of the initial bankruptcy event to the date of the bankruptcy",
+   "No court order on an application made within 10 days"
+  ],
+  "overrides": [],
+  "quote": "the chair shall redetermine the outcome by excluding the creditor’s vote",
+  "formula": null,
+  "amounts": [
+   [
+    "years before the initial bankruptcy event",
+    1,
+    1
+   ],
+   [
+    "days to apply to the court",
+    10,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-109-6-C",
+  "provision": "109(6)",
+  "section": "109",
+  "kind": "power",
+  "actor": "the court",
+  "statement": "On an application made within 10 days after the chair redetermined the outcome under 109(6), the court may, if it considers it appropriate, include the creditor's vote and determine another outcome.",
+  "conditions": [
+   "Application made within 10 days after the redetermination",
+   "The court considers it appropriate"
+  ],
+  "overrides": [],
+  "quote": "considers it appropriate to include the creditor’s vote and determines another outcome",
+  "formula": null,
+  "amounts": [
+   [
+    "days to apply to the court",
+    10,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-110-1",
+  "provision": "110(1)",
+  "section": "110",
+  "kind": "prohibition",
+  "actor": "a person",
+  "statement": "No one may vote on a claim acquired after the date of the bankruptcy unless the entire claim is acquired.",
+  "conditions": [
+   "The claim was acquired after the date of the bankruptcy",
+   "Only part of the claim was acquired"
+  ],
+  "overrides": [],
+  "quote": "No person is entitled to vote on a claim acquired after the date of bankruptcy in respect of a debtor unless the entire claim is acquired.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-110-2",
+  "provision": "110(2)",
+  "section": "110",
+  "kind": "exemption",
+  "actor": "a person",
+  "statement": "110(1) does not apply to persons acquiring notes, bills or other securities on which they are liable.",
+  "conditions": [
+   "The person acquired notes, bills or other securities on which it is liable"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "110(1)",
+    "targetEncoded": true,
+    "words": "Subsection (1) does not apply",
+    "note": ""
+   }
+  ],
+  "quote": "Subsection (1) does not apply to persons acquiring notes, bills or other securities on which they are liable.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-111",
+  "provision": "111",
+  "section": "111",
+  "kind": "prohibition",
+  "actor": "a creditor",
+  "statement": "A creditor may not vote on a claim on or secured by a current bill of exchange or promissory note it holds unless it treats the liability of each prior party who is not bankrupt as security, values it and deducts it from its claim for voting (not for dividend).",
+  "conditions": [
+   "The claim is on or secured by a current bill of exchange or promissory note held by the creditor",
+   "The creditor is not willing to treat prior parties' liability as security, value it and deduct it for voting"
+  ],
+  "overrides": [],
+  "quote": "A creditor shall not vote in respect of any claim on or secured by a current bill of exchange or promissory note held by him",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-112",
+  "provision": "112",
+  "section": "112",
+  "kind": "duty",
+  "actor": "a secured creditor",
+  "statement": "For voting, a secured creditor who does not surrender its security must state in its proof the particulars, date and assessed value of the security, and votes only on the balance due after deducting that value.",
+  "conditions": [
+   "The secured creditor has not surrendered its security"
+  ],
+  "overrides": [],
+  "quote": "he is entitled to vote only in respect of the balance, if any, due to him, after deducting the value of his security",
+  "formula": {
+   "excess": [
+    {
+     "var": "securedClaim"
+    },
+    {
+     "var": "assessedValue"
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-113-1",
+  "provision": "113(1)",
+  "section": "113",
+  "kind": "permission",
+  "actor": "the trustee",
+  "statement": "A trustee who is proxyholder for a creditor may vote as a creditor.",
+  "conditions": [
+   "The trustee is a proxyholder for a creditor"
+  ],
+  "overrides": [],
+  "quote": "the trustee may vote as a creditor at any meeting of creditors",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-113-2",
+  "provision": "113(2)",
+  "section": "113",
+  "kind": "prohibition",
+  "actor": "the trustee",
+  "statement": "The vote of the trustee, or of its partner, clerk or legal counsel or the counsel's clerk, as proxyholder, is not counted on a resolution affecting the trustee's remuneration or conduct.",
+  "conditions": [
+   "The resolution affects the remuneration or conduct of the trustee"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "113(1)",
+    "targetEncoded": true,
+    "words": "shall not be counted in respect of any resolution affecting the remuneration or conduct of the trustee",
+    "note": ""
+   }
+  ],
+  "quote": "shall not be counted in respect of any resolution affecting the remuneration or conduct of the trustee",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-113-3",
+  "provision": "113(3)",
+  "section": "113",
+  "kind": "prohibition",
+  "actor": "relatives, officers, directors and employees of the bankrupt",
+  "statement": "The bankrupt's listed relatives and spouse or common-law partner, and, for a corporate bankrupt, its officers, directors and employees and any wholly owned subsidiary and its officers, directors and employees, may not vote on the appointment of a trustee, nor on the appointment of inspectors except with the court's permission and on its conditions.",
+  "conditions": [
+   "The voter is a person listed in 113(3)(a), (b) or (c)",
+   "For inspectors only: no court permission"
+  ],
+  "overrides": [],
+  "quote": "persons are not entitled to vote on the appointment of a trustee",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-114-1",
+  "provision": "114(1)",
+  "section": "114",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "A minute of a meeting signed at that or the next meeting by a person describing itself as or appearing to be its chair is admitted in evidence without further proof.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "shall be admitted in evidence without further proof",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-114-2",
+  "provision": "114(2)",
+  "section": "114",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Until the contrary is proved, a meeting whose minute the chair signed is deemed duly convened and held, and its resolutions and proceedings duly passed or had.",
+  "conditions": [
+   "A minute was signed by the chair",
+   "The contrary is not proved"
+  ],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "the meeting, as duly convened and held",
+    "targetEncoded": false,
+    "words": "shall be deemed to have been duly convened and held",
+    "note": ""
+   },
+   {
+    "kind": "deeming",
+    "target": "its resolutions and proceedings, as duly passed or had",
+    "targetEncoded": false,
+    "words": "to have been duly passed or had",
+    "note": ""
+   }
+  ],
+  "quote": "shall be deemed to have been duly convened and held",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-115",
+  "provision": "115",
+  "section": "115",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Subject to the Act, questions at meetings of creditors are decided by a majority of votes, counting one vote for each dollar of each claim that is not disallowed.",
+  "conditions": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "the Act",
+    "targetEncoded": false,
+    "words": "Subject to this Act",
+    "note": "Yields to the voting limits in ss. 109 to 113."
+   }
+  ],
+  "quote": "the votes of a creditor shall be calculated by counting one vote for each dollar of every claim of the creditor that is not disallowed",
+  "formula": null,
+  "amounts": [
+   [
+    "votes per dollar of claim",
+    1,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-115.1",
+  "provision": "115.1",
+  "section": "115.1",
+  "kind": "power",
+  "actor": "the court",
+  "statement": "On an application to revoke or vary a decision that affects or could affect a vote's outcome, the court may make any appropriate order, including suspending the vote's effect pending the application or redetermining the outcome.",
+  "conditions": [
+   "An application to revoke or vary a decision that affects or could affect the outcome of a vote"
+  ],
+  "overrides": [],
+  "quote": "the court may make any order that it considers appropriate",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-116-1",
+  "provision": "116(1)",
+  "section": "116",
+  "kind": "duty",
+  "actor": "the creditors",
+  "statement": "At the first or a later meeting, the creditors must by resolution appoint up to five inspectors of the estate or agree not to appoint any.",
+  "conditions": [
+   "At the first or a subsequent meeting of creditors"
+  ],
+  "overrides": [],
+  "quote": "the creditors shall, by resolution, appoint up to five inspectors of the estate of the bankrupt or agree not to appoint any inspectors",
+  "formula": null,
+  "amounts": [
+   [
+    "inspectors, at most",
+    5,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-116-2",
+  "provision": "116(2)",
+  "section": "116",
+  "kind": "prohibition",
+  "actor": "a person",
+  "statement": "A party to a contested action or proceeding by or against the estate may not be appointed or act as inspector.",
+  "conditions": [
+   "The person is a party to a contested action or proceeding by or against the estate"
+  ],
+  "overrides": [],
+  "quote": "No person is eligible to be appointed or to act as an inspector who is a party to any contested action or proceedings by or against the estate of the bankrupt.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-116-3",
+  "provision": "116(3)",
+  "section": "116",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "The inspectors' powers may be exercised by a majority of them.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The powers of the inspectors may be exercised by a majority of them.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-116-4",
+  "provision": "116(4)",
+  "section": "116",
+  "kind": "power",
+  "actor": "the creditors or inspectors",
+  "statement": "The creditors or the inspectors may at any meeting fill a vacancy on the board of inspectors.",
+  "conditions": [
+   "There is a vacancy on the board of inspectors"
+  ],
+  "overrides": [],
+  "quote": "may fill any vacancy on the board of inspectors",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-116-5",
+  "provision": "116(5)",
+  "section": "116",
+  "kind": "power",
+  "actor": "the creditors or the court",
+  "statement": "The creditors at any meeting, or the court on application of the trustee or a creditor, may revoke an inspector's appointment and appoint another.",
+  "conditions": [
+   "For the court: on the application of the trustee or a creditor"
+  ],
+  "overrides": [],
+  "quote": "revoke the appointment of any inspector and appoint another in his stead",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-117-1",
+  "provision": "117(1)",
+  "section": "117",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "The trustee may call a meeting of inspectors when it deems it advisable, and must when a majority of the inspectors requests it in writing.",
+  "conditions": [
+   "Requested in writing by a majority of the inspectors (for the duty)"
+  ],
+  "overrides": [],
+  "quote": "he shall do so when requested in writing by a majority of the inspectors",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-117-1.1",
+  "provision": "117(1.1)",
+  "section": "117",
+  "kind": "permission",
+  "actor": "an inspector",
+  "statement": "With all other inspectors' consent, an inspector may take part in a meeting of inspectors by telephone or other means that let all participants communicate, and is deemed present.",
+  "conditions": [
+   "All the other inspectors consent",
+   "The means let all participants communicate with each other"
+  ],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "the inspector, as present at the meeting",
+    "targetEncoded": false,
+    "words": "is deemed for the purpose of this Act to be present at that meeting",
+    "note": ""
+   }
+  ],
+  "quote": "is deemed for the purpose of this Act to be present at that meeting",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-117-2",
+  "provision": "117(2)",
+  "section": "117",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "On an equal division at a meeting of inspectors, an absent inspector's opinion must be sought; a difference that remains is resolved by the trustee, unless it concerns the trustee's personal conduct or interest, in which case the creditors or the court resolve it.",
+  "conditions": [
+   "Equal division of opinion at a meeting of inspectors",
+   "Not resolved by seeking an absent inspector's opinion",
+   "The difference does not concern the trustee's personal conduct or interest (otherwise the creditors or the court resolve it)"
+  ],
+  "overrides": [],
+  "quote": "it shall be resolved by the trustee, unless it concerns his personal conduct or interest",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-118",
+  "provision": "118",
+  "section": "118",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "If the inspectors fail to exercise their powers, the trustee must call a meeting of creditors to substitute other inspectors and to take any necessary action or directions.",
+  "conditions": [
+   "The inspectors fail to exercise the powers conferred on them"
+  ],
+  "overrides": [],
+  "quote": "the trustee shall call a meeting of the creditors for the purpose of substituting other inspectors",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-119-1",
+  "provision": "119(1)",
+  "section": "119",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "Subject to the Act, the trustee must have regard, in administering and distributing the property, to directions given by resolution of the creditors at a general meeting or by the inspectors; the creditors' directions are deemed to override the inspectors' in a conflict.",
+  "conditions": [
+   "Directions given by resolution of the creditors at a general meeting or by the inspectors"
+  ],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "the Act",
+    "targetEncoded": false,
+    "words": "Subject to this Act",
+    "note": "The directions yield to the Act."
+   },
+   {
+    "kind": "deeming",
+    "target": "the creditors' directions, as overriding the inspectors'",
+    "targetEncoded": false,
+    "words": "shall in case of conflict be deemed to override any directions given by the inspectors",
+    "note": ""
+   }
+  ],
+  "quote": "shall in case of conflict be deemed to override any directions given by the inspectors",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-119-2",
+  "provision": "119(2)",
+  "section": "119",
+  "kind": "power",
+  "actor": "the court",
+  "statement": "On the instance of the trustee or any interested person, the court may review the inspectors' decisions and actions, revoke or vary them, give directions, permission or authority in their place, or refer a matter back to them.",
+  "conditions": [
+   "At the instance of the trustee or any interested person"
+  ],
+  "overrides": [],
+  "quote": "the court may revoke or vary any act or decision of the inspectors",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-120-1",
+  "provision": "120(1)",
+  "section": "120",
+  "kind": "prohibition",
+  "actor": "an inspector",
+  "statement": "An inspector may not, directly or indirectly, buy or acquire property of the estate for itself or another, except with the court's prior approval.",
+  "conditions": [
+   "No prior approval of the court"
+  ],
+  "overrides": [],
+  "quote": "No inspector is, directly or indirectly, capable of purchasing or acquiring for himself or for another any of the property of the estate",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-120-2",
+  "provision": "120(2)",
+  "section": "120",
+  "kind": "saving",
+  "actor": "the Act",
+  "statement": "No defect or irregularity in an inspector's appointment vitiates an act the inspector did in good faith.",
+  "conditions": [
+   "The act was done in good faith"
+  ],
+  "overrides": [],
+  "quote": "No defect or irregularity in the appointment of an inspector vitiates any act done by him in good faith.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-120-3",
+  "provision": "120(3)",
+  "section": "120",
+  "kind": "duty",
+  "actor": "the inspectors",
+  "statement": "The inspectors must from time to time verify the estate's bank balance, examine the trustee's accounts, inquire into the adequacy of the trustee's security and, subject to 120(4), approve the trustee's final statement of receipts and disbursements, dividend sheet and disposition of unrealized property.",
+  "conditions": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "120(4)",
+    "targetEncoded": true,
+    "words": "subject to subsection (4)",
+    "note": "Approval of the final statement waits on the 120(4) checks."
+   }
+  ],
+  "quote": "the inspectors shall from time to time verify the bank balance of the estate",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-120-4",
+  "provision": "120(4)",
+  "section": "120",
+  "kind": "duty",
+  "actor": "the inspectors",
+  "statement": "Before approving the trustee's final statement, the inspectors must be satisfied that all property is accounted for and the administration completed as far as reasonably possible, and decide whether disbursements and expenses are proper and authorized and fees and remuneration just and reasonable.",
+  "conditions": [
+   "Before approving the final statement of receipts and disbursements"
+  ],
+  "overrides": [],
+  "quote": "the inspectors shall satisfy themselves that all the property has been accounted for",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-120-5",
+  "provision": "120(5)",
+  "section": "120",
+  "kind": "permission",
+  "actor": "an inspector",
+  "statement": "Each inspector may be repaid actual and necessary travel expenses for its duties and paid the prescribed fee per meeting. What is prescribed (General Rules) is not encoded.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "may be repaid actual and necessary travel expenses incurred in relation to the performance of the inspector’s duties",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-120-6",
+  "provision": "120(6)",
+  "section": "120",
+  "kind": "permission",
+  "actor": "an inspector",
+  "statement": "An inspector authorized by the creditors or the other inspectors to perform special services may be allowed a special fee, subject to the court's approval, which may vary it.",
+  "conditions": [
+   "Duly authorized by the creditors or the other inspectors",
+   "The court approves the fee"
+  ],
+  "overrides": [],
+  "quote": "may be allowed a special fee for those services, subject to approval of the court",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-121-1",
+  "provision": "121(1)",
+  "section": "121",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Claims provable: all debts and liabilities, present or future, to which the bankrupt is subject on the day of the bankruptcy, or may become subject before discharge because of an obligation incurred before that day, are deemed claims provable.",
+  "conditions": [
+   "The debt or liability exists on the day of the bankruptcy, or",
+   "It arises before discharge from an obligation incurred before the day of the bankruptcy"
+  ],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "claims provable in bankruptcy (s. 2)",
+    "targetEncoded": false,
+    "words": "shall be deemed to be claims provable in proceedings under this Act",
+    "note": "Fills the s. 2 definition of claim provable in bankruptcy."
+   }
+  ],
+  "quote": "shall be deemed to be claims provable in proceedings under this Act",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-121-2",
+  "provision": "121(2)",
+  "section": "121",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Whether a contingent or unliquidated claim is provable, and its value, are determined under s. 135 (the trustee, under 135(1.1), with appeal under 135(4)).",
+  "conditions": [
+   "The claim is contingent or unliquidated"
+  ],
+  "overrides": [],
+  "quote": "shall be made in accordance with section 135",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "BIA-121-1"
+  ]
+ },
+ {
+  "id": "BIA-121-3",
+  "provision": "121(3)",
+  "section": "121",
+  "kind": "permission",
+  "actor": "a creditor",
+  "statement": "A creditor may prove a debt not payable at the date of the bankruptcy and receive dividends equally with other creditors, deducting only a rebate of interest at 5 per cent a year from the declaration of a dividend to the date the debt would have become payable. Not typed: the rebate runs over a span of time.",
+  "conditions": [
+   "The debt is not payable at the date of the bankruptcy"
+  ],
+  "overrides": [],
+  "quote": "deducting only thereout a rebate of interest at the rate of five per cent per annum",
+  "formula": null,
+  "amounts": [
+   [
+    "rebate of interest, per cent a year",
+    5,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-121-4",
+  "provision": "121(4)",
+  "section": "121",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "A claim for a debt or liability in s. 178(1)(b) or (c) (support and maintenance) under an order or agreement made before the date of the initial bankruptcy event, while the spouse, former spouse, former common-law partner or child lived apart from the bankrupt, is a claim provable, for periodic or lump sum amounts. Section 178 is encoded by block bia-discharge. The date of the initial bankruptcy event (s. 2) is not encoded.",
+  "conditions": [
+   "The debt or liability is one in s. 178(1)(b) or (c)",
+   "Payable under an order or agreement made before the date of the initial bankruptcy event",
+   "Made while the spouse, former spouse, former common-law partner or child was living apart from the bankrupt"
+  ],
+  "overrides": [],
+  "quote": "is a claim provable under this Act",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "BIA-121-1"
+  ]
+ },
+ {
+  "id": "BIA-122-1",
+  "provision": "122(1)",
+  "section": "122",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "If a debtor becomes bankrupt after a proposal, the proposal creditors' claims are provable for their full amount less any dividends paid under the proposal.",
+  "conditions": [
+   "The debtor becomes bankrupt after a proposal"
+  ],
+  "overrides": [],
+  "quote": "provable in the bankruptcy for the full amount of the claims less any dividends paid thereon pursuant to the proposal",
+  "formula": {
+   "sub": [
+    {
+     "var": "claimUnderProposal"
+    },
+    {
+     "var": "proposalDividendsPaid"
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": [
+   "BIA-121-1"
+  ]
+ },
+ {
+  "id": "BIA-122-2",
+  "provision": "122(2)",
+  "section": "122",
+  "kind": "permission",
+  "actor": "a creditor",
+  "statement": "If interest on a debt is provable but no rate was agreed, the creditor may prove interest at up to 5 per cent a year to the date of the bankruptcy, from when the debt was payable if evidenced in writing, otherwise from notice to the debtor of the interest claimed. Not typed: the interest runs over a span of time.",
+  "conditions": [
+   "Interest is provable but no rate was agreed"
+  ],
+  "overrides": [],
+  "quote": "the creditor may prove interest at a rate not exceeding five per cent per annum to the date of the bankruptcy",
+  "formula": null,
+  "amounts": [
+   [
+    "interest, per cent a year, at most",
+    5,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-123",
+  "provision": "123",
+  "section": "123",
+  "kind": "saving",
+  "actor": "the Act",
+  "statement": "That firms share members, or that a sole contractor is also a joint contractor, does not prevent proof on distinct contracts against the properties liable on them.",
+  "conditions": [
+   "The bankrupt was liable on distinct contracts as a member of two or more firms, or as sole contractor and member of a firm"
+  ],
+  "overrides": [],
+  "quote": "shall not prevent proof, in respect of the contracts, against the properties respectively liable on the contracts",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-124-1",
+  "provision": "124(1)",
+  "section": "124",
+  "kind": "duty",
+  "actor": "a creditor",
+  "statement": "Every creditor must prove its claim; a creditor who does not is not entitled to share in any distribution.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "Every creditor shall prove his claim, and a creditor who does not prove his claim is not entitled to share in any distribution",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-124-2",
+  "provision": "124(2)",
+  "section": "124",
+  "kind": "duty",
+  "actor": "a creditor",
+  "statement": "A claim is proved by delivering a proof of claim in the prescribed form to the trustee. What is prescribed (General Rules) is not encoded.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "A claim shall be proved by delivering to the trustee a proof of claim in the prescribed form.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-124-3",
+  "provision": "124(3)",
+  "section": "124",
+  "kind": "permission",
+  "actor": "a creditor or its authorized person",
+  "statement": "The proof may be made by the creditor or by a person it authorizes, who must then state its authority and means of knowledge.",
+  "conditions": [
+   "If made by an authorized person, it states the authority and means of knowledge"
+  ],
+  "overrides": [],
+  "quote": "The proof of claim may be made by the creditor himself or by a person authorized by him on behalf of the creditor",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-124-4",
+  "provision": "124(4)",
+  "section": "124",
+  "kind": "duty",
+  "actor": "a creditor",
+  "statement": "The proof must contain or refer to a statement of account with the particulars of the claim and any counter-claim known to the creditor, and specify the vouchers or other evidence.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The proof of claim shall contain or refer to a statement of account showing the particulars of the claim",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-125",
+  "provision": "125",
+  "section": "125",
+  "kind": "power",
+  "actor": "the court",
+  "statement": "If a creditor or other person files a proof of claim with a wilfully false statement or wilful misrepresentation, the court may, besides any other penalty in the Act, disallow the claim in whole or in part.",
+  "conditions": [
+   "The proof contains a wilfully false statement or wilful misrepresentation"
+  ],
+  "overrides": [],
+  "quote": "the court may, in addition to any other penalty provided in this Act, disallow the claim in whole or in part",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-126-1",
+  "provision": "126(1)",
+  "section": "126",
+  "kind": "permission",
+  "actor": "a creditor",
+  "statement": "A creditor who has filed a proof of claim may see and examine the other creditors' proofs.",
+  "conditions": [
+   "The creditor has filed a proof of claim"
+  ],
+  "overrides": [],
+  "quote": "Every creditor who has filed a proof of claim is entitled to see and examine the proofs of other creditors.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-126-2",
+  "provision": "126(2)",
+  "section": "126",
+  "kind": "permission",
+  "actor": "the bankrupt, a labour ministry, a union or a court-appointed representative",
+  "statement": "Wage claims of the bankrupt's workers and other employees may be proved in one proof, with a schedule of names, addresses and amounts, by the bankrupt or someone for it, a federal or provincial labour ministry representative, a union representative or a court-appointed representative; a worker may still file a separate proof.",
+  "conditions": [
+   "A schedule of names, addresses and amounts is attached"
+  ],
+  "overrides": [],
+  "quote": "may be made in one proof by the bankrupt",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-127-1",
+  "provision": "127(1)",
+  "section": "127",
+  "kind": "permission",
+  "actor": "a secured creditor",
+  "statement": "A secured creditor who realizes its security may prove the balance due after deducting the net amount realized. Typed: excess(securedClaim, netRealized); a balance due cannot be negative.",
+  "conditions": [
+   "The secured creditor realizes its security"
+  ],
+  "overrides": [],
+  "quote": "he may prove the balance due to him after deducting the net amount realized",
+  "formula": {
+   "excess": [
+    {
+     "var": "securedClaim"
+    },
+    {
+     "var": "netRealized"
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-127-2",
+  "provision": "127(2)",
+  "section": "127",
+  "kind": "permission",
+  "actor": "a secured creditor",
+  "statement": "A secured creditor who surrenders its security to the trustee for the general benefit of creditors may prove its whole claim.",
+  "conditions": [
+   "The security is surrendered to the trustee for the general benefit of the creditors"
+  ],
+  "overrides": [],
+  "quote": "he may prove his whole claim",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-128-1",
+  "provision": "128(1)",
+  "section": "128",
+  "kind": "power",
+  "actor": "the trustee",
+  "statement": "If the trustee knows of property that may be subject to a security, it may by notice require any person to file a proof of security giving full particulars, the date given and the assessed value. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "The trustee has knowledge of property that may be subject to a security"
+  ],
+  "overrides": [],
+  "quote": "require any person to file, in the prescribed form and manner, a proof of the security",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-128-1.1",
+  "provision": "128(1.1)",
+  "section": "128",
+  "kind": "power",
+  "actor": "the trustee",
+  "statement": "If no proof of security is filed within thirty days after service of the 128(1) notice, the trustee may, with leave of the court, sell or dispose of the property free of the security.",
+  "conditions": [
+   "No proof of security filed within thirty days after service",
+   "Leave of the court"
+  ],
+  "overrides": [],
+  "quote": "the trustee may thereupon, with leave of the court, sell or dispose of any property that was subject to the security, free of that security",
+  "formula": null,
+  "amounts": [
+   [
+    "days to file a proof of security",
+    30,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-128-2",
+  "provision": "128(2)",
+  "section": "128",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "A secured creditor receives a dividend only on the balance due after deducting the assessed value of its security. Typed: excess(securedClaim, assessedValue); a balance due cannot be negative (s. 112 says \"the balance, if any\").",
+  "conditions": [],
+  "overrides": [],
+  "quote": "A creditor is entitled to receive a dividend in respect only of the balance due to him after deducting the assessed value of his security.",
+  "formula": {
+   "excess": [
+    {
+     "var": "securedClaim"
+    },
+    {
+     "var": "assessedValue"
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-128-3",
+  "provision": "128(3)",
+  "section": "128",
+  "kind": "power",
+  "actor": "the trustee",
+  "statement": "The trustee may redeem a security by paying the secured creditor the debt or the value it assessed in its proof of security.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The trustee may redeem a security on payment to the secured creditor of the debt or the value of the security as assessed",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-129-1",
+  "provision": "129(1)",
+  "section": "129",
+  "kind": "power",
+  "actor": "the trustee",
+  "statement": "If dissatisfied with a security's assessed value, the trustee may require the property to be offered for sale on terms agreed with the creditor or, failing agreement, directed by the court.",
+  "conditions": [
+   "The trustee is dissatisfied with the assessed value"
+  ],
+  "overrides": [],
+  "quote": "the trustee may require that the property the security comprises be offered for sale",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-129-2",
+  "provision": "129(2)",
+  "section": "129",
+  "kind": "permission",
+  "actor": "the creditor or the trustee",
+  "statement": "At a public auction under 129(1), the creditor, or the trustee for the estate, may bid or purchase.",
+  "conditions": [
+   "The sale is by public auction"
+  ],
+  "overrides": [],
+  "quote": "the creditor or the trustee on behalf of the estate may bid or purchase",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-129-4",
+  "provision": "129(4)",
+  "section": "129",
+  "kind": "power",
+  "actor": "the court",
+  "statement": "The costs and expenses of a sale under s. 129 are in the court's discretion.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The costs and expenses of a sale made under this section are in the discretion of the court.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-130",
+  "provision": "130",
+  "section": "130",
+  "kind": "power",
+  "actor": "a secured creditor",
+  "statement": "Despite 128(3) and s. 129, the creditor may by written notice require the trustee to elect whether to redeem the security or have it realized; if the trustee does not elect in writing within one month (or longer time the court allows), it loses the power, the estate's interest in the property vests in the creditor, and the claim is reduced by the security's valuation.",
+  "conditions": [
+   "The trustee does not elect in writing within one month after the notice, or further time the court allows (for the vesting)"
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "128(3)",
+    "targetEncoded": true,
+    "words": "Notwithstanding subsection 128(3) and section 129",
+    "note": "The creditor's notice cuts off the trustee's redemption power."
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "129(1)",
+    "targetEncoded": true,
+    "words": "Notwithstanding subsection 128(3) and section 129",
+    "note": "And the power to require a sale."
+   }
+  ],
+  "quote": "the creditor may, by notice in writing, require the trustee to elect whether he will exercise the power of redeeming the security or requiring it to be realized",
+  "formula": null,
+  "amounts": [
+   [
+    "months to elect",
+    1,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-131",
+  "provision": "131",
+  "section": "131",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "If a creditor realizes its valued security, or it is realized under s. 129, the net amount realized replaces the earlier valuation and is treated as an amended valuation by the creditor.",
+  "conditions": [
+   "The security is realized after valuation, by the creditor or under s. 129"
+  ],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "the net amount realized, as an amended valuation",
+    "targetEncoded": false,
+    "words": "shall be treated in all respects as an amended valuation made by the creditor",
+    "note": ""
+   }
+  ],
+  "quote": "shall be treated in all respects as an amended valuation made by the creditor",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-132-1",
+  "provision": "132(1)",
+  "section": "132",
+  "kind": "permission",
+  "actor": "a secured creditor",
+  "statement": "If the trustee has not elected to acquire the security, the creditor may amend its valuation and proof on showing the trustee or court that they were made in good faith on a mistaken estimate, or that the security's value has changed.",
+  "conditions": [
+   "The trustee has not elected to acquire the security",
+   "Good faith mistaken estimate, or a change in value since the previous valuation, shown to the trustee or the court"
+  ],
+  "overrides": [],
+  "quote": "a creditor may at any time amend the valuation and proof",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-132-2",
+  "provision": "132(2)",
+  "section": "132",
+  "kind": "duty",
+  "actor": "a secured creditor",
+  "statement": "An amendment is made at the creditor's cost and on the court's terms, unless the trustee allows it without application to the court.",
+  "conditions": [
+   "The trustee has not allowed it without application to the court"
+  ],
+  "overrides": [],
+  "quote": "shall be made at the cost of the creditor and on such terms as the court orders",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-132-3-a",
+  "provision": "132(3)(a)",
+  "section": "132",
+  "kind": "duty",
+  "actor": "a secured creditor",
+  "statement": "After an amended valuation, the creditor must forthwith repay any surplus dividend received beyond its entitlement on the amended valuation.",
+  "conditions": [
+   "The valuation was amended under s. 132",
+   "The creditor received more than the amended valuation entitles it to"
+  ],
+  "overrides": [],
+  "quote": "shall forthwith repay any surplus dividend that he may have received in excess of that to which he would have been entitled on the amended valuation",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-132-3-b",
+  "provision": "132(3)(b)",
+  "section": "132",
+  "kind": "permission",
+  "actor": "a secured creditor",
+  "statement": "After an amended valuation, the creditor is entitled to be paid, from money available for dividend and before any future dividend, what it failed to receive because of the original valuation, but may not disturb a dividend declared before the amendment was filed.",
+  "conditions": [
+   "The valuation was amended under s. 132",
+   "The creditor received less because of the original valuation",
+   "Dividends declared before the amendment was filed are not disturbed"
+  ],
+  "overrides": [],
+  "quote": "is entitled to be paid out of any money for the time being available for dividend",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-133",
+  "provision": "133",
+  "section": "133",
+  "kind": "penalty",
+  "actor": "a secured creditor",
+  "statement": "A secured creditor who does not comply with ss. 127 to 132 is excluded from any dividend.",
+  "conditions": [
+   "The secured creditor does not comply with ss. 127 to 132"
+  ],
+  "overrides": [],
+  "quote": "he shall be excluded from any dividend",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-134",
+  "provision": "134",
+  "section": "134",
+  "kind": "prohibition",
+  "actor": "a creditor",
+  "statement": "Subject to s. 130, no creditor receives more than one hundred cents on the dollar plus interest as the Act provides.",
+  "conditions": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "130",
+    "targetEncoded": true,
+    "words": "Subject to section 130",
+    "note": "A creditor who takes the security under s. 130 may realize more."
+   }
+  ],
+  "quote": "a creditor shall in no case receive more than one hundred cents on the dollar and interest as provided by this Act",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-135-1",
+  "provision": "135(1)",
+  "section": "135",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "The trustee must examine every proof of claim or of security and its grounds, and may require further evidence.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The trustee shall examine every proof of claim or proof of security and the grounds therefor",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-135-1.1",
+  "provision": "135(1.1)",
+  "section": "135",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "The trustee must determine whether a contingent or unliquidated claim is provable and, if so, value it; the claim is then, subject to s. 135, deemed proved to the amount of its valuation.",
+  "conditions": [
+   "The claim is contingent or unliquidated"
+  ],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "the claim, as proved to the amount of its valuation",
+    "targetEncoded": false,
+    "words": "deemed a proved claim to the amount of its valuation",
+    "note": ""
+   },
+   {
+    "kind": "subjectTo",
+    "target": "135(4)",
+    "targetEncoded": true,
+    "words": "subject to this section",
+    "note": "The valuation can be appealed (135(4))."
+   },
+   {
+    "kind": "subjectTo",
+    "target": "135(5)",
+    "targetEncoded": true,
+    "words": "subject to this section",
+    "note": "Or reduced by the court (135(5))."
+   }
+  ],
+  "quote": "the claim is thereafter, subject to this section, deemed a proved claim to the amount of its valuation",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "BIA-121-1"
+  ]
+ },
+ {
+  "id": "BIA-135-2",
+  "provision": "135(2)",
+  "section": "135",
+  "kind": "power",
+  "actor": "the trustee",
+  "statement": "The trustee may disallow, in whole or in part, any claim, any right to a priority under the Act's order of priority, or any security.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The trustee may disallow, in whole or in part,",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-135-3",
+  "provision": "135(3)",
+  "section": "135",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "After a 135(1.1) determination or a 135(2) disallowance, the trustee must forthwith give the person concerned a notice of the reasons. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "A determination under 135(1.1) or a disallowance under 135(2)"
+  ],
+  "overrides": [],
+  "quote": "a notice in the prescribed form setting out the reasons for the determination or disallowance",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-135-4",
+  "provision": "135(4)",
+  "section": "135",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "A determination or disallowance is final and conclusive unless the person appeals to the court within thirty days after service of the notice, or further time the court allows on an application made in that period. The appeal follows the General Rules (not encoded).",
+  "conditions": [
+   "No appeal within thirty days after service of the notice, or further time allowed on an application made within that period"
+  ],
+  "overrides": [],
+  "quote": "is final and conclusive unless, within a thirty day period after the service of the notice",
+  "formula": null,
+  "amounts": [
+   [
+    "days to appeal",
+    30,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-135-5",
+  "provision": "135(5)",
+  "section": "135",
+  "kind": "power",
+  "actor": "the court",
+  "statement": "On application of a creditor or the debtor, the court may expunge or reduce a proof of claim or of security if the trustee declines to interfere.",
+  "conditions": [
+   "The trustee declines to interfere",
+   "On the application of a creditor or the debtor"
+  ],
+  "overrides": [],
+  "quote": "The court may expunge or reduce a proof of claim or a proof of security",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1",
+  "provision": "136(1)",
+  "section": "136",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "Subject to the rights of secured creditors, the proceeds realized from the bankrupt's property are applied in the order of 136(1)(a) to (j), each class paid before the next. The provision is in the passive; the trustee applies the proceeds.",
+  "conditions": [
+   "The proceeds are realized from the property of the bankrupt"
+  ],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "secured creditors' rights (s. 2)",
+    "targetEncoded": false,
+    "words": "Subject to the rights of secured creditors",
+    "note": "No single provision: the rights of secured creditors under their securities, with s. 2 secured creditor and s. 69.3(2)."
+   }
+  ],
+  "quote": "the proceeds realized from the property of a bankrupt shall be applied in priority of payment as follows",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-a",
+  "provision": "136(1)(a)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "First class: for a deceased bankrupt, the reasonable funeral and testamentary expenses incurred by the legal representative (in Quebec, the successors or heirs).",
+  "conditions": [
+   "The bankrupt is deceased"
+  ],
+  "overrides": [],
+  "quote": "the reasonable funeral and testamentary expenses incurred by the legal representative",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-b",
+  "provision": "136(1)(b)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Second class: the costs of administration, in order: (i) expenses and fees of a person acting under a direction under s. 14.03(1)(a), (ii) the trustee's expenses and fees, (iii) legal costs. Section 14.03 is outside the block.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "the costs of administration, in the following order",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-c",
+  "provision": "136(1)(c)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Third class: the levy payable under s. 147.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "the levy payable under section 147",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "BIA-147-1"
+  ]
+ },
+ {
+  "id": "BIA-136-1-d",
+  "provision": "136(1)(d)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Fourth class: the unpaid amount of the wages, salaries, commissions, compensation or disbursements referred to in ss. 81.3 and 81.4. Those securities are encoded by block bia-property-exemptions.",
+  "conditions": [
+   "The amount was not paid"
+  ],
+  "overrides": [],
+  "quote": "the amount of any wages, salaries, commissions, compensation or disbursements referred to in sections 81.3 and 81.4 that was not paid",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-d.01",
+  "provision": "136(1)(d.01)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Next: the difference between what a secured creditor would have received but for ss. 81.3 and 81.4 and what it actually received. Typed as wouldHaveReceived minus actuallyReceived (the text names a difference, with no floor words; the wage securities can only reduce what the secured creditor receives).",
+  "conditions": [
+   "The secured creditor received less because of ss. 81.3 and 81.4"
+  ],
+  "overrides": [],
+  "quote": "the amount equal to the difference a secured creditor would have received but for the operation of sections 81.3 and 81.4 and the amount actually received by the secured creditor",
+  "formula": {
+   "sub": [
+    {
+     "var": "wouldHaveReceived"
+    },
+    {
+     "var": "actuallyReceived"
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-d.02",
+  "provision": "136(1)(d.02)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Next: the same difference for ss. 81.5 and 81.6 (the pension contribution securities).",
+  "conditions": [
+   "The secured creditor received less because of ss. 81.5 and 81.6"
+  ],
+  "overrides": [],
+  "quote": "the amount equal to the difference a secured creditor would have received but for the operation of sections 81.5 and 81.6 and the amount actually received by the secured creditor",
+  "formula": {
+   "sub": [
+    {
+     "var": "wouldHaveReceived"
+    },
+    {
+     "var": "actuallyReceived"
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-d.1",
+  "provision": "136(1)(d.1)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Next: support claims in s. 178(1)(b) or (c), if provable under 121(4), for periodic amounts accrued in the year before the date of the bankruptcy plus any lump sum payable. Not typed: the periodic part is a one-year accrual.",
+  "conditions": [
+   "The claim is provable by virtue of 121(4)",
+   "Periodic amounts: only those accrued in the year before the date of the bankruptcy"
+  ],
+  "overrides": [],
+  "quote": "for periodic amounts accrued in the year before the date of the bankruptcy that are payable, plus any lump sum amount that is payable",
+  "formula": null,
+  "amounts": [
+   [
+    "years of periodic amounts",
+    1,
+    1
+   ]
+  ],
+  "defLinks": [
+   "BIA-121-4"
+  ]
+ },
+ {
+  "id": "BIA-136-1-e",
+  "provision": "136(1)(e)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Next: municipal taxes assessed or levied within the two years before the bankruptcy that are not a secured claim against the bankrupt's real property, but not more than the value of the bankrupt's interest in the taxed property as declared by the trustee. Typed: lesser(municipalTaxes, declaredValue).",
+  "conditions": [
+   "Assessed or levied within the two years immediately preceding the bankruptcy",
+   "Not a secured claim against the real property or immovables"
+  ],
+  "overrides": [],
+  "quote": "but not exceeding the value of the interest",
+  "formula": {
+   "lesser": [
+    {
+     "var": "municipalTaxes"
+    },
+    {
+     "var": "declaredValue"
+    }
+   ]
+  },
+  "amounts": [
+   [
+    "years before the bankruptcy",
+    2,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-f",
+  "provision": "136(1)(f)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Next: the lessor, for arrears of rent for the three months before the bankruptcy and accelerated rent for up to three months after, if the lease entitles it, the total not exceeding the realization from the property on the leased premises; accelerated rent paid is credited against the trustee's occupation rent. Typed: lesser(add(arrearsRent, acceleratedRent), realizationOnPremises), where the two rents are already limited to their three-month periods.",
+  "conditions": [
+   "Arrears: the three months immediately preceding the bankruptcy",
+   "Accelerated rent: at most three months following the bankruptcy, and only if the lease entitles the lessor to it"
+  ],
+  "overrides": [],
+  "quote": "but the total amount so payable shall not exceed the realization from the property on the premises under lease",
+  "formula": {
+   "lesser": [
+    {
+     "add": [
+      {
+       "var": "arrearsRent"
+      },
+      {
+       "var": "acceleratedRent"
+      }
+     ]
+    },
+    {
+     "var": "realizationOnPremises"
+    }
+   ]
+  },
+  "amounts": [
+   [
+    "months of arrears",
+    3,
+    1
+   ],
+   [
+    "months of accelerated rent, at most",
+    3,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-g",
+  "provision": "136(1)(g)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Next: the fees and costs in s. 70(2), only to the extent of the realization from the property exigible under them. Section 70(2) is encoded by block bia-property-exemptions. Typed: lesser(costs70_2, realizationExigible).",
+  "conditions": [],
+  "overrides": [],
+  "quote": "but only to the extent of the realization from the property exigible thereunder",
+  "formula": {
+   "lesser": [
+    {
+     "var": "costs70_2"
+    },
+    {
+     "var": "realizationExigible"
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-h",
+  "provision": "136(1)(h)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Next, only for a bankrupt who became bankrupt before the prescribed date: debts under workers' compensation or unemployment insurance Acts or Income Tax Act withholding obligations, rateably. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "The bankrupt became bankrupt before the prescribed date"
+  ],
+  "overrides": [],
+  "quote": "all indebtedness of the bankrupt under any Act respecting workers’ compensation",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-i",
+  "provision": "136(1)(i)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Next: claims for injuries to the bankrupt's employees not covered by workers' compensation, only to the extent of money received from persons guaranteeing the bankrupt against those damages. Typed: lesser(injuryClaims, guarantorMoneys).",
+  "conditions": [
+   "Workers' compensation does not apply to the injuries"
+  ],
+  "overrides": [],
+  "quote": "but only to the extent of moneys received from persons guaranteeing the bankrupt against damages resulting from those injuries",
+  "formula": {
+   "lesser": [
+    {
+     "var": "injuryClaims"
+    },
+    {
+     "var": "guarantorMoneys"
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-1-j",
+  "provision": "136(1)(j)",
+  "section": "136",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Last, only for a bankrupt who became bankrupt before the prescribed date: Crown claims not in (a) to (i), rateably, despite any statutory preference to the contrary. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "The bankrupt became bankrupt before the prescribed date"
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "statutory Crown preferences",
+    "targetEncoded": false,
+    "words": "notwithstanding any statutory preference to the contrary",
+    "note": "Any statute's preference for the Crown, outside the Act."
+   }
+  ],
+  "quote": "rateably notwithstanding any statutory preference to the contrary",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-2",
+  "provision": "136(2)",
+  "section": "136",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "Subject to keeping what is needed for the costs of administration or otherwise, payments under 136(1) are made as soon as funds are available.",
+  "conditions": [
+   "Funds are available for the purpose",
+   "Subject to retaining the sums needed for the costs of administration or otherwise"
+  ],
+  "overrides": [],
+  "quote": "payment in accordance with subsection (1) shall be made as soon as funds are available for the purpose",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-136-3",
+  "provision": "136(3)",
+  "section": "136",
+  "kind": "permission",
+  "actor": "a creditor",
+  "statement": "A creditor whose rights are restricted by s. 136 ranks as an unsecured creditor for any balance of its claim.",
+  "conditions": [
+   "The creditor's rights are restricted by s. 136"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "136(1)",
+    "targetEncoded": true,
+    "words": "A creditor whose rights are restricted by this section",
+    "note": "The capped part of a 136(1) class is not lost: the balance ranks unsecured."
+   }
+  ],
+  "quote": "is entitled to rank as an unsecured creditor for any balance of claim due him",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-137-1",
+  "provision": "137(1)",
+  "section": "137",
+  "kind": "prohibition",
+  "actor": "a creditor not at arm's length",
+  "statement": "A creditor who, before the debtor's bankruptcy, entered into a transaction with the debtor while not at arm's length with it may not claim a dividend on a claim arising from that transaction until all other creditors' claims are satisfied, unless the trustee or the court finds it a proper transaction. Arm's length and related persons (s. 4) are not encoded.",
+  "conditions": [
+   "The transaction was entered into before the bankruptcy",
+   "The creditor was not at arm's length with the debtor at that time",
+   "Not a proper transaction in the opinion of the trustee or the court"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "141",
+    "targetEncoded": true,
+    "words": "until all claims of the other creditors have been satisfied",
+    "note": "Postpones the claim behind rateable payment."
+   }
+  ],
+  "quote": "is not entitled to claim a dividend in respect of a claim arising out of that transaction until all claims of the other creditors have been satisfied",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-139",
+  "provision": "139",
+  "section": "139",
+  "kind": "prohibition",
+  "actor": "a lender",
+  "statement": "A lender whose loan to a borrower in trade or business carries interest varying with profits, or a share of profits, recovers nothing on the loan until all the borrower's other creditors are satisfied, if the borrower becomes bankrupt.",
+  "conditions": [
+   "The borrower is engaged or about to engage in trade or business, and the loan is under a contract with the borrower",
+   "The interest varies with profits, or the lender shares in profits",
+   "The borrower becomes bankrupt"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "141",
+    "targetEncoded": true,
+    "words": "until the claims of all other creditors of the borrower have been satisfied",
+    "note": "Postpones the loan behind rateable payment."
+   }
+  ],
+  "quote": "the lender of the money is not entitled to recover anything in respect of the loan until the claims of all other creditors of the borrower have been satisfied",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-140",
+  "provision": "140",
+  "section": "140",
+  "kind": "prohibition",
+  "actor": "an officer or director",
+  "statement": "When a corporation is bankrupt, no officer or director has its claim for wages, salary, commission or compensation preferred under s. 136.",
+  "conditions": [
+   "The bankrupt is a corporation"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "136(1)(d)",
+    "targetEncoded": true,
+    "words": "no officer or director thereof is entitled to have his claim preferred as provided by section 136",
+    "note": "Takes officers and directors out of the wage class."
+   }
+  ],
+  "quote": "no officer or director thereof is entitled to have his claim preferred as provided by section 136",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-140.1",
+  "provision": "140.1",
+  "section": "140.1",
+  "kind": "prohibition",
+  "actor": "a creditor",
+  "statement": "No dividend is paid on an equity claim until all claims that are not equity claims are satisfied. Equity claim (s. 2) is not encoded.",
+  "conditions": [
+   "The claim is an equity claim"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "141",
+    "targetEncoded": true,
+    "words": "until all claims that are not equity claims have been satisfied",
+    "note": "Postpones equity claims behind rateable payment."
+   }
+  ],
+  "quote": "A creditor is not entitled to a dividend in respect of an equity claim until all claims that are not equity claims have been satisfied.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-141",
+  "provision": "141",
+  "section": "141",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "Subject to the Act, all claims proved in a bankruptcy are paid rateably.",
+  "conditions": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "136(1)",
+    "targetEncoded": true,
+    "words": "Subject to this Act",
+    "note": "The priorities come first."
+   },
+   {
+    "kind": "subjectTo",
+    "target": "137(1)",
+    "targetEncoded": true,
+    "words": "Subject to this Act",
+    "note": ""
+   },
+   {
+    "kind": "subjectTo",
+    "target": "139",
+    "targetEncoded": true,
+    "words": "Subject to this Act",
+    "note": ""
+   },
+   {
+    "kind": "subjectTo",
+    "target": "140.1",
+    "targetEncoded": true,
+    "words": "Subject to this Act",
+    "note": ""
+   }
+  ],
+  "quote": "all claims proved in a bankruptcy shall be paid rateably",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-142-1",
+  "provision": "142(1)",
+  "section": "142",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "When partners are bankrupt, their joint property goes first to their joint debts and each partner's separate property first to its separate debts.",
+  "conditions": [
+   "The partners are bankrupt"
+  ],
+  "overrides": [],
+  "quote": "their joint property shall be applicable in the first instance in payment of their joint debts",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-142-2",
+  "provision": "142(2)",
+  "section": "142",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "A surplus of the partners' separate properties is dealt with as joint property.",
+  "conditions": [
+   "There is a surplus of the separate properties"
+  ],
+  "overrides": [],
+  "quote": "it shall be dealt with as part of the joint property",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-142-3",
+  "provision": "142(3)",
+  "section": "142",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "A surplus of the joint property is dealt with as part of the separate properties, in proportion to each partner's interest in the joint property. Not typed: the proportion divides by a variable.",
+  "conditions": [
+   "There is a surplus of the joint property"
+  ],
+  "overrides": [],
+  "quote": "in proportion to the right and interest of each partner in the joint property",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-142-4",
+  "provision": "142(4)",
+  "section": "142",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "A bankrupt owing debts individually and as partner: each claim ranks first on the estate (individual or partnership) that contracted the debt, and on the others only after their creditors are paid in full.",
+  "conditions": [
+   "The bankrupt owes debts individually and as a member of one or more partnerships"
+  ],
+  "overrides": [],
+  "quote": "shall only rank on the other estate or estates after all the creditors of the other estate or estates have been paid in full",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-142-5",
+  "provision": "142(5)",
+  "section": "142",
+  "kind": "power",
+  "actor": "the trustee",
+  "statement": "If a bankrupt partnership's joint property cannot cover costs properly incurred, the trustee may pay the rest from the partners' separate property in proportions it sets, with the consent of the inspectors of those estates or, if refused, the court's approval.",
+  "conditions": [
+   "The joint property is insufficient for costs properly incurred",
+   "Consent of the inspectors of the paying estates, or the court's approval"
+  ],
+  "overrides": [],
+  "quote": "the trustee may pay such costs as cannot be paid out of the joint property out of the separate property of the bankrupts",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-143",
+  "provision": "143",
+  "section": "143",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "A surplus after the claims under ss. 136 to 142 is applied to interest from the date of the bankruptcy at 5 per cent a year on all proved claims, according to their priority. Not typed: the interest runs over a span of time.",
+  "conditions": [
+   "There is a surplus after payment under ss. 136 to 142"
+  ],
+  "overrides": [],
+  "quote": "it shall be applied in payment of interest from the date of the bankruptcy at the rate of five per cent per annum",
+  "formula": null,
+  "amounts": [
+   [
+    "interest, per cent a year",
+    5,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-144",
+  "provision": "144",
+  "section": "144",
+  "kind": "permission",
+  "actor": "the bankrupt or its legal personal representative or heirs",
+  "statement": "The bankrupt, or a deceased bankrupt's legal personal representative or heirs, is entitled to any surplus left after paying the creditors in full with interest and the costs of the proceedings.",
+  "conditions": [
+   "The creditors are paid in full with interest",
+   "The costs, charges and expenses of the proceedings are paid"
+  ],
+  "overrides": [],
+  "quote": "is entitled to any surplus remaining after payment in full of the bankrupt’s creditors",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-145",
+  "provision": "145",
+  "section": "145",
+  "kind": "saving",
+  "actor": "the Act",
+  "statement": "Nothing in the Act affects a provincial statutory right of a person with a claim against the bankrupt for motor vehicle injury, death or property damage to have liability insurance proceeds applied to the claim.",
+  "conditions": [
+   "The claim is for injury, death or property damage caused by a motor vehicle, or for injury to property carried in or on one",
+   "A provincial statute gives the right"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "the Act",
+    "targetEncoded": false,
+    "words": "Nothing in this Act affects the right afforded by provincial statute",
+    "note": "A saving: the provincial insurance-proceeds right survives the scheme of distribution, including s. 136(1)."
+   }
+  ],
+  "quote": "Nothing in this Act affects the right afforded by provincial statute",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-146",
+  "provision": "146",
+  "section": "146",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Subject to the s. 136 ranking, s. 73(4) and s. 84.1, lessors' rights are determined by the law of the province where the leased premises are. Provincial law is outside the encoding.",
+  "conditions": [],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "136(1)(f)",
+    "targetEncoded": true,
+    "words": "Subject to priority of ranking as provided by section 136",
+    "note": "The lessor's priority class."
+   },
+   {
+    "kind": "subjectTo",
+    "target": "73(4)",
+    "targetEncoded": false,
+    "words": "subject to subsection 73(4) and section 84.1",
+    "note": "Encoded by block bia-property-exemptions."
+   },
+   {
+    "kind": "subjectTo",
+    "target": "84.1(1)",
+    "targetEncoded": false,
+    "words": "subject to subsection 73(4) and section 84.1",
+    "note": "Encoded by block bia-property-exemptions."
+   }
+  ],
+  "quote": "the rights of lessors are to be determined according to the law of the province in which the leased premises are situated",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-147-1",
+  "provision": "147(1)",
+  "section": "147",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "To pay for the Superintendent's supervision, a levy is payable to the Superintendent, for deposit with the Receiver General, on all payments by the trustee by way of dividend or otherwise on creditors' claims, including the Crown's, except the s. 70(2) costs.",
+  "conditions": [
+   "The payment is made by the trustee on account of creditors' claims",
+   "The payment is not of the s. 70(2) costs"
+  ],
+  "overrides": [],
+  "quote": "a levy on all payments, except the costs referred to in subsection 70(2)",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-147-2",
+  "provision": "147(2)",
+  "section": "147",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "The levy is at a rate fixed by the Governor in Council, charged proportionately against all payments and deducted by the trustee before payment. Typed: rate (an input, fixed outside the Act) times the payment, where the payment is one 147(1) reaches (not the s. 70(2) costs). How the Governor in Council sets the rate (it may be graduated) is not encoded.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "shall be charged proportionately against all payments and deducted therefrom by the trustee before payment is made",
+  "formula": {
+   "mul": [
+    {
+     "var": "levyRate"
+    },
+    {
+     "var": "payment"
+    }
+   ]
+  },
+  "amounts": [],
+  "defLinks": [
+   "BIA-147-1"
+  ]
+ },
+ {
+  "id": "BIA-148-1",
+  "provision": "148(1)",
+  "section": "148",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "Subject to keeping sums needed for costs of administration or otherwise, the trustee must, as the inspectors require, declare and distribute dividends among the unsecured creditors entitled.",
+  "conditions": [
+   "As required by the inspectors",
+   "Subject to retaining the sums needed for the costs of administration or otherwise"
+  ],
+  "overrides": [],
+  "quote": "the trustee shall, from time to time as required by the inspectors, declare and distribute dividends among the unsecured creditors entitled thereto",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-148-2",
+  "provision": "148(2)",
+  "section": "148",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "If a claim's validity is not yet determined, the trustee must keep enough to pay it if it is admitted.",
+  "conditions": [
+   "The validity of the claim has not been determined"
+  ],
+  "overrides": [],
+  "quote": "the trustee shall retain sufficient funds to provide for payment thereof in the event that the claim is admitted",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-148-3",
+  "provision": "148(3)",
+  "section": "148",
+  "kind": "prohibition",
+  "actor": "a creditor",
+  "statement": "No action for a dividend lies against the trustee.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "No action for a dividend lies against the trustee",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-148-3-C",
+  "provision": "148(3)",
+  "section": "148",
+  "kind": "power",
+  "actor": "the court",
+  "statement": "If the trustee refuses or fails to pay a dividend after the inspectors direct it, the court may, on a creditor's application, order payment, with interest paid personally by the trustee for the time withheld and the costs of the application.",
+  "conditions": [
+   "The inspectors directed the payment",
+   "The trustee refuses or fails to pay",
+   "On the application of any creditor"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "148(3)",
+    "targetEncoded": true,
+    "words": "but, if the trustee refuses or fails to pay any dividend after having been directed to do so by the inspectors",
+    "note": "Targets the bar rule BIA-148-3: the court route survives the bar on actions."
+   }
+  ],
+  "quote": "the court may, on the application of any creditor, order him to pay it",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-149-1",
+  "provision": "149(1)",
+  "section": "149",
+  "kind": "power",
+  "actor": "the trustee",
+  "statement": "After the first meeting, the trustee may notify every person with a known but unproved claim that, unless it proves the claim within 30 days, the trustee will declare a dividend or final dividend without regard to it. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "After the first meeting of creditors",
+   "The trustee knows of the claim and it has not been proved"
+  ],
+  "overrides": [],
+  "quote": "The trustee may, after the first meeting of the creditors, send a notice",
+  "formula": null,
+  "amounts": [
+   [
+    "days to prove after the notice",
+    30,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-149-2",
+  "provision": "149(2)",
+  "section": "149",
+  "kind": "prohibition",
+  "actor": "a person notified under 149(1)",
+  "statement": "Despite anything in the Act, a notified person who does not prove within the time (or court-extended time on merits and a satisfactory explanation) is excluded from any dividend. The taxing authority's extension is BIA-149-2-T.",
+  "conditions": [
+   "Not proved within the time limit or further time the court allows",
+   "Not a taxing authority that gave notice within the 149(1) period"
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "the Act",
+    "targetEncoded": false,
+    "words": "notwithstanding anything in this Act",
+    "note": "The exclusion holds against any other provision."
+   }
+  ],
+  "quote": "the claim of that person shall, notwithstanding anything in this Act, be excluded from all share in any dividend",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-149-2-T",
+  "provision": "149(2)",
+  "section": "149",
+  "kind": "permission",
+  "actor": "a taxing authority",
+  "statement": "A taxing authority may notify the trustee within the 149(1) period that it proposes to file a claim once the amount is ascertained; the time to file is then extended to three months, or more if the court allows.",
+  "conditions": [
+   "Notice given to the trustee within the period in 149(1)",
+   "The notice says the authority proposes to file a claim as soon as the amount has been ascertained"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "149(2)",
+    "targetEncoded": true,
+    "words": "but a taxing authority may notify the trustee within the period referred to in subsection (1)",
+    "note": "Targets the exclusion rule BIA-149-2: carves the taxing authority out of it."
+   }
+  ],
+  "quote": "the time for filing the claim shall thereupon be extended to three months or such further time as the court may allow",
+  "formula": null,
+  "amounts": [
+   [
+    "months to file",
+    3,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-149-3",
+  "provision": "149(3)",
+  "section": "149",
+  "kind": "exemption",
+  "actor": "the Crown",
+  "statement": "Despite 149(2), a claim under the Income Tax Act, the listed CPP and EI Act provisions, similar provincial legislation, the Excise Tax Act, the Excise Act, 2001, the Customs Act, the Air Travellers Security Charge Act, the Underused Housing Tax Act, the Select Luxury Items Tax Act or the Global Minimum Tax Act may be filed within the 149(2) time or within three months after the return or other evidence is filed or comes to the minister's attention. Those Acts are outside the encoding.",
+  "conditions": [
+   "The amount is payable under an Act or provision listed in 149(3)"
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "149(2)",
+    "targetEncoded": true,
+    "words": "Despite subsection (2)",
+    "note": ""
+   }
+  ],
+  "quote": "a claim may be filed for an amount payable under the following Acts or provisions within the time limit referred to in subsection (2)",
+  "formula": null,
+  "amounts": [
+   [
+    "months after the return or evidence",
+    3,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-149-4",
+  "provision": "149(4)",
+  "section": "149",
+  "kind": "prohibition",
+  "actor": "the trustee",
+  "statement": "Unless it keeps enough for claims that may be filed under 149(3), the trustee may not declare a dividend until three months after filing all the returns it must file.",
+  "conditions": [
+   "The trustee has not retained sufficient funds for possible 149(3) claims",
+   "Less than three months since the trustee filed all required returns"
+  ],
+  "overrides": [],
+  "quote": "no dividend is to be declared until the expiry of three months after the trustee has filed all returns that the trustee is required to file",
+  "formula": null,
+  "amounts": [
+   [
+    "months after filing returns",
+    3,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-150",
+  "provision": "150",
+  "section": "150",
+  "kind": "permission",
+  "actor": "a creditor",
+  "statement": "A creditor who proves after a dividend is declared is paid the missed dividends out of money in the trustee's hands before any future dividend, but may not disturb a dividend already declared, except on the court's terms.",
+  "conditions": [
+   "The creditor had not proved before the declaration of a dividend",
+   "The creditor has now proved its claim"
+  ],
+  "overrides": [],
+  "quote": "is entitled on proof of his claim to be paid, out of any money for the time being in the hands of the trustee",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-151",
+  "provision": "151",
+  "section": "151",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "When the trustee has realized all the property (or all that can be realized without needlessly prolonging the administration, in its and the inspectors' joint opinion) and the claims are settled or determined, it must prepare a final statement of receipts and disbursements and a dividend sheet and, subject to the Act, divide the property among the creditors who proved.",
+  "conditions": [
+   "All property realized, or all that can be without needlessly protracting the administration",
+   "All claims to rank are settled or determined"
+  ],
+  "overrides": [
+   {
+    "kind": "subjectTo",
+    "target": "the Act",
+    "targetEncoded": false,
+    "words": "subject to this Act",
+    "note": "The division follows the Act's priorities."
+   }
+  ],
+  "quote": "he shall prepare a final statement of receipts and disbursements and dividend sheet",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-152-1",
+  "provision": "152(1)",
+  "section": "152",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "The final statement must give a complete account of money received, interest received, money disbursed and expenses, money paid to persons related to the trustee, and the remuneration claimed, and full particulars and value of unrealized property, why it was not realized and its disposition. Arm's length and related persons (s. 4) are not encoded.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The trustee’s final statement of receipts and disbursements shall contain",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-152-2",
+  "provision": "152(2)",
+  "section": "152",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "The statement is prepared in the prescribed form, as nearly as circumstances permit, and submitted with the dividend sheet to the inspectors for approval. What is prescribed (General Rules) is not encoded.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "together with the dividend sheet shall be submitted to the inspectors for their approval",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-152-3",
+  "provision": "152(3)",
+  "section": "152",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "After the inspectors approve them, the trustee must send a copy of the statement and dividend sheet to the Superintendent.",
+  "conditions": [
+   "The inspectors have approved them"
+  ],
+  "overrides": [],
+  "quote": "The trustee shall forward a copy of the statement and dividend sheet to the Superintendent",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-152-4",
+  "provision": "152(4)",
+  "section": "152",
+  "kind": "power",
+  "actor": "the Superintendent",
+  "statement": "The Superintendent may comment, and the trustee must put the comments before the taxing officer on the taxation of its accounts.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The Superintendent may comment as he sees fit",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-152-5",
+  "provision": "152(5)",
+  "section": "152",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "Once the Superintendent has commented or said it has none, and the accounts are taxed, the trustee must send every proved creditor, the registrar, the Superintendent and the bankrupt the final statement, the dividend sheet and notice that it will pay a final dividend 15 days after sending and apply for discharge at least 30 days after payment. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "The Superintendent has commented or advised it has no comments",
+   "The trustee's accounts have been taxed"
+  ],
+  "overrides": [],
+  "quote": "a notice, in the prescribed form, of the trustee’s intention to pay a final dividend after the expiry of 15 days",
+  "formula": null,
+  "amounts": [
+   [
+    "days before the final dividend",
+    15,
+    1
+   ],
+   [
+    "days after payment before applying for discharge, at least",
+    30,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-152-6",
+  "provision": "152(6)",
+  "section": "152",
+  "kind": "prohibition",
+  "actor": "an interested person",
+  "statement": "No one may object to the final statement and dividend sheet unless, before the 15 days expire, it files a notice of objection with reasons with the registrar and serves a copy on the trustee.",
+  "conditions": [
+   "No notice of objection filed with the registrar and served on the trustee before the 15 days expire"
+  ],
+  "overrides": [],
+  "quote": "No interested person is entitled to object to the final statement and the dividend sheet unless",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-153",
+  "provision": "153",
+  "section": "153",
+  "kind": "power",
+  "actor": "the trustee",
+  "statement": "When joint and separate properties are administered, dividends may be declared together and the trustee apportions the expenses.",
+  "conditions": [
+   "Joint and separate properties are being administered"
+  ],
+  "overrides": [],
+  "quote": "the dividends may be declared together, and the expenses thereof shall be apportioned by the trustee",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-154-1",
+  "provision": "154(1)",
+  "section": "154",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "Before discharge, the trustee must send unclaimed dividends and undistributed funds (other than those the General Rules exempt) to the Superintendent for deposit with the Receiver General, with a list of the creditors entitled, their addresses as known and the amounts. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "Before proceeding to discharge"
+  ],
+  "overrides": [],
+  "quote": "the trustee shall forward to the Superintendent for deposit",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-154-2",
+  "provision": "154(2)",
+  "section": "154",
+  "kind": "duty",
+  "actor": "the Receiver General",
+  "statement": "The Receiver General must, on application, pay any creditor its dividend as shown on the list, and the payment has effect as if the trustee made it.",
+  "conditions": [
+   "On application by the creditor"
+  ],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "the payment, as made by the trustee",
+    "targetEncoded": false,
+    "words": "such payment has effect as if made by the trustee",
+    "note": ""
+   }
+  ],
+  "quote": "such payment has effect as if made by the trustee",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155",
+  "provision": "155",
+  "section": "155",
+  "kind": "applicationGate",
+  "actor": "the Act",
+  "statement": "Section 155 applies its paragraphs to the summary administration of estates.",
+  "conditions": [
+   "The estate is under summary administration"
+  ],
+  "overrides": [],
+  "quote": "The following provisions apply to the summary administration of estates under this Act",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-a",
+  "provision": "155(a)",
+  "section": "155",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "In a summary administration: proceedings are titled \"Summary Administration\".",
+  "conditions": [
+   "Summary administration"
+  ],
+  "overrides": [],
+  "quote": "all proceedings under this section shall be entitled",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-b",
+  "provision": "155(b)",
+  "section": "155",
+  "kind": "exemption",
+  "actor": "the trustee",
+  "statement": "In a summary administration: the trustee's s. 16 security is not required unless the official receiver directs it. Section 16 is outside the block.",
+  "conditions": [
+   "Summary administration",
+   "The official receiver has not directed the security"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "16(1)",
+    "targetEncoded": false,
+    "words": "shall not be required unless directed by the official receiver",
+    "note": "Outside the block."
+   }
+  ],
+  "quote": "the security to be deposited by a trustee under section 16 shall not be required unless directed by the official receiver",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-c",
+  "provision": "155(c)",
+  "section": "155",
+  "kind": "exemption",
+  "actor": "the trustee",
+  "statement": "In a summary administration: notice of the bankruptcy is not published in a local newspaper unless the trustee deems it expedient or the court orders it.",
+  "conditions": [
+   "Summary administration",
+   "The trustee does not deem publication expedient and the court has not ordered it"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "102(4)",
+    "targetEncoded": true,
+    "words": "a notice of the bankruptcy shall not be published in a local newspaper",
+    "note": "Displaces the publication duty."
+   }
+  ],
+  "quote": "a notice of the bankruptcy shall not be published in a local newspaper",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-d",
+  "provision": "155(d)",
+  "section": "155",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "In a summary administration: all notices, statements and documents are sent in the prescribed manner. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "Summary administration"
+  ],
+  "overrides": [],
+  "quote": "all notices, statements and other documents shall be sent in the prescribed manner",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-d.1",
+  "provision": "155(d.1)",
+  "section": "155",
+  "kind": "duty",
+  "actor": "the trustee",
+  "statement": "In a summary administration: if the official receiver, or creditors with at least 25% in value of the proven claims, request a first meeting, the trustee must call it, to be held within 21 days after being called. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "Summary administration",
+   "Requested by the official receiver, or by creditors holding in the aggregate at least 25% in value of the proven claims"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "102(1)",
+    "targetEncoded": true,
+    "words": "if a first meeting of the creditors is requested",
+    "note": "A first meeting is held only on request."
+   }
+  ],
+  "quote": "the trustee shall call the meeting, in the prescribed form and manner, and it must be held within 21 days after being called",
+  "formula": null,
+  "amounts": [
+   [
+    "per cent of proven claims in value, at least",
+    25,
+    1
+   ],
+   [
+    "days to hold the meeting",
+    21,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-e",
+  "provision": "155(e)",
+  "section": "155",
+  "kind": "permission",
+  "actor": "the trustee",
+  "statement": "In a summary administration: there are no inspectors unless the creditors appoint them; without inspectors and absent creditors' directions, the trustee may do anything it could ordinarily do with the inspectors' permission.",
+  "conditions": [
+   "Summary administration",
+   "No inspectors appointed",
+   "No directions from the creditors"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "116(1)",
+    "targetEncoded": true,
+    "words": "there shall be no inspectors unless the creditors decide to appoint them",
+    "note": ""
+   }
+  ],
+  "quote": "there shall be no inspectors unless the creditors decide to appoint them",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-f",
+  "provision": "155(f)",
+  "section": "155",
+  "kind": "permission",
+  "actor": "the trustee",
+  "statement": "In a summary administration: in circumstances the Superintendent's directives specify, estates of related individuals that could reasonably be dealt with as one may be.",
+  "conditions": [
+   "Summary administration",
+   "Circumstances specified in the Superintendent's directives"
+  ],
+  "overrides": [],
+  "quote": "may be dealt with as one estate",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-g",
+  "provision": "155(g)",
+  "section": "155",
+  "kind": "permission",
+  "actor": "the trustee",
+  "statement": "In a summary administration: in circumstances the directives specify, and with the Superintendent's approval, the trustee may keep all summary administration money in a single trust account.",
+  "conditions": [
+   "Summary administration",
+   "Circumstances specified in directives",
+   "Superintendent's approval"
+  ],
+  "overrides": [],
+  "quote": "the trustee may deposit all moneys relating to the summary administration of estates in a single trust account",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-h",
+  "provision": "155(h)",
+  "section": "155",
+  "kind": "permission",
+  "actor": "the trustee",
+  "statement": "In a summary administration: notice of bankruptcy and notice of impending automatic discharge, or of an application for discharge, may be given in a single notice. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "Summary administration"
+  ],
+  "overrides": [],
+  "quote": "may be given in a single notice in the prescribed form",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-i",
+  "provision": "155(i)",
+  "section": "155",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "In a summary administration: despite s. 152, the procedure for the trustee's accounts and their taxation is as prescribed. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "Summary administration"
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "152(1)",
+    "targetEncoded": true,
+    "words": "notwithstanding section 152",
+    "note": "Replaces the final statement procedure."
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "152(2)",
+    "targetEncoded": true,
+    "words": "notwithstanding section 152",
+    "note": ""
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "152(3)",
+    "targetEncoded": true,
+    "words": "notwithstanding section 152",
+    "note": ""
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "152(4)",
+    "targetEncoded": true,
+    "words": "notwithstanding section 152",
+    "note": ""
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "152(5)",
+    "targetEncoded": true,
+    "words": "notwithstanding section 152",
+    "note": ""
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "152(6)",
+    "targetEncoded": true,
+    "words": "notwithstanding section 152",
+    "note": ""
+   }
+  ],
+  "quote": "the procedure respecting the trustee’s accounts, including the taxation thereof shall be as prescribed",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-j",
+  "provision": "155(j)",
+  "section": "155",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "In a summary administration: despite s. 41(1), (5) and (6), the procedure for the trustee's discharge is as prescribed. Section 41 is outside the block. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "Summary administration"
+  ],
+  "overrides": [
+   {
+    "kind": "notwithstanding",
+    "target": "41(1)",
+    "targetEncoded": false,
+    "words": "notwithstanding subsections 41(1), (5) and (6)",
+    "note": "Outside the block."
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "41(5)",
+    "targetEncoded": false,
+    "words": "notwithstanding subsections 41(1), (5) and (6)",
+    "note": "Outside the block."
+   },
+   {
+    "kind": "notwithstanding",
+    "target": "41(6)",
+    "targetEncoded": false,
+    "words": "notwithstanding subsections 41(1), (5) and (6)",
+    "note": "Outside the block."
+   }
+  ],
+  "quote": "the procedure for the trustee’s discharge shall be as prescribed",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-155-k",
+  "provision": "155(k)",
+  "section": "155",
+  "kind": "exemption",
+  "actor": "the trustee",
+  "statement": "In a summary administration: the court's s. 30(4) authorization for a sale to a person related to the bankrupt is needed only if the creditors decide it is. Section 30 is outside the block. Arm's length and related persons (s. 4) are not encoded.",
+  "conditions": [
+   "Summary administration",
+   "The sale or disposal is to a person related to the bankrupt",
+   "The creditors have not decided the authorization is required"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "30(4)",
+    "targetEncoded": false,
+    "words": "is required only if the creditors decide that the authorization is required",
+    "note": "Outside the block."
+   }
+  ],
+  "quote": "is required only if the creditors decide that the authorization is required",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-156",
+  "provision": "156",
+  "section": "156",
+  "kind": "permission",
+  "actor": "the trustee",
+  "statement": "The trustee receives the prescribed fees and disbursements. What is prescribed (General Rules) is not encoded.",
+  "conditions": [],
+  "overrides": [],
+  "quote": "The trustee shall receive such fees and disbursements as may be prescribed.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-156.1",
+  "provision": "156.1",
+  "section": "156.1",
+  "kind": "permission",
+  "actor": "an individual bankrupt",
+  "statement": "A first-time individual bankrupt not required to make s. 68 payments may agree with the trustee to pay its fees and disbursements, if the total is not more than the prescribed amount and is paid within 12 months after discharge; the agreement is enforceable after discharge. What is prescribed (General Rules) is not encoded.",
+  "conditions": [
+   "Never before bankrupt under the laws of Canada or a prescribed jurisdiction",
+   "Not required to make payments under s. 68",
+   "Total not more than the prescribed amount",
+   "Paid before the end of the 12 months after discharge"
+  ],
+  "overrides": [],
+  "quote": "may enter into an agreement with the trustee to pay the trustee’s fees and disbursements",
+  "formula": null,
+  "amounts": [
+   [
+    "months after discharge to pay",
+    12,
+    1
+   ]
+  ],
+  "defLinks": []
+ },
+ {
+  "id": "BIA-157",
+  "provision": "157",
+  "section": "157",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "Except as s. 155 provides, all the Act's provisions apply to summary administration as far as applicable, with the necessary modifications.",
+  "conditions": [
+   "Summary administration"
+  ],
+  "overrides": [
+   {
+    "kind": "exception",
+    "target": "155",
+    "targetEncoded": true,
+    "words": "Except as provided in section 155",
+    "note": "Section 155's paragraphs displace the general provisions."
+   }
+  ],
+  "quote": "Except as provided in section 155, all the provisions of this Act",
+  "formula": null,
+  "amounts": [],
+  "defLinks": []
+ }
+]

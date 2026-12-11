@@ -1,0 +1,5188 @@
+{
+  "block": "bia-discharge",
+  "act": "Bankruptcy and Insolvency Act (B-3)",
+  "statementHash": "stmt-2d3f5d77",
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual verification: block was drafted and previously second-read in English only by Anthropic Claude (claude-opus-5-5); this run uses Google Gemini (Antigravity) across 3 blind sittings (rules 1-34, 35-68, 69-102) against both English and French B-3.xml.",
+  "who": "independent cross-family blind bilingual judge (3 sittings: rules 1-34, 35-68, 69-102, EN and FR), Google Gemini (Antigravity; contributed run by muzammilrahimi)",
+  "model": "google/gemini",
+  "date": "2026-12-10",
+  "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+  "scope": "102 of 102 rules, 816 of 816 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 102,
+    "rulesAllOk": 84,
+    "fieldsTotal": 816,
+    "countsByVerdict": {
+      "ok": 795,
+      "wrong": 2,
+      "missing": 4,
+      "contestable": 15
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 101,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 99,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 2
+      },
+      "statement": {
+        "ok": 100,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "conditions": {
+        "ok": 92,
+        "wrong": 1,
+        "missing": 3,
+        "contestable": 6
+      },
+      "amounts": {
+        "ok": 102,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 102,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 99,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 100,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 77,
+      "diverge-shared-meaning": 25,
+      "diverge-escalate": 0
+    },
+    "escalationsTotal": 0
+  },
+  "notChecked": [
+    "Case law",
+    "Guidance divergence (BIA General Rules and Superintendent directives)",
+    "Provisions outside the closure (e.g. ss. 11.1(2), 68, 157.1(3), student/apprentice loan statutes, ITA s. 223(1))",
+    "Versions after the pinned consolidation date"
+  ],
+  "verdicts": [
+    {
+      "rule": "BIA-2-DOB",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'date of the bankruptcy' and FR 'date de la faillite' align across all three paragraphs (a)-(c): bankruptcy order, filing of assignment, or event causing a deemed assignment."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory defined term in s. 2; 'definition' is required.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all three disjunctive triggers for the date of the bankruptcy.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Lists the three alternative triggering events accurately.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear in this definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No quantitative formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph (c) references an event that causes a deemed assignment elsewhere rather than creating a deeming itself.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This is the sole encoded definition rule; no self-link or other encoded definition is used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-1",
+      "provision": "168.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the chapeau's subject-to references (subsections (2) and 157.1(3)), scope (individual bankrupt), and carve-out (bankrupt referred to in s. 172.1(1))."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau fixes the reach of automatic discharge in paragraphs (a) and (b); 'applicationGate' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Application gate rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes the chapeau, names the s. 157.1(3) unencoded gap, and preserves the s. 172.1(1) carve-out.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both eligibility conditions (individual bankrupt; not a s. 172.1(1) bankrupt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear in the chapeau.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures both subjectTo edges (168.1(2) encoded; 157.1(3) unencoded) and the exception edge to 172.1(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The chapeau does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-1-a-i",
+      "provision": "168.1(1)(a)(i)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Two minor EN/FR differences resolved under R. v. Daoust: (1) EN 'any prescribed jurisdiction' is broader than FR 'tout pays prescrit' (prescribed country), controlled by what is prescribed in the General Rules; (2) EN 'an opposition to the discharge has been filed' vs FR 'un avis d’opposition à sa libération a été donné' (notice of opposition given, matching s. 168.2(1)). FR also uses the exact s. 2 term 'date de la faillite' where EN omits 'the' ('date of bankruptcy')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Automatic discharge by operation of law is carried as 'definition' with the strain explicitly recorded in the statement per rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' under the definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 9-month automatic discharge rule, both disqualifiers (opposition, s. 68 payments), and the kind/reference notes.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures first-time bankrupt status, 9-month expiry, no opposition in that period, and no s. 68 payment requirement in that period.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "9 months after the date of bankruptcy is accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing period only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'unless' clause states internal disqualifying conditions rather than overriding section 68 or another provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB ('date of bankruptcy' / 'date de la faillite').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-1-a-ii",
+      "provision": "168.1(1)(a)(ii)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'prescribed jurisdiction' vs FR 'pays prescrit', and EN 'unless an opposition to the discharge has been filed before the automatic discharge takes effect' vs FR 'sauf si un tel avis a été donné' (which omits repeating the 'before' timing clause, supplied by s. 168.2(1)); shared meaning aligns under Daoust."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Automatic discharge by operation of law carried as 'definition' with strain noted in statement.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' under the definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 21-month fallback ('otherwise') automatic discharge and opposition exception.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "While statement includes 'otherwise', conditions omits the disjunctive fallback relationship to subparagraph (a)(i) (that (a)(ii) applies where the bankrupt was not already discharged at 9 months under (a)(i), e.g., due to s. 68 payments), so the listed conditions alone would also be satisfied by a 9-month first-time bankrupt.",
+          "anchor": "or (ii) on the expiry of 21 months after the date of bankruptcy unless an opposition to the discharge has been filed before the automatic discharge takes effect;"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "21 months after the date of bankruptcy is accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing period only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is created by the internal opposition condition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB ('date of bankruptcy' / 'date de la faillite').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-1-b-i",
+      "provision": "168.1(1)(b)(i)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same minor EN/FR differences as 168.1(1)(a)(i): EN 'prescribed jurisdiction' vs FR 'pays prescrit', and EN 'opposition ... has been filed' vs FR 'un avis d’opposition à sa libération a été donné'; shared meaning aligns under Daoust."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Automatic discharge by operation of law carried as 'definition' with strain noted in statement.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' under the definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 24-month automatic discharge rule for a second-time bankrupt and both disqualifiers.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures one prior bankruptcy, 24-month expiry, no opposition in that period, and no s. 68 payment requirement in that period.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "24 months after the date of bankruptcy is accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing period only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 68 reference and opposition clause are internal conditions, not overrides.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB ('date of bankruptcy' / 'date de la faillite').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-1-b-ii",
+      "provision": "168.1(1)(b)(ii)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same minor EN/FR differences as 168.1(1)(a)(ii): EN 'prescribed jurisdiction' vs FR 'pays prescrit', and EN 'unless an opposition to the discharge has been filed before the automatic discharge takes effect' vs FR 'sauf si un tel avis a été donné'; shared meaning aligns under Daoust."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Automatic discharge by operation of law carried as 'definition' with strain noted in statement.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' under the definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 36-month fallback automatic discharge and helpfully notes that bankrupts with 2+ prior bankruptcies have no automatic discharge under s. 168.1(1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "While statement includes 'otherwise', conditions omits the disjunctive fallback relationship to subparagraph (b)(i) (that (b)(ii) applies where the bankrupt was not already discharged at 24 months under (b)(i), e.g., due to s. 68 payments).",
+          "anchor": "or (ii) on the expiry of 36 months after the date of bankruptcy unless an opposition to the discharge has been filed before the automatic discharge takes effect."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "36 months after the date of bankruptcy is accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing period only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is created by the internal opposition condition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB ('date of bankruptcy' / 'date de la faillite').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-2-S",
+      "provision": "168.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Nothing in subsection (1) precludes a bankrupt from applying to the court for a discharge before the bankrupt would otherwise be automatically discharged' and FR 'Le paragraphe (1) n’a pas pour effet d’empêcher le failli de demander au tribunal sa libération avant la date où il serait normalement libéré d’office' express the same saving."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Preserves the bankrupt's right to apply to court against s. 168.1(1); 'saving' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'an individual bankrupt' matches the context of s. 168.1(1) (which applies only to individual bankrupts).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the saving of the bankrupt's right to apply for discharge before automatic discharge.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the timing condition (before the bankrupt would otherwise be automatically discharged).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries an exception edge targeting the preserved right with a 'Saving:' note, matching rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-2-C",
+      "provision": "168.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'that subsection ceases to apply to a bankrupt who makes such an application' and FR 'cependant, dans un tel cas, le paragraphe (1) cesse de s’appliquer à cette personne' agree fully."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Disapplies s. 168.1(1) upon making a court application; 'applicationGate' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Application gate rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that s. 168.1(1) ceases to apply when the bankrupt applies to court.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the triggering court application prior to automatic discharge.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly encodes an exception/displacement edge targeting 168.1(1) (encoded).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-3",
+      "provision": "168.1(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same minor lexical difference as s. 168.1(1)(a): EN 'prescribed jurisdiction' vs FR 'pays prescrit', resolved under Daoust by General Rules prescription. Both versions limit s. 168.1(3) to first-time individual bankrupts."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes how the Act's general discharge provisions apply to first-time individual bankrupts; 'applicationGate' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Application gate rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that general discharge provisions apply to a first-time individual bankrupt to the extent not inconsistent with s. 168.1, whether or not the bankrupt applies under s. 168.1(2).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures first-time individual bankrupt status, non-inconsistency extent limit, and irrelevance of a s. 168.1(2) application.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Follows rule-shape.md's application-gate convention (subjectTo edge sitting on the gate targeting the gated class of provisions) and clarifies priority direction in the note.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-4",
+      "provision": "168.1(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'not less than 15 days' and FR 'un préavis d’au moins quinze jours' agree on all elements, including prescribed form, recipients, and latest known address."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notice obligation ('shall' / 'donne'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is the sole bearer of the duty.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 15-day notice duty, prescribed form, recipients, and latest known address.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the 15-day floor, prescribed form, and recipients (delivery address is captured in statement).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "15 days accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing threshold only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-5",
+      "provision": "168.1(5)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'is deemed, for all purposes, to be an absolute and immediate order of discharge' vs FR 'équivaut à une ordonnance de libération absolue'. FR omits 'for all purposes' and 'and immediate', but under Daoust and BIA discharge structure an absolute order of discharge takes immediate effect and 'équivaut à' conveys general legal equivalence."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule carried as 'definition' per rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the deeming rule.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'For all purposes' from the EN text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly carries the single deeming edge with targetEncoded=false per rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-6",
+      "provision": "168.1(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'discharged and is released from all debts except those matters referred to in subsection 178(1)' and FR 'libéré de toutes ses dettes, à l’exception de celles visées au paragraphe 178(1)' convey the same certificate requirement and s. 178(1) carve-out."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall issue' / 'délivre'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the trustee's duty to issue the certificate without delay in prescribed form with the s. 178(1) exception.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'without delay after automatic discharge' and 'in the prescribed form'.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly encodes the exception edge to 178(1) (encoded).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.1-6-B",
+      "provision": "168.1(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN splits s. 168.1(6) into two sentences so 'Without delay after a bankrupt has been automatically discharged' appears only in sentence 1; FR combines both obligations into one sentence governed by 'Sans délai après la libération d’office', applying the 'without delay' timing to sending the copy to the Superintendent as well."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall send' / 'en remet un double'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to send a copy of the certificate to the Superintendent.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Only includes that a certificate has been issued; while EN sentence 2 does not repeat 'Without delay', FR's single-sentence structure applies 'Sans délai après la libération d’office' to sending the copy to the Superintendent as well.",
+          "anchor": "Sans délai après la libération d’office, le syndic délivre au failli libéré un certificat, en la forme prescrite, attestant qu’il est libéré de toutes ses dettes, à l’exception de celles visées au paragraphe 178(1), et en remet un double au surintendant."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present in this clause.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.2-1-a",
+      "provision": "168.2(1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'before the automatic discharge would otherwise take effect' and FR 'en tout temps avant la date où le failli serait normalement libéré d’office' agree on the Superintendent's notice duty, grounds, recipients, and deadline."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notice requirement ('must give notice' / 'donne'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Superintendent' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the Superintendent's opposition notice duty, grounds, recipients (trustee and bankrupt), and deadline.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures opposition to individual bankrupt's automatic discharge, timing deadline, and grounds.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.2-1-b",
+      "provision": "168.2(1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the creditor's duty to give notice of opposition with grounds to the Superintendent, trustee, and bankrupt before automatic discharge would otherwise take effect."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notice requirement ('must give notice' / 'donne'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a creditor' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the creditor's notice duty, grounds, all three recipients, and deadline.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures opposition to individual bankrupt's automatic discharge, deadline, and grounds.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.2-1-c",
+      "provision": "168.2(1)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the trustee's duty to give notice of opposition in prescribed form and manner, with grounds, to the bankrupt and Superintendent before automatic discharge would otherwise take effect."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notice requirement ('must give notice' / 'donne'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the trustee's opposition notice duty, prescribed form and manner, grounds, recipients, and deadline.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures opposition, deadline, prescribed form and manner, and grounds.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-168.2-2",
+      "provision": "168.2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN uses 'unless the matter is to be dealt with by mediation under section 170.1' and 'any later time' while FR uses 'Sous réserve de la médiation prévue à l’article 170.1' and 'telle date postérieure'; both impose the same trustee duty to apply without delay for a hearing within 30 days or at a later court-fixed time/date on request."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Primary operative norm is the trustee's mandatory duty ('shall ... apply without delay' / 'doit sans délai demander'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is the sole active subject of the duty (the 30-day / court-fixed hearing window defines the appointment applied for, as confirmed by FR syntax).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the trigger, mediation carve-out, application without delay under ss. 169-176, 30-day hearing window, and court's power to fix a later time on request.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures opposition trigger, mediation exception, 'without delay', and 30-day / court-fixed later time rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30 days after the appointment is accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing limit only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly encodes the exception edge for mediation under s. 170.1 (targeting 170.1(1), the encoded trigger provision).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-169-1",
+      "provision": "169(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In FR, the em-dashed carve-out '— par toute personne autre qu’une personne morale ou une personne physique assujettie au paragraphe 168.1(1) —' sits syntactically after 'la cession de biens', whereas EN unambiguously applies 'other than a corporation or an individual in respect of whom subsection 168.1(1) applies' to both a bankruptcy order and an assignment. Under R. v. Daoust (and ss. 168.1(1) and 169(4)), the EN scope is the shared meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Legal operation/deeming rule ('operates as' / 'emporte') carried as 'definition' per rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that a bankruptcy order or assignment operates as an application for discharge for persons other than corporations and s. 168.1(1) individuals.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both exclusions (not a corporation; not a s. 168.1(1) individual).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures both the functional deeming edge ('operates as an application for discharge') and the exception edge to 168.1(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-169-2",
+      "provision": "169(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on all four timing limits (3 months, 1 year, 5 days notice, 30 days hearing), the trustee's own discharge constraint ('his or her discharge' / 'sa propre libération'), and 'any other time' / 'telle autre date' fixed by the court on request."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation on the trustee ('shall ... apply' / 'doit ... demander'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the trustee's own-discharge limit, 3-month to 1-year window, 5 days notice, and 30-day (or court-fixed 'another time') hearing requirement.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures s. 169(1) trigger, trustee's own discharge boundary, 3-month/1-year window, 5 days notice, and 30-day / court-fixed other time rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "All four amounts (3 months, 1 year, 5 days, 30 days) are accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing windows only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses 'after the bankruptcy' / 'après la faillite' rather than the s. 2 defined term 'date of the bankruptcy' / 'date de la faillite'; not linking BIA-2-DOB is proper.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-169-4",
+      "provision": "169(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN says 'A bankrupt corporation' and FR says 'Une personne morale' (with marginal note 'Personne morale qui a fait faillite'); both prohibit a bankrupt corporation from applying for discharge unless creditors' claims are satisfied in full."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition ('may not apply' / 'ne peut demander') is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a bankrupt corporation' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the prohibition and full-satisfaction condition.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the 'unless it has satisfied the claims of its creditors in full' carve-out.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amounts appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Internal condition on the prohibition; no override of another provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-169-5",
+      "provision": "169(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the court's discretionary power, before issuing an appointment and if requested by the trustee, to require a deposit of funds or guarantee for the trustee's fees and disbursements on the discharge application."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial authority ('The court may ... require' / 'Le tribunal peut ... exiger'); 'power' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court's power to require funds or a guarantee for the trustee's fees and disbursements.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures timing (before issuing appointment), trustee's request, and 'as the court deems proper'.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-169-6",
+      "provision": "169(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'on obtaining or being served with an appointment' (formal service) whereas FR says 'Dès qu’il a obtenu une convocation ou qu’il en a reçu l’avis' (as soon as it obtained an appointment or received notice of it); shared meaning under Daoust covers receiving formal notice/service of the appointment, subject to the 15-day floor before the hearing. Both versions agree on sending notice to every known creditor 'at the creditor’s latest known address' / 'à sa dernière adresse connue'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall ... send' / 'communique'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the trustee's 15-day notice duty, form/manner, and recipients (delivery address omission is flagged under conditions).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Both statement and conditions omit the statutory delivery requirement that notice to every known creditor be sent 'at the creditor’s latest known address' ('à sa dernière adresse connue'), which is an operative manner-of-service requirement preserved in parallel rule BIA-168.1-4.",
+          "anchor": "to the Superintendent, the bankrupt and every known creditor, at the creditor’s latest known address."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "15 days before the hearing is accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing threshold only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-169-7",
+      "provision": "169(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('not available' / 'authorize any other person' / 'give such directions') and FR ('n’est pas libre' / 'autoriser toute autre personne' / 'donner les instructions') agree completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial authority ('the court may authorize ... and may give such directions'); 'power' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both branches of the court's power when the trustee is unavailable.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the trustee-unavailability condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170-1",
+      "provision": "170(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree across the chapeau and paragraphs (a)-(f), including EN 'date of the initial bankruptcy event' matching FR s. 2 defined term 'ouverture de la faillite' and EN 'unconditional order of discharge' matching FR 'ordonnance de libération pure et simple'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('shall ... prepare a report' / 'prépare un rapport'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully summarizes paragraphs (a)-(f) and explicitly marks the unencoded s. 2 gap ('date of the initial bankruptcy event').",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures prescribed circumstances/times, prescribed form, and coverage of paragraphs (a) to (f).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses 'date of the initial bankruptcy event' / 'ouverture de la faillite', which is distinct from BIA-2-DOB ('date of the bankruptcy'); correctly leaves defLinks empty.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170-1-R",
+      "provision": "170(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'whether or not they approve or disapprove' and cleaner FR 's’ils approuvent ou désapprouvent' express the same requirement that the report be accompanied by an inspectors' resolution stating approval or disapproval (with reasons if disapproving)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory requirement ('shall be accompanied ... shall be given' / 'est accompagné ... sont mentionnés'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Both EN and FR use passive/impersonal phrasing ('the report shall be accompanied by a resolution of the inspectors...'). While the inspectors adopt the resolution and state reasons for disapproval, the trustee prepares and submits the report and must ensure the resolution accompanies it; attributing the duty solely to 'the inspectors' is contestable.",
+          "anchor": "the report shall be accompanied by a resolution of the inspectors declaring whether or not they approve or disapprove of the report, and in the latter case the reasons of the disapproval shall be given."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the required inspectors' resolution and reasons for disapproval.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the conditional requirement to give reasons upon disapproval.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170-2-A",
+      "provision": "170(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In FR ('ainsi qu’aux créanciers qui en ont fait la demande au moins dix jours avant cette date'), the lack of a comma makes 'au moins dix jours avant cette date' syntactically ambiguous between when the trustee must forward copies and when creditors must request a copy. EN's parallel comma structure ('not less than two days, and forward ... not less than ten days, before the day appointed') resolves the ambiguity under R. v. Daoust in favour of a 10-day trustee forwarding deadline."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory filing and service obligation ('shall file ... and forward' / 'produit ... transmet'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both the 2-day court filing deadline and the 10-day copy-forwarding deadline to the Superintendent, bankrupt, and requesting creditors.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures pending application trigger, 2-day filing minimum, and 10-day forwarding minimum and recipients.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Both amounts (2 days and 10 days before the hearing) are accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing thresholds only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170-2-B",
+      "provision": "170(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both EN ('before proceeding to the discharge') and FR ('avant de procéder à la libération') agree and notably omit any possessive ('his or her' / 'sa propre') specifying whose discharge is meant, in contrast to s. 169(2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory filing and forwarding duty ('shall file ... and forward' / 'produit ... transmet'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Both EN ('before proceeding to the discharge') and FR ('avant de procéder à la libération') omit any possessive, unlike s. 169(2) ('his or her discharge' / 'sa propre libération'); narrowing this to 'the trustee's own discharge' introduces an interpretive gloss not present in the enacted text.",
+          "anchor": "in all other cases the trustee, before proceeding to the discharge, shall file the report in the court and forward a copy to the Superintendent."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Narrows the statutory wording 'before proceeding to the discharge' / 'avant de procéder à la libération' to 'Before the trustee proceeds to the trustee's own discharge', importing a gloss not expressed in either version of s. 170(2).",
+          "anchor": "in all other cases the trustee, before proceeding to the discharge, shall file the report in the court and forward a copy to the Superintendent."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170-3",
+      "provision": "170(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN explicitly cites 'the application referred to in subsection (2)' while FR refers generally to 'la demande de libération'; both confer the same discretion on the Superintendent to make a further or other report to the court."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permissive procedural standing to file a further or other report ('may make' / 'peut faire'); 'permission' is appropriate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Superintendent' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the Superintendent's permissive discretion to file a further or other report (condensing the near-synonymous 'or as in his opinion ought to be before the court').",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately scopes the rule to an application referred to in s. 170(2).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170-4",
+      "provision": "170(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('attend the court and be heard in person or by counsel') and FR ('assister à l’audition et se faire entendre personnellement ou se faire représenter par un avocat') agree completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permissive right of audience ('may attend ... and be heard' / 'peut assister ... et se faire entendre'); 'permission' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee or any creditor' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Verbatim-faithful statement of the permission.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions are attached in the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170-5",
+      "provision": "170(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN cites 'the application referred to in subsection (2)' while FR says 'la demande de libération'; both make the trustee's report evidence ('constitue une preuve') of the statements it contains."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Evidentiary characterization rule carried as 'definition' under the available rule kinds.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' under the definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that the trustee's report is evidence of the statements it contains.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately scopes the rule to the application referred to in s. 170(2).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170-6",
+      "provision": "170(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires written notice 'at or before the time appointed for hearing' whereas FR says 'à la date ou avant la date fixée pour l’audition' (date rather than time, contrasting with s. 170(7) FR 'à l’heure ou avant l’heure fixée'). Under R. v. Daoust and the purpose ('proposes at the hearing to dispute' / 'se propose d’objecter à l’audition'), the shared meaning is at or before the appointed hearing time."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notice requirement ('shall ... give notice' / 'donne ... un avis'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a bankrupt' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the bankrupt's duty to give written notice to the trustee specifying disputed statements at or before the hearing time.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures intent to dispute, timing (at or before the time appointed for the hearing), and written form.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170-7",
+      "provision": "170(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match closely, including 'at or before the time appointed' / 'à l’heure ou avant l’heure fixée' and notice with grounds to both trustee and bankrupt (neither version requires writing here, unlike s. 170(6))."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notice requirement ('shall give notice' / 'donne ... avis'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a creditor' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the creditor's notice duty, grounds, recipients (trustee and bankrupt), and hearing-time deadline.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures opposing on grounds outside the trustee's report and timing at or before the appointed hearing time.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170.1-1",
+      "provision": "170.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'either one or both of paragraphs 173(1)(m) and (n)' and inclusive FR 'aux alinéas 173(1)m) ou n)' agree on all triggers (individual bankrupt, creditor or trustee opposition only, solely s. 173(1)(m)/(n) grounds), prescribed form, official receiver recipient, and 5-day deadline (or further time allowed by official receiver)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation on the trustee ('shall send' / 'transmet'); 'duty' is accurate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the trustee' is accurate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all triggers, prescribed form, recipient (official receiver), 5-day deadline after would-be automatic discharge, and extension power.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures individual bankrupt, creditor/trustee opposer, sole s. 173(1)(m)/(n) grounds, 5-day or extended deadline, and prescribed form.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "5 days accurately encoded.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Timing limit only; no arithmetic formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The displacement edge sits on s. 168.2(2) where the 'unless' words appear; s. 170.1(1) itself states no override.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170.1-2",
+      "provision": "170.1(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN frames the subsection normatively ('A mediation is to be in accordance with prescribed procedures', where 'prescribed' under s. 2(b) means prescribed by the General Rules), while FR frames it declaratively as a reference/delegation ('La procédure de médiation est fixée par les Règles générales'). Shared meaning: mediation procedure is governed by the BIA General Rules."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "While EN's impersonal 'is to be in accordance with' can be read as a mandatory duty, FR ('La procédure de médiation est fixée par les Règles générales') states a declarative scope/reference rule pointing to the General Rules (closer to 'definition').",
+          "anchor": "La procédure de médiation est fixée par les Règles générales."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Neither EN ('A mediation is to be in accordance with prescribed procedures.') nor FR ('La procédure de médiation est fixée par les Règles générales.') names 'the parties to a mediation under s. 170.1' as the actor; BIA mediation procedures govern the mediator and official receiver as well as participants, and FR frames the rule impersonally at Act level.",
+          "anchor": "A mediation is to be in accordance with prescribed procedures."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Reflects the EN text and properly marks that the prescribed procedures (General Rules) are not encoded.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the prescribed-procedures requirement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or periods appear.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170.1-3",
+      "provision": "170.1(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree substantively: on mediation failure or bankrupt non-compliance with mediation conditions, the trustee must apply without delay for a hearing to be held within 30 days after the appointment or at a later time fixed by the court. Minor drafting differences: FR refers specifically to 'l’entente consécutive à la médiation' (the agreement resulting from mediation) and runs the timing clause in continuous prose without EN's paragraphs (a) and (b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation on the trustee ('the trustee shall without delay apply' / 'le syndic demande sans délai'); hearing timing is folded into the application rule.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee as the actor bearing the duty to apply.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both triggers, the duty to apply without delay, and the 30-day or court-fixed later hearing window; the parenthetical Part VI application clause is split into BIA-170.1-3-G.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both alternative triggers, the 'without delay' requirement, and the hearing window.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures the 30-day window (30/1 days) matching EN '30 days' and FR 'trente jours'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in this portion of s. 170.1(3) (the parenthetical clause is encoded in BIA-170.1-3-G).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170.1-3-G",
+      "provision": "170.1(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('apply, with any modifications that the circumstances require') and FR ('s’appliquant avec les adaptations nécessaires') agree that Part VI discharge-application provisions apply mutatis mutandis to a s. 170.1(3) application."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the application of Part VI discharge-application provisions to s. 170.1(3) applications; applicationGate fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for an applicationGate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that Part VI provisions on court discharge applications apply with necessary modifications to a s. 170.1(3) application.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the mutatis mutandis qualification ('With any modifications that the circumstances require').",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in this clause.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, an application gate carries an edge (subjectTo, targetEncoded=false when aiming at 'this Part') to the gated provisions where the gating words appear; leaving overrides empty disconnects this mutatis mutandis incorporation/adaptation from Part VI discharge provisions, though positive incorporation is an imperfect fit for subjectTo.",
+          "anchor": "the provisions of this Part relating to applications to the court in relation to the discharge of a bankrupt apply, with any modifications that the circumstances require, in respect of an application to the court under this subsection"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170.1-4-a",
+      "provision": "170.1(4)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree substantively on the trustee's duty to issue/send a prescribed-form certificate releasing the bankrupt from debts other than s. 178(1) debts upon compliance with mediation conditions. Structural note: FR combines EN's paragraphs (a) and (b) into a single unsplit subsection (4) and refers to 'l’entente consécutive à la médiation'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee ('shall without delay ... issue' / 'transmet ... dès que').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the condition, timing, prescribed form, release of debts, and s. 178(1) exclusion.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures bankrupt compliance with mediation conditions, without delay, and prescribed form.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly encodes the exception edge to 178(1) (targetEncoded=true) with exact verbatim words 'other than those referred to in subsection 178(1)'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170.1-4-b",
+      "provision": "170.1(4)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('send a copy of the certificate of discharge to the Superintendent') and FR ('et il en remet un double au surintendant') agree substantively; FR has no separate (b) designation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the trustee's duty to send a copy of the certificate of discharge without delay to the Superintendent.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures bankrupt compliance with mediation conditions and without delay.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in paragraph (b).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-170.1-5",
+      "provision": "170.1(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match verbatim in meaning: documents in a mediation file form part of the records referred to in s. 11.1(2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Classification/scope provision ('form part of') fitting the definition convention under rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for a definition/classification rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the rule and explicitly marks s. 11.1(2) as not encoded.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the scope of documents covered.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words; cross-reference to s. 11.1(2) is recorded in statement.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-171-1",
+      "provision": "171(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree across the chapeau and paragraphs (a) through (d), including the two-month deadline (or longer period allowed by the Superintendent), required corporate/control details, deficiency and unaccounted disappearance inquiry, nine enumerated probable causes, and supporting facts/information."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee ('the trustee shall ... prepare ... and file' / 'le syndic ... prépare ... et produit').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Compresses paragraphs (a)–(d) generally well, but omits distinct statutory particulars: (1) addresses of corporate directors and officers under para. (a), (2) that the deficiency be 'satisfactorily' accounted for and that any substantial disappearance of property be 'not accounted for' under para. (b), and (3) that 'other probable cause' must be specified under para. (c)(ix).",
+          "anchor": "the names and addresses of the directors and officers of the corporation"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the Superintendent's request, the two-month or extended deadline, prescribed form, and prior consultation with inspectors and other persons for the causes opinion.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures the 2-month deadline (2/1 months) matching EN 'two months' and FR 'deux mois'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in s. 171(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-171-2",
+      "provision": "171(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN specifies 'by prepaid registered or certified mail', whereas FR says 'par courrier recommandé ou certifié' without mentioning prepayment ('affranchi'). Under R. v. Daoust, the narrower EN requirement (prepaid registered or certified mail) supplies the shared operational meaning. Otherwise EN and FR agree fully."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee to prepare and send the separate report.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures immediate preparation in prescribed form, content limited to paras. 171(1)(a) and (b), delivery method and marking, and recipients.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures immediacy, prescribed form, and mailing/envelope requirements.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in s. 171(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-171-3",
+      "provision": "171(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('After the expiration of two months ... and not later than three months after that date') and FR ('au plus tôt deux mois et au plus tard trois mois suivant la date de production') agree on the 2-to-3-month filing window with the official receiver."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee ('the trustee shall file' / 'Le syndic remet').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 2-to-3-month window from Superintendent filing and the duty to file the s. 171(2) report with the official receiver.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the lower bound (after expiration of two months) and upper bound (not later than three months).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures both 2/1 months and 3/1 months accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words sit in s. 171(3) (the notwithstanding edge properly sits on s. 171(4)).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-171-4",
+      "provision": "171(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely: notwithstanding s. 171(3), if served before filing with a court application by a person named under paras. (1)(a) and (b) in the s. 171(2) report to alter it or dispense with s. 171(3), the trustee shall not/may not file except as directed by the court."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition ('the trustee shall not file ... except as may be directed by the court' / 'le syndic ne peut produire ... sauf selon les instructions').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the timing, service trigger, applicant class, relief sought, prohibition, and court-direction carve-out.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures pre-filing timing, service of the application by a named person for alteration or dispensation, and the internal court-direction carve-out.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly encodes the notwithstanding edge targeting 171(3) (targetEncoded=true) with verbatim words 'Notwithstanding subsection (3)'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-171-5",
+      "provision": "171(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree exactly on the trustee's duty to inform the Superintendent of any court-directed alteration to the report to be filed under s. 171(3)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee ('the trustee shall inform' / 'le syndic informe').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee (with the Superintendent's companion duty split into BIA-171-5-B).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the trustee's duty to inform the Superintendent of any court-directed alteration.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the court-directed alteration trigger.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-171-5-B",
+      "provision": "171(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree exactly on the Superintendent's duty to alter the report made by the trustee accordingly."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the Superintendent ('the Superintendent shall alter' / 'le surintendant modifie').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the Superintendent.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the Superintendent's duty to alter the trustee's report accordingly.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the trigger following the trustee's notification of a court-directed alteration.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-171-6-A",
+      "provision": "171(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree fully on the trustee's immunity from liability for statements made or opinions expressed in good faith and made or purporting to be made under s. 171."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory immunity/exoneration taking the trustee out of liability; exemption is appropriate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the trustee's non-liability for good-faith statements or opinions under s. 171.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both good faith and 'made or purporting to be made' under s. 171.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-171-6-B",
+      "provision": "171(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree fully on immunity for any person publishing or referring to matters in the trustee's report to the official receiver after it is filed."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory exoneration from liability; exemption is appropriate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies 'any person'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the post-filing publication/reference immunity.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the post-filing timing condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172-1",
+      "provision": "172(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the court's discretionary discharge powers for bankrupts other than those referred to in s. 172.1: absolute grant/refusal, suspended absolute order, or conditional order regarding future earnings/income or after-acquired property."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial authority ('the court may' / 'le tribunal peut'); power is right.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 172.1 carve-out and all three discretionary outcomes in paragraphs (a)–(c).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the hearing context, non-s. 172.1 status, and the three alternative orders.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly encodes the exception edge for 'other than a bankrupt referred to in section 172.1' targeting encoded gate 172.1(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Section 172(1) does not itself use BIA-2-DOB or 'personal income tax debt' (which s. 172.1(8) defines for s. 172.1).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172-2",
+      "provision": "172(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('The court shall, on proof...') and FR (present indicative 'refuse', 'suspend', 'exige') agree that proof of a s. 173 fact obliges the court to refuse, suspend, or impose conditions on discharge (no absolute discharge). Both marginal notes loosely refer to 'powers'/'peut', which are non-enacted text."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('The court shall' / French mandatory indicative) removing absolute discharge once a s. 173 fact is proved.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the proof trigger, permitted modes of proof, and all three mandatory alternatives.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures proof of any s. 173 fact, permitted modes of proof, and the choice among paragraphs (a)–(c).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override keywords appear in s. 172(2)'s text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172-3",
+      "provision": "172(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match exactly: after the expiration of one year after an order under s. 172, if the bankrupt satisfies/proves to the court there is no reasonable probability of complying, the court may modify the order or any substituted order as it thinks fit."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority ('the court may modify' / 'le tribunal peut modifier'); power is right.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the one-year waiting period, evidentiary threshold, and modification power.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the one-year expiry and the no-reasonable-probability showing.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 1/1 year matching 'one year' / 'une année'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172-4",
+      "provision": "172(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree that the powers of suspending and attaching conditions to discharge may be exercised concurrently."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Confers/confirms concurrent exercise of the court's statutory powers.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the rule.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional rule; empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-1",
+      "provision": "172.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on both cumulative inclusive thresholds: $200,000 or more ('deux cent mille dollars ou plus') of personal income tax debt ('dette fiscale impayée') representing 75% or more ('soixante-quinze pour cent ou plus') of total unsecured proven claims, gating the delayed hearing periods in paragraphs (a)–(c)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Application gate establishing the dual threshold for the s. 172.1 personal income tax debtor regime.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for an applicationGate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both inclusive thresholds and transparently notes that they are tests rather than computations.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states both inclusive conditions ('or more') and their conjunction ('Both conditions together').",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Both 200000/1 dollars and 75/100 ratio are exact.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Thresholds are comparison tests rather than computed output formulas; null is properly explained.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in the enacted text of s. 172.1(1) (the exception edge properly sits on s. 172(1); the marginal note 'Exception' is not enacted text).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-172.1-8 for 'personal income tax debt' / 'dette fiscale'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-1-a-i",
+      "provision": "172.1(1)(a)(i)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'under the laws of Canada or of any prescribed jurisdiction', whereas FR says 'sous le régime du droit canadien ou de tout pays prescrit' ('any prescribed country', narrower than 'jurisdiction'). Under R. v. Daoust, both are bounded by what is actually prescribed in the Rules, aligning on prescribed jurisdictions/countries. Also EN omits 'the' in 'date of bankruptcy' while FR uses the exact defined term 'date de la faillite'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition ('may not be held before the expiry of' / 'ne peut se tenir avant l’expiration').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court as the body prohibited from holding the hearing early.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 9-month waiting period for a first-time s. 172.1 bankrupt with no s. 68 payments during those 9 months and explains the s. 68 cross-reference.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures s. 172.1(1) status, first-time bankruptcy, no s. 68 payment requirement during the 9 months, and the 9-month expiry.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 9/1 months accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the s. 68 reference is a factual condition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB ('date of [the] bankruptcy' / 'date de la faillite') and BIA-172.1-8 (from the shared s. 172.1(1) chapeau).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-1-a-ii",
+      "provision": "172.1(1)(a)(ii)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same EN/FR difference in paragraph (a) chapeau: EN 'prescribed jurisdiction' vs FR 'pays prescrit' ('prescribed country'), resolved by prescription under R. v. Daoust; EN 'date of bankruptcy' vs FR 'date de la faillite'. Period of 21 months agrees in both languages."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition against holding the hearing before 21 months expire.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 21-month waiting period for any other first-time bankrupt under s. 172.1(1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures s. 172.1(1) status, first-time bankruptcy, residual branch ('in any other case'), and 21-month expiry.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 21/1 months accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB and BIA-172.1-8 (shared s. 172.1(1) chapeau).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-1-b-i",
+      "provision": "172.1(1)(b)(i)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same EN/FR difference in paragraph (b) chapeau: EN 'prescribed jurisdiction' vs FR 'pays prescrit' ('prescribed country'), resolved by prescription under R. v. Daoust; EN 'date of bankruptcy' vs FR 'date de la faillite'. Period of 24 months and s. 68 condition agree in both languages."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition against holding the hearing before 24 months expire.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 24-month period for a second-time bankrupt with no s. 68 payments during those 24 months.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures s. 172.1(1) status, one prior bankruptcy, no s. 68 payment requirement during the 24 months, and 24-month expiry.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 24/1 months accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB and BIA-172.1-8 (shared s. 172.1(1) chapeau).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-1-b-ii",
+      "provision": "172.1(1)(b)(ii)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same EN/FR difference in paragraph (b) chapeau: EN 'prescribed jurisdiction' vs FR 'pays prescrit' ('prescribed country'), resolved by prescription under R. v. Daoust; EN 'date of bankruptcy' vs FR 'date de la faillite'. Period of 36 months agrees in both languages."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition against holding the hearing before 36 months expire.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 36-month period for any other second-time bankrupt under s. 172.1(1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures s. 172.1(1) status, one prior bankruptcy, residual branch, and 36-month expiry.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 36/1 months accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB and BIA-172.1-8 (shared s. 172.1(1) chapeau).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-1-c",
+      "provision": "172.1(1)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match exactly: for any other bankrupt referred to in s. 172.1(1), 36 months after 'the date of the bankruptcy' / 'la date de la faillite'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition against holding the hearing before 36 months expire.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 36-month period for any other s. 172.1(1) bankrupt.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures s. 172.1(1) status, exclusion from paras. (a) and (b), and 36-month expiry.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 36/1 months accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB and BIA-172.1-8 (shared s. 172.1(1) chapeau).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-2",
+      "provision": "172.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match completely on the trustee's duty to apply for a hearing appointment on five days' notice before the trustee's own discharge and before the first possible hearing day."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee ('the trustee must ... apply' / 'le syndic doit ... demander').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both timing limits, five days' notice, and the duty to apply for a hearing appointment.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures s. 172.1(1) bankrupt status, dual timing conditions, and five days' notice.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 5/1 days accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links BIA-172.1-8 ('personal income tax debt'), which does not appear in the text of s. 172.1(2) (it only cross-references 'a bankrupt referred to in subsection (1)'). While transitively relevant through s. 172.1(1), it is not a direct term use in this subsection (contrast s. 172.1(5)–(7), which omit BIA-172.1-8).",
+          "anchor": "in respect of a bankrupt referred to in subsection (1)"
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-3",
+      "provision": "172.1(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree substantively: subject to s. 172.1(4), the court must refuse, suspend, or impose conditions on discharge (no absolute discharge). Minor drafting difference: EN specifies 'referred to in subsection (1)' while FR simply says 'la demande de libération'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty ('the court shall' / French mandatory indicative) restricting the court to paragraphs (a)–(c).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 172.1(4) qualification, all three mandatory outcomes, and the unavailability of absolute discharge.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the hearing of a s. 172.1(1) application and the three alternative orders.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly encodes subjectTo edge targeting 172.1(4) (targetEncoded=true) with verbatim words 'subject to subsection (4)'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links BIA-172.1-8 ('personal income tax debt'), which does not appear in the text of s. 172.1(3) (EN refers to 'subsection (1)' and FR says 'la demande de libération'). Transitive rather than direct term usage (contrast s. 172.1(5)–(7), which omit BIA-172.1-8).",
+          "anchor": "On the hearing of an application for a discharge referred to in subsection (1)"
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-4",
+      "provision": "172.1(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the four mandatory factors the court must take into account when deciding the application."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty ('the court must take into account' / 'le tribunal prend en considération').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes the duty and all four mandatory factors (a)–(d).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Lists the four substantive factors (a)–(d) that form the content of the court's duty rather than preconditions, while omitting the provision's actual triggering condition ('In making a decision in respect of the application').",
+          "anchor": "In making a decision in respect of the application, the court must take into account"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-172.1-8; 'personal income tax debt' / 'dette fiscale' appears three times in s. 172.1(4).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-5",
+      "provision": "172.1(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree that an order suspending discharge under s. 172.1 must require monthly income and expense statements to the trustee and filing of all legally required returns of income."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the court ('the court shall, in the order, require' / 'le tribunal précise dans l’ordonnance').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the suspension trigger and both mandatory order terms.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger ('The court makes an order suspending the discharge').",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures the 1/1 month interval corresponding to EN 'each month' and FR 'mensuellement'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not directly use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-6",
+      "provision": "172.1(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match exactly on the court's power to modify an order (or substituted order) made under s. 172.1 after one year where there is no reasonable probability of compliance."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial power ('the court may modify' / 'le tribunal peut modifier').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the one-year period, compliance-probability showing, and modification power.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the one-year expiry and the bankrupt's evidentiary showing.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 1/1 year accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not directly use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-7",
+      "provision": "172.1(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree that the powers of suspending and attaching conditions to discharge may be exercised concurrently (noting a minor singular/plural typographical quirk in official FR 'Le pouvoir ... peuvent')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Confers/confirms concurrent exercise of the court's powers.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the rule.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional rule; empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not directly use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-172.1-8",
+      "provision": "172.1(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('personal income tax debt') and FR ('dette fiscale') define the same scope for s. 172.1: federal ITA s. 223(1) amount payable without reference to paras. (b) to (c), plus similar provincial individual income tax, including interest, penalties, and fines, excluding corporate obligations for which the individual is liable as a director or former director. Minor stylistic difference: EN includes 'for greater certainty' where FR uses bare 'y compris'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition of 'personal income tax debt' for s. 172.1.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for a definition.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the federal/provincial components, exclusion of ITA s. 223(1)(b)–(c), inclusion of interest/penalties/fines, director-liability exclusion, and explicitly marks ITA s. 223(1) as not encoded.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures scope ('For the purpose of section 172.1'), inclusion of interest/penalties/fines, and exclusion of corporate director liability.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Correctly encodes the forGreaterCertainty edge with verbatim EN words, but omits an external exception edge (targetEncoded=false) for 'without reference to paragraphs (b) to (c)' ('compte non tenu des alinéas b) à c)'), which actively carves out ITA s. 223(1)(b)–(c) from the incorporated statutory definition.",
+          "anchor": "without reference to paragraphs (b) to (c)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Self-defining rule; does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-a",
+      "provision": "173(1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('not of a value equal to fifty cents on the dollar') and FR ('n’est pas égale à cinquante cents par dollar') match exactly, including the identical 'unless' / 'à moins que' defence for circumstances for which the bankrupt cannot justly be held responsible."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one of the 'facts referred to in section 172'; definition is right.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for a definition.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 50-cents-on-the-dollar fact, the 'unless' defence, and the interaction with s. 174.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately notes strictness below 50 cents on the dollar ('not of a value equal to') and the 'unless' defence.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 50/100 ratio accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Ratio threshold test rather than a computation; null is properly explained.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'unless' clause is an internal defence carried in conditions; s. 174's deeming edge belongs on s. 174.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-b",
+      "provision": "173(1)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN specifies the start of the look-back period unambiguously as 'the day that is three years before the date of the initial bankruptcy event' (rolling 3-year window), whereas FR says 'du premier jour de la troisième année précédant l’ouverture de la faillite' (literally ambiguous between the rolling 3-year anniversary and the first day of the third preceding calendar year). Under R. v. Daoust, the unambiguous EN text fixes the shared meaning as the rolling 3-year period."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines a s. 172 fact; definition is right.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for a definition.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the omission-to-keep-books fact, the inclusive 3-year-before-initial-bankruptcy-event to date-of-bankruptcy window, and marks 'date of the initial bankruptcy event' (s. 2) as not encoded.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the usual-and-proper-books standard and the exact inclusive look-back period.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures 3/1 years accurately.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in para. (b) (the s. 173(2) farmer exception edge sits on s. 173(2)).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links BIA-2-DOB for 'date of the bankruptcy' / 'date de la faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-c",
+      "provision": "173(1)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('continued to trade after becoming aware of being insolvent') and FR ('continué son commerce après avoir pris connaissance de son insolvabilité') match exactly."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines a s. 172 fact; definition is right.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for a definition.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 172 fact.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the knowledge-of-insolvency condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in para. (c) (the s. 173(2) farmer exception sits on s. 173(2)).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-d",
+      "provision": "173(1)(d)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'failed to account satisfactorily for' means failing to give a satisfactory explanation/accounting for losses or deficiencies, whereas FR 'n’a pas tenu un compte satisfaisant des' literally reads like failing to keep a satisfactory record/account (overlapping with bookkeeping under para. (b)). Under R. v. Daoust and read alongside para. (b) and s. 171(1)(b), the shared purposive meaning is failing to satisfactorily explain/account for any loss or deficiency of assets."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines a s. 172 fact; definition is right.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard 'the Act' actor for a definition.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the failure to account satisfactorily for a loss or deficiency of assets.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate preconditions; empty list is right.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is appropriate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB or BIA-172.1-8.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-e",
+      "provision": "173(1)(e)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on all four conduct grounds for bringing on or contributing to the bankruptcy (rash and hazardous speculations, unjustifiable extravagance in living, gambling, culpable neglect of business affairs)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Catalogues one of the statutory facts referred to in s. 172; definition fits rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes all four grounds in 173(1)(e).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate threshold, temporal window, or carve-out beyond the conduct stated.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, deeming, exception, or saving wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not reference the encoded defined term BIA-2-DOB ('date of the bankruptcy').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-f",
+      "provision": "173(1)(f)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('any of the bankrupt’s creditors', 'properly brought against the bankrupt') and FR ('l’un de ses créanciers', 'régulièrement intentée contre lui') align closely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully summarizes putting creditors to unnecessary expense by a frivolous or vexatious defence to an action properly brought.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions or carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-g",
+      "provision": "173(1)(g)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN specifies a rolling start date ('beginning on the day that is three months before the date of the initial bankruptcy event'), whereas FR reads 'du premier jour du troisième mois précédant l’ouverture de la faillite' (literally the first day of the third preceding calendar month, which can start earlier and sweep wider). Under R. v. Daoust, the shared meaning aligns with EN's narrower rolling three-month window; both versions include both endpoints through the date of the bankruptcy."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the conduct, the inclusive three-month-to-DOB window (matching the EN shared meaning), and marks the unencoded s. 2 gap for 'date of the initial bankruptcy event'.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the full inclusive temporal window from three months before the initial bankruptcy event to the date of the bankruptcy.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 3-month look-back accurately as [3, 1].",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula required.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links BIA-2-DOB ('date of the bankruptcy' / 'date de la faillite'), which appears in the provision.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-h",
+      "provision": "173(1)(h)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same EN/FR look-back start divergence as 173(1)(g): EN ('the day that is three months before the date of the initial bankruptcy event') vs FR ('du premier jour du troisième mois précédant l’ouverture de la faillite'). Under R. v. Daoust, the shared meaning follows EN's narrower rolling three-month window; 'unable to pay debts as they became due' and 'undue preference' match FR ('ne pouvait pas acquitter ses dettes à leur échéance', 'préférence injuste')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the undue preference conduct and insolvency requirement, with the full inclusive window spelled out in conditions and the s. 2 gap marked.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the inclusive look-back window and the inability-to-pay-debts-as-they-became-due condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 3-month look-back accurately as [3, 1].",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula required.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links BIA-2-DOB ('date of the bankruptcy' / 'date de la faillite').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-i",
+      "provision": "173(1)(i)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same EN/FR look-back start divergence as 173(1)(g) and (h) ('the day that is three months before' vs 'du premier jour du troisième mois précédant'); shared meaning under R. v. Daoust follows EN's narrower rolling three-month window. The fifty-cents-on-the-dollar purpose clause matches in EN and FR."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures incurring liabilities to bring assets to 50 cents on the dollar of unsecured liabilities within the window, and marks the unencoded s. 2 term.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the inclusive temporal window accurately.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records both the 3-month look-back ([3, 1]) and the 50 cents on the dollar ratio ([50, 100]).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose ratio threshold with no computed formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in 173(1)(i); the s. 174 deeming edge properly sits on BIA-174.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links BIA-2-DOB ('date of the bankruptcy' / 'date de la faillite').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-j",
+      "provision": "173(1)(j)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on prior bankruptcy or prior proposal to creditors."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures prior bankruptcy or proposal to creditors.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-k",
+      "provision": "173(1)(k)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('fraud or fraudulent breach of trust') and FR ('fraude ou d’abus frauduleux de confiance') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures fraud or fraudulent breach of trust.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-l",
+      "provision": "173(1)(l)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on committing an offence under the Act or any other statute in connection with the bankrupt's property, bankruptcy, or proceedings."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully summarizes 173(1)(l).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Connection requirement is built directly into the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-m",
+      "provision": "173(1)(m)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('failed to comply with a requirement to pay imposed under section 68') and FR ('n’a pas fait les versements établis en application de l’article 68') express the same non-compliance fact."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states failure to comply with a s. 68 payment requirement and properly marks the cross-block reference.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts (68 is a section number).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-reference to s. 68 is not an override.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-n",
+      "provision": "173(1)(n)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on choosing bankruptcy rather than a proposal where the bankrupt could have made a viable proposal."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the conduct and viability condition.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the statutory condition that the bankrupt could have made a viable proposal.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-1-o",
+      "provision": "173(1)(o)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('the duties imposed on the bankrupt under this Act') and FR ('les autres obligations qui lui sont imposées au titre de la présente loi') agree in substance; FR's 'autres' simply reflects duties not already enumerated in earlier paragraphs."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definitional catalogue item for s. 172 facts.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states failure to perform Act duties or comply with any court order.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-173-2",
+      "provision": "173(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('principal occupation and means of livelihood') and FR ('principale activité — et la principale source de revenu') agree; FR explicitly repeats 'principale' before source of income, reinforcing the shared meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Genuinely carves out an exempt class (farmers) from paragraphs 173(1)(b) and (c), rather than gating another rule's general application.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Plain-language class label ('a bankrupt whose principal occupation was farming'), with the full statutory qualification in statement and conditions.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the exemption from 173(1)(b) and (c) and marks the unencoded s. 2 term ('date of the initial bankruptcy event').",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states principal occupation and means of livelihood on the date of the initial bankruptcy event was farming or tillage of the soil.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two exception edges targeting 173(1)(b) and 173(1)(c) with verbatim words and note on first edge per rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses 'date of the initial bankruptcy event' (unencoded), not BIA-2-DOB ('date of the bankruptcy').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-174",
+      "provision": "174",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on deeming assets equal to 50 cents on the dollar for s. 173 where the court is satisfied of past, likely, or due-care realization ('with due care in realization' / 'si avait été exercée la prudence voulue')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule encoded as definition per rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 173 deeming rule and all three realization prongs.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the 'For the purposes of section 173' scope and the court-satisfaction test across all three realization prongs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 50 cents on the dollar ratio accurately as [50, 100].",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula required.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single deeming edge with targetEncoded=false and verbatim words; only one deeming appears in s. 174.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-175-1",
+      "provision": "175(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('A statutory disqualification on account of bankruptcy ceases ... misfortune without any misconduct on his part') and FR ('Une incapacité établie par un texte de loi quelconque, en raison de faillite, cesse ... d’un malheur, sans mauvaise conduite de la part du failli') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Removes a discharged bankrupt holding a misfortune certificate from statutory disqualifications; exemption fits rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the discharged bankrupt as beneficiary of the exemption.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states cessation of statutory disqualification and marks that the disqualifications live in external unencoded statutes.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures obtaining discharge from the court with the misfortune-without-misconduct certificate.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "External exception edge (targetEncoded=false) properly captures cessation of disqualifications imposed by other statutes.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-175-2",
+      "provision": "175(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('The court may, if it thinks fit, grant a certificate mentioned in subsection (1)') and FR ('Le tribunal peut, s’il le juge à propos, accorder le certificat mentionné au paragraphe (1)') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial grant authority is a power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly names 'the court'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court's discretionary power to grant the s. 175(1) certificate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the statutory discretionary trigger ('If the court thinks fit').",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-175-2-A",
+      "provision": "175(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('a refusal to grant such a certificate is subject to appeal') and FR ('appel peut être interjeté du refus d’accorder ce certificat') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Conferring a right/permission to appeal ('appel peut être interjeté') fits permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A bankrupt seeking the certificate is the affected party entitled to appeal a refusal.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that refusal to grant the certificate is subject to appeal.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger that the court has refused to grant the certificate.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Subject to appeal' confers appealability, not a statutory override of another rule.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-176-1-a",
+      "provision": "176(1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('terms or conditions or on the bankrupt consenting to judgment', 'earnings and after-acquired property and income') and FR ('subordonnément à des conditions, ou sur le consentement du failli à un jugement', 'gains et de ses biens et revenus subséquemment acquis') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('the bankrupt shall' / 'le failli doit') is a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Plain-language label for the s. 176(1) bankrupt, with the consent-to-judgment branch explicitly stated in statement and conditions.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the continuing disclosure duty to the trustee.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the chapeau trigger (terms, conditions, or consenting to judgment) and the duration limit (until satisfied).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-176-1-b",
+      "provision": "176(1)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires particulars of property or income acquired 'subsequent to the order for his discharge', whereas FR says 'subséquemment à sa libération'. Because the chapeau applies until the conditions or judgment are satisfied (before absolute discharge takes effect), FR's shorthand shares the precise EN meaning: subsequent to the conditional order of discharge."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory annual filing obligation ('shall ... file') is a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches s. 176(1) bankrupt.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the annual sworn statement filing duty in court and with the trustee.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger, duration limit, 'not less than once a year' frequency, and verification under oath.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 1-year filing interval as [1, 1] ('not less than once a year' / 'au moins une fois chaque année').",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula required.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-176-1-b-X",
+      "provision": "176(1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN joins the examination power with ', and' at the end of 176(1)(b), while FR sets it off as a separate sentence within 176(1) ('Le syndic ou tout créancier peut exiger...'); substantively both confer the same examination-under-oath power."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authority to require the bankrupt to attend for examination under oath is a power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly names 'the trustee or any creditor'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures all subjects of examination under oath (facts in the statement, earnings, income, after-acquired property, dealings).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Unlike sibling rules BIA-176-1-a and BIA-176-1-b, conditions compresses the s. 176(1) chapeau into 'The bankrupt is subject to a conditional order of discharge', omitting the explicit 'on the bankrupt consenting to judgment' branch and the 'until the terms, conditions or judgment is satisfied' boundary.",
+          "anchor": "Where an order is granted on terms or conditions or on the bankrupt consenting to judgment, the bankrupt shall, until the terms, conditions or judgment is satisfied,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-176-2",
+      "provision": "176(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on all four default grounds and the court's discretionary power to revoke the discharge order on application of the trustee or any creditor (FR renders 'examination' as 'examen' here vs 'être interrogé' in 176(1), referring to the same proceeding)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial authority to revoke the discharge order is a power (the marginal note 'Penalty' is not enacted text).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly names 'the court'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes the four defaults, applicant requirement, and revocation power (using 'as required' to point to the statutory scope).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory subject-matter extent limit on the fourth default ground: failing to answer all questions fully and accurately is limited to questions 'with respect to his earnings, income, after-acquired property or dealings' (and attendance is 'when required to do so').",
+          "anchor": "to answer all questions fully and accurately with respect to his earnings, income, after-acquired property or dealings,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording; judicial revocation is a power, not a statutory override edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-176-3",
+      "provision": "176(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('all payments on account thereof shall be made to the trustee for distribution to the creditors') and FR ('tout versement à valoir sur ce dividende ou cette somme est fait au syndic pour distribution aux créanciers') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory payment routing requirement ('shall be made to the trustee') is a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The conditionally discharged bankrupt ordered to make the payment bears the payment duty.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that payments under such a conditional discharge must be made to the trustee for distribution to creditors.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the conditional discharge order providing for payment of a further dividend or sum of money by the bankrupt.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1",
+      "provision": "178(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('An order of discharge does not release the bankrupt from') and FR ('Une ordonnance de libération ne libère pas le failli :') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition fits rule-shape.md ('something must not be done or may not happen'): release of listed debts by an order of discharge may not happen.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Rule-shape.md reserves actor 'the Act' for definition rules; for a prohibition mirroring BIA-178-2 (which uses 'a discharged bankrupt'), the actor bearing the norm is 'a discharged bankrupt' or 'an order of discharge' rather than 'the Act'.",
+          "anchor": "An order of discharge does not release the bankrupt from"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the chapeau effect covering paragraphs 178(1)(a) to (h).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional chapeau conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Contains no override words of its own; the subordination edge properly sits on BIA-178-2 ('Subject to subsection (1)').",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-a",
+      "provision": "178(1)(a)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Substantial structural divergence on the penal/offence qualifier: EN attaches 'in respect of an offence' to the first limb ('imposed by a court in respect of an offence') and leaves the second limb unqualified ('any debt arising out of a recognizance or bail'), whereas FR omits 'in respect of an offence' from the first limb ('infligée ou rendue par un tribunal') and attaches 'en matière pénale' to the second limb ('d’un engagement ou d’un cautionnement en matière pénale'). Under R. v. Daoust, the shared meaning narrows the first limb to court orders in respect of an offence (EN) and the second limb to penal recognizance or bail debts (FR)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released debts under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures both limbs of 178(1)(a) following EN structure.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Lists 'Imposed by a court in respect of an offence' as an unscoped condition on the entire rule, wrongly applying it to the second disjunctive limb ('any debt arising out of a recognizance or bail'), whereas in the text it qualifies only the first limb (fine, penalty, restitution, or similar order).",
+          "anchor": "imposed by a court in respect of an offence, or any debt arising out of a recognizance or bail;"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-a.1",
+      "provision": "178(1)(a.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('award of damages by a court in civil proceedings ... bodily harm intentionally inflicted, or sexual assault, or wrongful death resulting therefrom') and FR ('indemnité accordée en justice dans une affaire civile ... lésions corporelles causées intentionnellement ou pour agression sexuelle ... décès découlant de celles-ci') align on the same civil-damages scope."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released debts under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures all subparagraphs (i) and (ii).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the civil court award condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-b",
+      "provision": "178(1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('alimony or alimentary pension') and FR ('pension alimentaire') are bijural equivalents."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released debts under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states 178(1)(b).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-c",
+      "provision": "178(1)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on judicial decisions respecting affiliation/support/maintenance and agreements for maintenance and support of a spouse, former spouse, former common-law partner, or child living apart from the bankrupt."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released debts under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures both the judicial-decision branch and the agreement branch, including the exact beneficiary list.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Properly scopes the living-apart requirement to the agreement branch.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-d",
+      "provision": "178(1)(d)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR are harmonized bijural equivalents; FR explicitly partitions Quebec ('à titre de fiduciaire ou d’administrateur du bien d’autrui') and 'dans les autres provinces, à titre de fiduciaire' (where 'provinces' includes territories under the Interpretation Act)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released debts under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all four misconduct heads and both the fiduciary and Quebec bijural capacities.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the fiduciary / Quebec trustee or administrator capacity condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-e",
+      "provision": "178(1)(e)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on obtaining property or services by false pretences or fraudulent misrepresentation and the carve-out for equity claims ('réclamation relative à des capitaux propres')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released debts under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the rule, the equity-claim carve-out, and marks the unencoded s. 2 term.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Properly captures the internal carve-out ('other than a debt or liability that arises from an equity claim') per rule-shape.md.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Internal carve-out narrowing the class belongs in conditions, not overrides.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-f",
+      "provision": "178(1)(f)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on dividend liability for undisclosed provable claims and the 'unless' carve-out where the creditor had notice or knowledge and failed to take reasonable action to prove the claim."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released liabilities under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes the dividend liability and the 'unless' carve-out.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both non-disclosure to the trustee and the creditor-notice/inaction carve-out.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Internal 'unless' carve-out belongs in conditions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-g",
+      "provision": "178(1)(g)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the federal and provincial student loan scope and the seven-year bar ('before ... or within seven years after' / 'avant ... ou dans les sept ans suivant cette date'). Minor drafting differences: FR places 'consenti ou garanti' across all three loan regimes while EN mentions guarantees in the provincial clause, and FR says 'lorsque la faillite est survenue' for EN's 'where the date of bankruptcy of the bankrupt occurred'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released debts under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the student loan bar (before ceasing to be a student or within seven years after) and marks the unencoded student-loan statutes.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both subparagraphs (i) and (ii) and the 'under the applicable Act or enactment' determination.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 7-year bar accurately as [7, 1].",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula required.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording in 178(1)(g).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links BIA-2-DOB for 'date of bankruptcy' / 'la faillite est survenue'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-g.1",
+      "provision": "178(1)(g.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on Apprentice Loans Act debts and the seven-year bar before or after ceasing to be an eligible apprentice under that Act."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released debts under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the Apprentice Loans Act 7-year bar and marks the unencoded Act.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both subparagraphs (i) and (ii) and determination under that Act.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 7-year bar accurately as [7, 1].",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula required.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording in 178(1)(g.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links BIA-2-DOB for 'date of bankruptcy' / 'la faillite est survenue'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1-h",
+      "provision": "178(1)(h)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on interest owed in relation to any amount referred to in paragraphs (a) to (g.1)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines one class of non-released debts under 178(1).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states 178(1)(h) including the full range (a) to (g.1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No extra conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override wording.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-1.1",
+      "provision": "178(1.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Boundary comparator divergence on the 5-year waiting period: EN specifies strict inequality ('At any time after five years after the day on which a bankrupt ... ceases', i.e. > 5 years), whereas FR specifies inclusive inequality ('n’est plus ... depuis au moins cinq ans', i.e. >= 5 years, permitting application on the 5th anniversary day). Under R. v. Daoust, the shared meaning is the narrower EN threshold (> 5 years). Good-faith and financial-difficulty prongs agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial relief order ('the court may, on application, order') is a power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly names 'the court'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes the 5-year hardship relief power (following the narrower EN shared meaning) and marks the unencoded student and apprentice loan statutes.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits three statutory conditions from the chapeau: (1) that the bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1), (2) that ceasing to be a student or eligible apprentice is determined 'under the applicable Act or enactment', and (3) the judicial satisfaction standard ('if the court is satisfied that') governing paragraphs (a) and (b).",
+          "anchor": "a bankrupt who has a debt referred to in paragraph (1)(g) or (g.1) ceases to be a full- or part-time student or an eligible apprentice, as the case may be, under the applicable Act or enactment, the court may, on application, order that subsection (1) does not apply to the debt if the court is satisfied that"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 5-year threshold accurately as [5, 1].",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula required.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Targets 178(1)(g) and 178(1)(g.1) only, omitting the literal named target '178(1)' (which is encoded as BIA-178-1, the operative non-release prohibition) as well as '178(1)(h)' (interest on a (g) or (g.1) debt, which is also lifted when subsection (1) does not apply to the debt).",
+          "anchor": "order that subsection (1) does not apply to the debt"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB (turns on ceasing to be a student or eligible apprentice, not date of bankruptcy).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-178-2",
+      "provision": "178(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN expresses subordination to 178(1) via 'Subject to subsection (1), ... all claims provable in bankruptcy', while FR expresses the identical relationship via 'toutes autres réclamations prouvables en matière de faillite' (all other provable claims)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Releases the discharged bankrupt from liability for provable claims; exemption fits rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly names 'a discharged bankrupt'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the general release subject to 178(1) and marks the unencoded s. 2 term ('claims provable in bankruptcy').",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions beyond the discharge order itself.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries a subjectTo edge targeting encoded provision '178(1)' with verbatim words 'Subject to subsection (1)'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use BIA-2-DOB.",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

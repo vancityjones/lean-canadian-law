@@ -1,0 +1,1488 @@
+{
+  "block": "bia-surplus-income",
+  "act": "Bankruptcy and Insolvency Act (B-3)",
+  "statementHash": "stmt-2b126e6f",
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual verification: block was drafted and previously second-read in English by Anthropic Claude (claude-opus-5-5); this run is Google Gemini (Antigravity) judging all 28 rules blind against both English and French B-3.xml.",
+  "who": "independent cross-family blind bilingual judge (1 sitting, all 28 rules, EN and FR), Google Gemini (Antigravity; contributed run by muzammilrahimi)",
+  "model": "google/gemini",
+  "date": "2026-12-10",
+  "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+  "scope": "28 of 28 rules, 224 of 224 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 28,
+    "rulesAllOk": 18,
+    "fieldsTotal": 224,
+    "countsByVerdict": {
+      "ok": 208,
+      "wrong": 2,
+      "missing": 0,
+      "contestable": 14
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 22,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 5
+      },
+      "conditions": {
+        "ok": 21,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 6
+      },
+      "amounts": {
+        "ok": 28,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 28,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "defLinks": {
+        "ok": 28,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 18,
+      "diverge-shared-meaning": 4,
+      "diverge-escalate": 6
+    },
+    "escalationsTotal": 6
+  },
+  "notChecked": [
+    "Case law",
+    "Guidance divergence (Superintendent directives under s. 68(1))",
+    "Provisions outside the closure (ss. 4(2), 11.1(2), 38, 67(1)(b)/(b.3), 168.1)",
+    "Versions after the pinned consolidation date"
+  ],
+  "verdicts": [
+    {
+      "rule": "BIA-2-DOB",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('granting of a bankruptcy order against the person', 'filing of an assignment in respect of the person', 'event that causes an assignment by the person to be deemed') and FR ('ordonnance de faillite la visant', 'dépôt d’une cession de biens la visant', 'fait sur la base duquel elle est réputée avoir fait une cession de biens') align in legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory term definition in s. 2 is properly classified as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all three alternative events defining 'date of the bankruptcy' in respect of a person.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the three alternative triggering events.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or time limits in this definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph (c) refers to an external deeming event rather than itself deeming anything; no override edges apply.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Defines BIA-2-DOB and does not use BIA-68-2-SI or BIA-68-2-TI.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-1",
+      "provision": "68(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('The Superintendent shall, by directive, establish ... standards for determining the surplus income of an individual bankrupt and the amount that a bankrupt who has surplus income is required to pay') and FR ('Le surintendant fixe, par instruction ... des normes visant l’établissement du revenu excédentaire du failli qui est une personne physique et de la somme que celui-ci doit verser') align in legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory statutory directive ('shall ... establish' / 'fixe') is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the Superintendent.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty and properly marks the gap that the standards themselves live outside the Act.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures establishment by directive and geographic scope (provinces, districts, or parts of districts).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or amounts in s. 68(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(1).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links BIA-68-2-SI for 'surplus income' / 'revenu excédentaire'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-2-SI",
+      "provision": "68(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('the portion of a bankrupt individual’s total income that exceeds that which is necessary to enable the bankrupt individual to maintain a reasonable standard of living, having regard to the applicable standards established under subsection (1)') and FR ('Le montant du revenu total d’une personne physique en faillite qui excède ce qui est nécessaire au maintien d’un niveau de vie raisonnable, compte tenu des normes applicables mentionnées au paragraphe (1)') align in legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition and computation rule is properly classified as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the definition and marks both the external directive standards gap and the unspecified comparison period.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Omits the s. 68(2) chapeau scope limit that the definition applies 'in this section' ('au présent article'), unlike BIA-68-14 and BIA-68-15 which explicitly record section scope.",
+          "anchor": "The following definitions apply in this section."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric literals in s. 68(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(totalIncome, standardAmount) accurately encodes the excess over the necessary standard amount floored at zero.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in the 'surplus income' definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links BIA-68-2-TI for 'total income' / 'revenu total'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-2-TI",
+      "provision": "68(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN uses non-exhaustive 'includes' and excludes 'a gift, a legacy or an inheritance or as any other windfall', while FR defines directly ('revenus de toute nature ou source') and excludes 'les sommes inattendues ... notamment par donation, legs ou succession' (and repeats 'entre ces dates' on listed inclusions). Standard bilingual drafting idioms expressing the same legal scope."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition is properly classified as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the inclusion of revenues despite ss. 67(1)(b) and (b.3), the listed inclusions, and the windfall exclusion.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Omits the s. 68(2) chapeau scope limit that the definition applies 'in this section' ('au présent article'), unlike BIA-68-14 and BIA-68-15 which explicitly record section scope.",
+          "anchor": "The following definitions apply in this section."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the 'total income' definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly carries two notwithstanding edges to 67(1)(b) and 67(1)(b.3) (external, targetEncoded: false) with verbatim words; the paragraph (b) windfall carve-out is an internal exclusion properly placed in conditions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links BIA-2-DOB for 'date of the bankruptcy' / 'date de sa faillite'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-3",
+      "provision": "68(3)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Substantive divergence on the standard of adherence to the Superintendent's standards: EN requires the trustee to determine surplus income 'having regard to the applicable standards and to the personal and family situation of the bankrupt' (flexible consideration), whereas FR requires deciding 'conformément aux normes applicables et compte tenu des charges familiales et de la situation personnelle du failli' (mandatory compliance with the standards, reserving 'compte tenu de' for personal/family situation). Reverses the pattern in s. 68(10)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee ('shall ... determine' / 'décide') is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adopts only the more flexible EN standard ('having regard to the applicable standards') without noting the stricter FR standard ('conformément aux normes applicables').",
+          "anchor": "conformément aux normes applicables"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition 1 reflects only EN 'having regard to the applicable standards' and omits the stricter FR requirement 'conformément aux normes applicables'.",
+          "anchor": "conformément aux normes applicables et compte tenu des charges familiales et de la situation personnelle du failli"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or time limits in s. 68(3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(3).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links BIA-68-2-SI for 'surplus income' / 'revenu excédentaire'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-4-a-i",
+      "provision": "68(4)(a)(i)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Substantive divergence on the standard of adherence: EN requires fixing the payment amount 'having regard to the applicable standards', whereas FR requires fixing it 'conformément aux normes applicables' (in accordance with the applicable standards). FR also drafts s. 68(4) as one sentence without (a)(i) subdivision."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adopts only EN 'having regard to the applicable standards' without noting the stricter FR 'conformément aux normes applicables'.",
+          "anchor": "il fixe, conformément aux normes applicables, la somme que celui-ci doit verser à l’actif de la faillite"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition 3 reflects only EN 'Having regard to the applicable standards' and omits the stricter FR 'conformément aux normes applicables'.",
+          "anchor": "conformément aux normes applicables"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(4)(a)(i); directive computation gap is properly noted in statement.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No statutory arithmetic formula in s. 68(4)(a)(i).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(4)(a)(i).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links BIA-68-2-SI for 'surplus income' / 'revenu excédentaire' in the chapeau and paragraph (a).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-4-a-ii",
+      "provision": "68(4)(a)(ii)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires informing the official receiver and requesting creditors 'of the amount fixed under subparagraph (i)', whereas FR s. 68(4) says only 'avise ... de sa conclusion' without explicitly mentioning the fixed amount. Under R. v. Daoust, the more specific EN requirement (notifying the fixed amount) is the shared meaning and is confirmed by FR s. 68(7) ('la date où le syndic l’avise qu’un montant a été fixé en application des paragraphes (4) ou (5.1)')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notification obligation is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the shared meaning (informing the official receiver and requesting creditors of the fixed amount in the prescribed manner) and marks the prescribed-manner gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the surplus-income trigger, requesting-creditor qualifier, and prescribed manner.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(4)(a)(ii).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(4)(a)(ii).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(4)(a)(ii).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links BIA-68-2-SI from the s. 68(4) chapeau and paragraph (a).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-4-a-iii",
+      "provision": "68(4)(a)(iii)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('take reasonable measures to ensure that the bankrupt complies with the requirement to pay') and FR ('prend les mesures indiquées pour qu’il s’exécute') express the same compliance duty (minor stylistic pairing between 'reasonable' and 'indiquées')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory compliance-monitoring obligation is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the trustee's duty to take reasonable measures to ensure compliance.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the determination trigger, surplus-income finding, and reasonable-measures standard.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(4)(a)(iii).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(4)(a)(iii).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(4)(a)(iii).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links BIA-68-2-SI from the s. 68(4) chapeau and paragraph (a).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-4-b",
+      "provision": "68(4)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('if the trustee determines that there is no surplus income, inform, in the prescribed manner, the official receiver, and every creditor who has requested such information, of that determination') and FR ('Il avise, de la manière prescrite, le séquestre officiel et les créanciers qui en font la demande de sa conclusion') align for the no-surplus-income determination (FR consolidates both branches without paragraph numbering)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notification obligation is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty and marks the prescribed-manner gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the no-surplus-income determination, requesting-creditor qualifier, and prescribed manner.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(4)(b).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(4)(b).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(4)(b).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links BIA-68-2-SI for 'surplus income'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-5",
+      "provision": "68(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('substantially not in accordance with the applicable standards ... recommend ... an amount required to be paid that the official receiver determines is in accordance with the applicable standards') and FR ('diffère sensiblement de celui qu’entraînerait l’application des normes visées au paragraphe (1) ... recommande ... le montant qu’il estime conforme à celles-ci') align in legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory recommendation obligation ('shall recommend' / 'recommande') is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the official receiver.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the trigger and duty to recommend to both the trustee and the bankrupt.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the 'substantially not in accordance' trigger and the official receiver's determination that the recommended amount accords with the standards.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(5).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(5).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(5).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(5).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-5.1",
+      "provision": "68(5.1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Substantive divergence on the standard of adherence: EN permits the trustee to fix another amount 'having regard to the applicable standards', whereas FR requires doing so 'conformément aux normes applicables' (in accordance with the applicable standards)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as permission, whereas authorizing the trustee to fix a new binding payment obligation on the bankrupt exercises a statutory authority to alter legal obligations (closer to power under rule-shape.md).",
+          "anchor": "the trustee may fix, having regard to the applicable standards, another amount as the amount that the bankrupt is required to pay to the estate of the bankrupt"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adopts only EN 'having regard to the applicable standards' without noting the stricter FR 'conformément aux normes applicables'.",
+          "anchor": "le syndic peut, conformément aux normes applicables, fixer à un autre montant la somme que le failli doit verser à l’actif de la faillite"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition 2 reflects only EN 'Having regard to the applicable standards' and omits the stricter FR 'conformément aux normes applicables'.",
+          "anchor": "conformément aux normes applicables"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(5.1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(5.1).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override phrase in s. 68(5.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(5.1).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-5.1-a",
+      "provision": "68(5.1)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('inform the official receiver and every creditor, in the prescribed manner, of the amount fixed under this subsection') and FR ('en avise le séquestre officiel et les créanciers de la manière prescrite') align in requiring notice to all creditors (not only requesting ones) and the official receiver."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notification obligation is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty and marks the prescribed-manner gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately notes the trigger, that every creditor must be informed (contrasting with s. 68(4)), and prescribed manner.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(5.1)(a).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(5.1)(a).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(5.1)(a).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(5.1)(a).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-5.1-b",
+      "provision": "68(5.1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('take reasonable measures to ensure that the bankrupt complies with the requirement to pay') and FR ('prend les mesures indiquées pour que le failli s’exécute') align in legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory compliance duty is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to take reasonable measures to ensure compliance.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the triggering condition (trustee fixed another amount under s. 68(5.1)).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(5.1)(b).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(5.1)(b).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(5.1)(b).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(5.1)(b).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-6",
+      "provision": "68(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('under subsection (4) or (5.1) ... shall, without delay, in the prescribed form, send to the official receiver a request that the matter be determined by mediation and send a copy of the request to the bankrupt') and FR ('en application des paragraphes (4) et (5.1) ... transmet sans délai au séquestre officiel, en la forme prescrite, une demande de médiation et en expédie une copie au failli') align in legal meaning (FR 'et' is standard collective phrasing meaning either subsection)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory mediation-request duty ('shall ... send' / 'transmet') is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to send the mediation request to the official receiver and a copy to the bankrupt without delay in the prescribed form.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures disagreement on the s. 68(4)/(5.1) amount, without delay, and prescribed form.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or day counts in s. 68(6).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(6).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(6).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(6).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-7",
+      "provision": "68(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('within 30 days after the day on which the trustee informed the creditor of the amount fixed ... within five days after the day on which the 30-day period ends') and FR ('dans les trente jours suivant la date où le syndic l’avise qu’un montant a été fixé ... dans les cinq jours suivant l’expiration des trente jours') align completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty on the trustee ('shall ... send' / 'transmet') is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both deadlines, the request to the official receiver in the prescribed form, and copies to the bankrupt and creditor.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the 30-day creditor window, 5-day trustee window, and prescribed form.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately records both statutory day windows (30 days and 5 days).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Procedural deadlines have no arithmetic expression to encode as a formula.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(7).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(7).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-8",
+      "provision": "68(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('A mediation shall be in accordance with prescribed procedures.') and FR ('La procédure de médiation est fixée par les Règles générales.') align in substance because s. 2 defines 'prescribed' (for non-form matters) as prescribed by the General Rules, though FR frames it declaratively as the source of procedure rather than an active duty."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN mandatory form ('shall be in accordance with prescribed procedures').",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Attributes the norm only to 'the parties to a mediation under s. 68', whereas the impersonal text ('A mediation shall be...' / 'La procédure de médiation est fixée par les Règles générales') equally and primarily governs the mediator / official receiver conducting the mediation.",
+          "anchor": "A mediation shall be in accordance with prescribed procedures."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the rule and marks that the prescribed procedures are not encoded.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures compliance with prescribed procedures.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(8).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(8).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(8).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(8).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-9",
+      "provision": "68(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('Documents contained in a file on the mediation of a matter under this section form part of the records referred to in subsection 11.1(2).') and FR ('Les documents constituant le dossier de médiation font partie des dossiers visés au paragraphe 11.1(2).') align completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Scope/classification provision fixing the legal status of mediation documents is properly classified as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/scope rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the rule and marks that s. 11.1(2) is not encoded.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately specifies documents contained in a s. 68 mediation file.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(9).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(9).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Direct statutory classification ('form part of'), not an override or deeming.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(9).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-10",
+      "provision": "68(10)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Substantive divergence reversing the pattern in ss. 68(3), (4)(a)(i), and (5.1): EN directs the court to fix the amount 'in accordance with the applicable standards, and having regard to the personal and family situation of the bankrupt' (strict compliance with standards), whereas FR says 'compte tenu des normes fixées par le surintendant et des charges familiales et de la situation personnelle du failli' (merely having regard to the standards on the same flexible footing as personal/family situation). FR also says 'montant du revenu' vs EN 'amount' and '(c) a omis d’effectuer ses paiements' vs EN 'failed to comply with the requirement to pay as determined under this section'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authorization for the trustee to apply to court ('may ... apply' / 'peut, d’office ... demander') is properly classified as permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adopts only the stricter EN standard ('in accordance with the applicable standards') without noting the more flexible FR 'compte tenu des normes fixées par le surintendant'.",
+          "anchor": "compte tenu des normes fixées par le surintendant et des charges familiales et de la situation personnelle du failli"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition 4 adopts only EN 'in accordance with the applicable standards' without noting the more flexible FR 'compte tenu des normes fixées par le surintendant'.",
+          "anchor": "compte tenu des normes fixées par le surintendant"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(10).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(10).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(10).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(10).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-10-D",
+      "provision": "68(10)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN ('and shall apply if requested to do so by the official receiver in the circumstances referred to in paragraph (a)') and FR ('ou doit, sur demande du séquestre officiel dans le cas prévu à l’alinéa a)') align on the mandatory duty to apply, but the shared operative clause of s. 68(10) diverges on the court's standard: EN 'in accordance with the applicable standards' vs FR 'compte tenu des normes fixées par le surintendant'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation to apply upon official receiver request ('shall apply' / 'doit ... demander') is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the trustee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the mandatory duty to apply on official receiver request when the trustee has not implemented the s. 68(5) recommendation.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both the official receiver request and the restriction to paragraph (a).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in this branch of s. 68(10).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in this branch of s. 68(10).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in this branch of s. 68(10).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(10).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-11",
+      "provision": "68(11)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Textbook R. v. Daoust resolution: EN is syntactically ambiguous as to whether 'where the person is related to the bankrupt' qualifies only paragraph (b) or both (a) and (b), whereas FR is completely unambiguous: 'à un employeur ou à titre de paiement ou de commission pour services rendus à un tiers si ces personnes sont liées au failli' (plural 'ces personnes' covering both employer and third party). Under Daoust, the shared meaning is that the related-person requirement governs both branches. (Also note EN 'for the benefit of the bankrupt' vs narrower FR 'n’ont bénéficié qu’au failli', both paired with no substantial benefit to the employer or third party.)"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judicial authority to fix remuneration and order payment to the trustee is properly classified as power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Falsely claims '(the text does not settle whether that condition governs the employment branch as well as the payment branch; the marginal note, not enacted text, speaks of related persons for both)' — the enacted FR text unambiguously settles that the related-person requirement governs both branches ('si ces personnes sont liées au failli'). Also omits the 'unless' proviso from the operative statement.",
+          "anchor": "à un employeur ou à titre de paiement ou de commission pour services rendus à un tiers si ces personnes sont liées au failli"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Condition 2 falsely asserts '(the words close paragraph (b) in the text; the text layer does not settle whether they also govern paragraph (a))' when the enacted FR text unambiguously settles that 'si ces personnes sont liées au failli' governs both the employer (a) and third-party (b) branches.",
+          "anchor": "pour les services rendus par le failli à un employeur ou à titre de paiement ou de commission pour services rendus à un tiers si ces personnes sont liées au failli"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(11).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(11).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'unless' proviso is an internal carve-out within s. 68(11), properly placed in conditions rather than overrides.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(11); external s. 4(2) definition of related persons is noted in statement.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-12",
+      "provision": "68(12)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('On the application of any interested person, the court may, at any time, amend an order made under this section to take into account material changes that have occurred in the financial situation of the bankrupt.') and FR ('Sur demande de tout intéressé, le tribunal peut modifier l’ordonnance rendue au titre du présent article pour tenir compte de tout changement important de la situation financière du failli.') align in legal meaning ('at any time' is implicit in FR's unlimited 'peut modifier')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judicial authority to amend an order is properly classified as power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court's power to amend a s. 68 order on material financial change.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures application of any interested person, at any time, and material changes in financial situation.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(12).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(12).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Amending a court order on changed circumstances is not a statutory override edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(12).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-13",
+      "provision": "68(13)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN expressly authorizes service ('may be served on a person from whom the bankrupt is entitled to receive money'), whereas FR frames service conditionally ('Lorsqu’une ordonnance ... est signifiée à une personne qui doit une somme d’argent au failli', literally 'who owes a sum of money to the bankrupt'). Shared meaning covers serving a s. 68 order on a person obliged to pay money to the bankrupt."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'may be served' as permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Reasonable actor phrasing for the passive EN text ('may be served').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that a s. 68 order may be served on a person from whom the bankrupt is entitled to receive money.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the qualification on the person served.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(13).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(13).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(13).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(13).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-13-a",
+      "provision": "68(13)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('the order binds the person to pay to the estate of the bankrupt the amount fixed by the order') and FR ('elle est tenue de s’y conformer') align in legal effect (FR is more concise and omits paragraph numbering)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Binding obligation to pay the fixed amount is properly classified as duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies the served payor.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to pay the estate the amount fixed by the order.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately specifies service of the order under s. 68(13).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(13)(a).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(13)(a).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(13)(a).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(13)(a).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-13-b",
+      "provision": "68(13)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN specifies the measure of the enforcement order as 'the amount of money that the estate of the bankrupt would have received had the person complied with the terms of the order', whereas FR says simply 'lui ordonner de verser la somme au syndic' (referring back to 'une somme d’argent au failli'). Under R. v. Daoust, the more specific EN quantum controls as the shared meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Judicial authority to order payment on default is properly classified as power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the shared-meaning quantum and enforcement power on the trustee's application.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures non-compliance by the served person and application of the trustee.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(13)(b).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(13)(b).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(13)(b).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(13)(b).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-14",
+      "provision": "68(14)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('For the purposes of section 38, an application referred to in subsection (10) is deemed to be a proceeding for the benefit of the estate.') and FR ('La demande présentée au tribunal au titre du paragraphe (10) constitue, pour l’application de l’article 38, une procédure à l’avantage de l’actif de la faillite.') align completely (standard EN 'is deemed to be' / FR 'constitue')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule is properly classified as definition per rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the deeming rule and marks that s. 38 is not encoded.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the scope limit 'For the purposes of section 38 only'.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(14).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(14).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly encodes the deeming edge with subject-matter target, targetEncoded: false, verbatim words, and clear note per rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(14).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-15",
+      "provision": "68(15)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('For the purpose of this section, a requirement that a bankrupt pay an amount to the estate is enforceable against the bankrupt’s total income.') and FR ('Pour l’application du présent article, la somme à verser à l’actif de la faillite peut être recouvrée par voie d’exécution contre le revenu total du failli.') align in legal effect."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Enforcement-scope rule with no named actor fits definition under rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/scope rules carry 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states enforceability of the payment requirement against total income for s. 68.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Properly records the scope limit 'For the purpose of section 68'.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(15).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(15).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override clauses in s. 68(15).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Properly links BIA-68-2-TI for 'total income' / 'revenu total'.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-16",
+      "provision": "68(16)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('If an opposition to the automatic discharge of a bankrupt individual who is required to pay an amount to the estate is filed, the bankrupt’s obligation under this section ceases on the day on which the bankrupt would have been automatically discharged had the opposition not been filed') and FR ('L’obligation du failli qui est une personne physique de faire des versements à l’actif de la faillite au titre du présent article cesse, en cas d’opposition à sa libération d’office, le jour où il aurait été libéré n’eût été l’avis d’opposition') align in legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Terminating an ongoing payment duty for a class of bankrupts facing an opposition to automatic discharge is properly classified as exemption.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies a bankrupt individual required to pay an amount to the estate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the cessation rule and notes that automatic discharge (s. 168.1) is outside this block.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the individual bankrupt payment requirement, filing of opposition, and cessation date.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in s. 68(16).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in s. 68(16).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Encodes exception edges to 68(4)(a)(i), 68(5.1), and 68(10), but omits 68(11) (court order for payment to trustee from related-person remuneration) and 68(12) (amended s. 68 order), even though s. 68(16) terminates 'the bankrupt’s obligation under this section' ('au titre du présent article') broadly.",
+          "anchor": "the bankrupt’s obligation under this section ceases"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(16).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "BIA-68-16-S",
+      "provision": "68(16)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Substantive divergence in the saving clause: EN preserves the court's ability to determine 'that the bankrupt is required to pay to the estate an amount that the court considers appropriate' (broad enough to cover a fresh payment determination), whereas FR specifically says 'rien n’empêchant toutefois le tribunal de reconduire l’obligation pour la somme qu’il estime indiquée' (renewing/extending the existing s. 68 obligation for the amount the court considers appropriate)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Textually a classic saving clause ('nothing in this subsection precludes...' / 'rien n’empêchant toutefois...'); accurately classified as saving.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly identifies the court.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Encodes only the broader EN phrasing ('determining that the bankrupt is required to pay to the estate an amount the court considers appropriate') without reflecting the narrower FR 'reconduire l’obligation pour la somme qu’il estime indiquée' (renewing/continuing the obligation).",
+          "anchor": "rien n’empêchant toutefois le tribunal de reconduire l’obligation pour la somme qu’il estime indiquée."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the court's appropriateness standard for the amount.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in the saving clause of s. 68(16).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic expression in the saving clause of s. 68(16).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly records an exception override edge targeting the preserved judicial power (targetEncoded: false) with verbatim words and an explicit saving note per rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three encoded defined terms appear in s. 68(16).",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

@@ -15,7 +15,7 @@ ls Gen/*.lean | sort > "$TMPD/allshards.txt"
 comm -13 "$TMPD/passed.txt" "$TMPD/allshards.txt" | head -n "$N" > "$TMPD/batch.txt"
 echo "batch: $(wc -l < "$TMPD/batch.txt") shards"
 while IFS= read -r f; do
-  if lake env lean "$f"; then
+  if sh tools/check-shard.sh "$f"; then
     echo "PASS $f" >> results/build-log.txt
   else
     echo "FAIL $f" >> results/build-log.txt

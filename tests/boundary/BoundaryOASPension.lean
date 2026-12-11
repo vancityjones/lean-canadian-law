@@ -2,8 +2,7 @@
 -- in the run record. Do not edit by hand; regenerate.
 -- Test artifact only: not imported by CaLaw.lean, not law.
 import CaLaw.Rules.OldAgeSecurityPension
-open CaLaw.Rules
-open CaLaw.Rules.OldAgeSecurityPension
+open CaLaw.Rules CaLaw.Rules.OldAgeSecurityPension
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
 

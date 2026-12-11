@@ -1,0 +1,3597 @@
+{
+ "header": {
+  "agentRole": "lawyer agent (Layer 4 independent cross-family verification run, judging only), two blind sittings of 27 definition rules (Sitting A) and 14 operative rules (Sitting B) run in parallel; each sitting saw only its packets, the provision texts, docs/lawyer-agent.md, docs/rule-shape.md and docs/error-patterns.md",
+  "modelFamily": "Google Gemini",
+  "modelVersion": "google/gemini-4-neon",
+  "date": "2026-12-10",
+  "statementHash": "stmt-08596f14",
+  "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), Justice Canada XML snapshot 855cdfc (Laws Site Update 2026-11-16), lims current-date 2026-03-31, point-in-time date 2026-03-26, last-amended-date 2026-03-26, English and French",
+  "packet": "one packet per rule: the rule record from results/csfa-forgiveness-recovery-rules.json, the full text of the rule's section in English (eng/acts/S-22.7.xml) and French (fra/lois/S-22.7.xml) with tags stripped, quote location, override neighbourhood, the Layer 1 accounting flags for the rule, and docs/error-patterns.md at commit a6b550d",
+  "writerFamily": "Anthropic Claude (claude-opus-5-5), as recorded in docs/rules-blocks.json (holder: hanryuken, claim issue #25); this run is a Google Gemini model and is a Layer 4 cross-family judgement",
+  "anchorCheck": "every wrong verdict (5 of 5) and every quoted ok verdict carries a verbatim anchor; every anchor and every operative phrase across all 41 rules was checked mechanically as a whitespace- and punctuation-normalized substring of the rule's own English or French section text (0 failures)"
+ },
+ "mechanical": [
+  "S-22.7 csfa-forgiveness-recovery: 41 rules (27 definitions), 1 override edges (0 resolved inside the block, 1 marked unencoded), 1 combination theorems",
+  "all quote, override-words and section checks pass",
+  "CaLaw/Rules/CsfaForgivenessRecovery.lean: lake env lean exits clean",
+  "no sorry/native_decide in CaLaw/ or Rules/",
+  "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+  "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+ ],
+ "accounting": {
+  "rules": 41,
+  "unaccounted": 2,
+  "flags": [
+   {
+    "rule": "CSFA-10-1A",
+    "field": "defLinks",
+    "check": "D1",
+    "evidence": "defined term 'lender' is used in the provision text but its definition (CSFA-2-LENDER) is not linked",
+    "target": "CSFA-2-LENDER"
+   },
+   {
+    "rule": "CSFA-10-1A",
+    "field": "defLinks",
+    "check": "D1",
+    "evidence": "defined term 'minister' is used in the provision text but its definition (CSFA-2-MINISTER) is not linked",
+    "target": "CSFA-2-MINISTER"
+   }
+  ],
+  "comparators": "not applicable: no rule in this block carries a typed formula",
+  "note": "both unaccounted items are D1 false positives on split-subsection rule CSFA-10-1A: 'lender' and 'Minister' appear only in the second clause of s. 10(1), which is encoded as sibling rule CSFA-10-1B (where both are linked); adding them to CSFA-10-1A would introduce surplus links (error pattern 19)"
+ },
+ "aggregate": {
+  "rules": 41,
+  "fields": 328,
+  "okOnEveryField": [
+   "CSFA-2-MINISTER",
+   "CSFA-2-LENDER",
+   "CSFA-2-PRESCRIBED",
+   "CSFA-2-QUALIFYING-STUDENT",
+   "CSFA-2-DESIGNATED-EDUCATIONAL-INSTITUTION",
+   "CSFA-2-BORROWER",
+   "CSFA-2-STUDENT-LOAN",
+   "CSFA-2-FINANCIAL-ASSISTANCE",
+   "CSFA-2-SEVERE-PERMANENT-DISABILITY",
+   "CSFA-2-UNDERSERVED-COMMUNITY",
+   "CSFA-2-FAMILY-PHYSICIAN",
+   "CSFA-2-NURSE",
+   "CSFA-2-NURSE-PRACTITIONER",
+   "CSFA-2-EARLY-CHILDHOOD-EDUCATOR",
+   "CSFA-2-DENTIST",
+   "CSFA-2-DENTAL-HYGIENIST",
+   "CSFA-2-PHARMACIST",
+   "CSFA-2-MIDWIFE",
+   "CSFA-2-TEACHER",
+   "CSFA-2-SOCIAL-WORKER",
+   "CSFA-2-PSYCHOLOGIST",
+   "CSFA-2-PERSONAL-SUPPORT-WORKER",
+   "CSFA-2-PHYSIOTHERAPIST",
+   "CSFA-2-FULL-TIME-STUDENT",
+   "CSFA-2-PART-TIME-STUDENT",
+   "CSFA-2-PERIOD-OF-STUDIES",
+   "CSFA-2-POST-SECONDARY-SCHOOL-LEVEL",
+   "CSFA-9.2-1",
+   "CSFA-9.2-3",
+   "CSFA-10-1A",
+   "CSFA-10-1B",
+   "CSFA-10.1-1",
+   "CSFA-11.1",
+   "CSFA-16.01",
+   "CSFA-16.02",
+   "CSFA-16.03"
+  ],
+  "byField": {
+   "kind": {
+    "ok": 41
+   },
+   "actor": {
+    "ok": 40,
+    "wrong": 1
+   },
+   "statement": {
+    "ok": 41
+   },
+   "conditions": {
+    "ok": 41
+   },
+   "amounts": {
+    "ok": 41
+   },
+   "formula": {
+    "ok": 41
+   },
+   "overrides": {
+    "ok": 38,
+    "wrong": 3
+   },
+   "defLinks": {
+    "ok": 40,
+    "wrong": 1
+   }
+  },
+  "escalations": 0,
+  "gapCalls": 80
+ },
+ "rules": [
+  {
+   "rule": "CSFA-2-MINISTER",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(1) fixes the meaning of 'Minister' for the Act ('Minister means such member...'), which is a statutory definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Under rule-shape.md, definition rules carry 'the Act', matching the opening scope 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states both elements of the s. 2(1) definition: a member of the Queen's Privy Council for Canada designated by the Governor in Council as the Minister for the purposes of this Act.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Correctly captures the two statutory requirements: Privy Council membership and designation by the Governor in Council for the purposes of this Act.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No dollar amounts, rates, or numeric thresholds appear in the definition of 'Minister'.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation is stated in the definition of 'Minister'; null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The s. 2(1) definition contains no override, exception, or deeming words; the temporal rule in s. 2(3) sits in a separate unencoded subsection.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The definition of 'Minister' uses no other defined terms of the Act.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "actor"
+    },
+    {
+     "phrase": "Minister means such member of the Queen’s Privy Council for Canada",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "as may be designated by the Governor in Council as the Minister for the purposes of this Act;",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree: English ('such member of the Queen’s Privy Council for Canada as may be designated by the Governor in Council as the Minister for the purposes of this Act') and French ('Le membre du Conseil privé de la Reine pour le Canada chargé par le gouverneur en conseil de l’application de la présente loi') convey the same meaning with standard drafting idioms.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Identity of the specific member of the Queen's Privy Council for Canada currently designated as Minister for the purposes of the Act",
+     "where": "Order in Council made by the Governor in Council under s. 2(1) (outside the Act and packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) assigning Canada Student Loans Act meanings for words and expressions used in respect of a loan year before s. 2 came into force",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-LENDER",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(1) defines 'lender' ('lender means a financial institution... or other corporation...'), matching kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching the s. 2(1) scope 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithfully states both limbs of the s. 2(1) definition (Bank Act financial institution or other corporation, and party to a s. 5 agreement with the Minister) and explicitly marks the unencoded s. 5 and Bank Act definitions as gaps.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Accurately splits the two cumulative criteria: entity status (financial institution within the meaning of the Bank Act or another corporation) and being a party to a s. 5 agreement with the Minister.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in the definition of 'lender' (the numeral '5' is a section citation).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in the definition; null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The definition contains no override, exception, or deeming words; the cross-references to the Bank Act and s. 5 are definitional references, not overrides.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Correctly links CSFA-2-MINISTER ('with the Minister'), whose s. 2(1) scope ('In this Act,') applies with no contrary intention; no other Act-defined term appears.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "actor"
+    },
+    {
+     "phrase": "a financial institution within the meaning of the Bank Act or other corporation",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "that is a party to an agreement with the Minister entered into under section 5;",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree: English ('a financial institution within the meaning of the Bank Act or other corporation that is a party to an agreement with the Minister entered into under section 5') and French ('une institution financière au sens de la Loi sur les banques ou autre personne morale qui est partie à un accord conclu avec le ministre en vertu de l’article 5') align identically, including that the s. 5 agreement clause modifies both entity classes.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Meaning of 'financial institution' within the meaning of the Bank Act",
+     "where": "Bank Act (external statute, not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Requirements and scope of an agreement with the Minister entered into under section 5",
+     "where": "Canada Student Financial Assistance Act, s. 5 (not encoded in this block)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-PRESCRIBED",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(1) fixes the meaning of 'prescribed' for the English version of the Act, which is a definition rule.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(1) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures the two-branch split ('in the case of a form or the information to be given on a form, means prescribed by the Minister' and 'in any other case, means prescribed by the regulations') and flags that the prescribing regulations are not encoded.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Faithfully states both branches of the definition: Minister-prescribed for a form or information to be given on a form, and regulation-prescribed in any other case.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in the definition of 'prescribed'.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in the definition; null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override, exception, or deeming words appear in the definition of 'prescribed'.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Correctly links CSFA-2-MINISTER ('prescribed by the Minister'), whose s. 2(1) scope applies with no contrary intention; 'regulations' is not a defined term in s. 2.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "actor"
+    },
+    {
+     "phrase": "in the case of a form or the information to be given on a form, means prescribed by the Minister",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "and, in any other case, means prescribed by the regulations;",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Bilingual drafting asymmetry (no substantive conflict in s. 2): English explicitly marks this definition '( Version anglaise seulement )', and the French text of s. 2(1) contains no corresponding definition because French substantive provisions specify ministerial vs. regulatory authority directly in place rather than via a single defined umbrella term. Whether each substantive French provision aligns with the English 'prescribed' split cannot be verified from s. 2 alone.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive matters prescribed by the regulations (such as prescribed conditions and days)",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Forms and information to be given on forms prescribed by the Minister",
+     "where": "Ministerial forms/administrative instruments made under the Act (outside the statute book and packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-QUALIFYING-STUDENT",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(1) defines 'qualifying student' ('qualifying student means a person (a)... (b)... and (c)...'), matching kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(1) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately summarizes the cumulative three-part test in paragraphs (a) to (c) (status, enrolment, and intention if financially possible) and marks the unencoded Indian Act and IRPA references as gaps; full wording of paragraph (c) (including 'as a full-time student or part-time student') is carried in conditions.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Faithfully carries all three cumulative paragraphs (a), (b), and (c), including all four status alternatives, qualified-for-enrolment or enrolled, full-time or part-time student, post-secondary school level, and the 'if it is financially possible for that person to do so' qualifier.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No dollar amounts, percentages, or numeric thresholds appear in the definition of 'qualifying student' (numerals 2(1) and 95(2) are statutory citations).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in the definition; null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The definition contains no override, exception, or deeming words; external statute references are definitional cross-references.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links all five Act-defined terms used in the English definition (CSFA-2-DESIGNATED-EDUCATIONAL-INSTITUTION, CSFA-2-FULL-TIME-STUDENT, CSFA-2-PART-TIME-STUDENT, CSFA-2-PERIOD-OF-STUDIES, CSFA-2-POST-SECONDARY-SCHOOL-LEVEL), each scoped 'In this Act,' with no contrary intention and no surplus links.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "actor"
+    },
+    {
+     "phrase": "a Canadian citizen, a person registered as an Indian under the Indian Act , a permanent resident as defined in subsection 2(1) of the Immigration and Refugee Protection Act or a protected person within the meaning of subsection 95(2) of that Act,",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "who is qualified for enrolment or is enrolled at a designated educational institution as a full-time student or part-time student for a period of studies at a post-secondary school level, and",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "who intends to attend a designated educational institution as a full-time student or part-time student for a period of studies described in paragraph (b) if it is financially possible for that person to do so.",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree in substance with minor idiomatic phrasing differences in paragraph (c): French explicitly inserts 'à la fois' in the chapeau (matching English cumulative 'and'), renders 'attend a designated educational institution as a full-time student or part-time student' as 'suivre, à temps plein ou partiel, les cours d’un tel établissement' (using 'cours' idiomatically rather than as the s. 2(2) defined term), and uses the demonstrative 'pour cette période d’études' where English says 'for a period of studies described in paragraph (b)'. Under R. v. Daoust, the shared meaning is intending to pursue full-time or part-time post-secondary studies at a designated educational institution for that period of studies if financially able.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Statutory criteria for Canadian citizenship, registration as an Indian under the Indian Act, permanent resident under IRPA s. 2(1), and protected person under IRPA s. 95(2)",
+     "where": "Citizenship Act, Indian Act, and Immigration and Refugee Protection Act ss. 2(1) and 95(2) (external statutes, not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Regulatory definitions of 'full-time student', 'part-time student', 'period of studies', and 'post-secondary school level', plus s. 3(1)/CSLA designation rules for 'designated educational institution'",
+     "where": "Canada Student Financial Assistance Regulations, CSFA Act s. 3(1), and Canada Student Loans Act (not in packet)",
+     "limits": "statement, conditions, defLinks"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-DESIGNATED-EDUCATIONAL-INSTITUTION",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(1) defines 'designated educational institution' ('means an institution of learning... and includes...'), matching kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(1) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithfully states both branches (designated under s. 3(1) and including a specified educational institution under the Canada Student Loans Act) and explicitly marks both unencoded references as gaps.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Correctly encodes 'means A, and includes B' as a disjunction ('or') between designation pursuant to s. 3(1) and being a specified educational institution within the meaning of the Canada Student Loans Act.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in the definition (3(1) is a subsection citation).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in the definition; null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override, exception, or deeming words appear in the definition; the reference to the Canada Student Loans Act is an inclusive definitional cross-reference.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The definition uses no other defined terms of this Act.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "actor"
+    },
+    {
+     "phrase": "an institution of learning designated pursuant to subsection 3(1),",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "and includes a specified educational institution within the meaning of the Canada Student Loans Act ;",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree: English ('means an institution of learning designated pursuant to subsection 3(1), and includes a specified educational institution within the meaning of the Canada Student Loans Act') uses two statutory terms across the two Acts, whereas French ('Établissement d’enseignement agréé conformément au paragraphe 3(1) ou au sens de la Loi fédérale sur les prêts aux étudiants') factors the shared French term across both limbs with 'ou'; both define the same union of the two classes.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Designation mechanism and criteria under subsection 3(1)",
+     "where": "Canada Student Financial Assistance Act, s. 3(1) (not encoded in this block)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Meaning of 'specified educational institution' under the Canada Student Loans Act",
+     "where": "Canada Student Loans Act (external statute, not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-BORROWER",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'borrower' the meaning assigned by the regulations; per rule-shape.md, a definition by cross-reference is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'borrower' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive conditions live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference records the reference in statement, not as an override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'borrower'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“borrower”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“borrower”' ... 'have the meanings assigned by the regulations') and French ('« emprunteur »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'borrower' ('emprunteur')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-STUDENT-LOAN",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'student loan' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'student loan' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive conditions live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'student loan'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“student loan”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“student loan”' ... 'have the meanings assigned by the regulations') and French ('« prêt d’études »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'student loan' ('prêt d’études')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-FINANCIAL-ASSISTANCE",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'financial assistance' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'financial assistance' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive conditions live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'financial assistance'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“financial assistance”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“financial assistance”' ... 'have the meanings assigned by the regulations') and French ('« aide financière »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'financial assistance' ('aide financière')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-SEVERE-PERMANENT-DISABILITY",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'severe permanent disability' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'severe permanent disability' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive medical/functional criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'severe permanent disability'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“severe permanent disability”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“severe permanent disability”' ... 'have the meanings assigned by the regulations') and French ('« invalidité grave et permanente »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'severe permanent disability' ('invalidité grave et permanente')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-UNDERSERVED-COMMUNITY",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'underserved rural or remote community' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'underserved rural or remote community' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; population/geographic criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'underserved rural or remote community'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“underserved rural or remote community”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“underserved rural or remote community”' ... 'have the meanings assigned by the regulations') and French ('« collectivité rurale ou éloignée mal desservie »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'underserved rural or remote community' ('collectivité rurale ou éloignée mal desservie')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-FAMILY-PHYSICIAN",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'family physician' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'family physician' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'family physician'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“family physician”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“family physician”' ... 'have the meanings assigned by the regulations') and French ('« médecin de famille »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'family physician' ('médecin de famille')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-NURSE",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'nurse' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'nurse' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'nurse'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“nurse”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“nurse”' ... 'have the meanings assigned by the regulations') and French ('« infirmier »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'nurse' ('infirmier')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-NURSE-PRACTITIONER",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'nurse practitioner' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'nurse practitioner' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'nurse practitioner'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“nurse practitioner”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“nurse practitioner”' ... 'have the meanings assigned by the regulations') and French ('« infirmier praticien »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'nurse practitioner' ('infirmier praticien')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-EARLY-CHILDHOOD-EDUCATOR",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'early childhood educator' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'early childhood educator' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'early childhood educator'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“early childhood educator”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“early childhood educator”' ... 'have the meanings assigned by the regulations') and French ('« éducateur de la petite enfance »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'early childhood educator' ('éducateur de la petite enfance')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-DENTIST",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'dentist' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'dentist' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'dentist'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“dentist”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“dentist”' ... 'have the meanings assigned by the regulations') and French ('« dentiste »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'dentist' ('dentiste')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-DENTAL-HYGIENIST",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'dental hygienist' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'dental hygienist' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'dental hygienist'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“dental hygienist”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“dental hygienist”' ... 'have the meanings assigned by the regulations') and French ('« hygiéniste dentaire »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'dental hygienist' ('hygiéniste dentaire')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-PHARMACIST",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'pharmacist' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'pharmacist' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'pharmacist'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“pharmacist”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“pharmacist”' ... 'have the meanings assigned by the regulations') and French ('« pharmacien »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'pharmacist' ('pharmacien')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-MIDWIFE",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'midwife' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'midwife' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'midwife'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“midwife”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“midwife”' ... 'have the meanings assigned by the regulations') and French ('« sage-femme »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'midwife' ('sage-femme')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-TEACHER",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'teacher' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'teacher' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'teacher'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“teacher”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“teacher”' ... 'have the meanings assigned by the regulations') and French ('« enseignant »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'teacher' ('enseignant')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-SOCIAL-WORKER",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'social worker' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'social worker' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'social worker'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“social worker”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“social worker”' ... 'have the meanings assigned by the regulations') and French ('« travailleur social »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'social worker' ('travailleur social')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-PSYCHOLOGIST",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'psychologist' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'psychologist' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'psychologist'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“psychologist”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“psychologist”' ... 'have the meanings assigned by the regulations') and French ('« psychologue »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'psychologist' ('psychologue')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-PERSONAL-SUPPORT-WORKER",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'personal support worker' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'personal support worker' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'personal support worker'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“personal support worker”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“personal support worker”' ... 'have the meanings assigned by the regulations') and French ('« préposé aux services de soutien à la personne »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'personal support worker' ('préposé aux services de soutien à la personne')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-PHYSIOTHERAPIST",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'physiotherapist' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'physiotherapist' has the meaning assigned by the regulations under s. 2(2) and marks that the regulatory definition itself is not encoded in this block.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive occupational/licensing criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'physiotherapist'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“physiotherapist”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“physiotherapist”' ... 'have the meanings assigned by the regulations') and French ('« physiothérapeute »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'physiotherapist' ('physiothérapeute')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-FULL-TIME-STUDENT",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'full-time student' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'full-time student' has the meaning assigned by the regulations under s. 2(2), notes its use in the definition of qualifying student (confirmed in s. 2(1)), and marks that the regulatory definition itself is not encoded.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive course-load criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'full-time student'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“full-time student”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“full-time student”' ... 'have the meanings assigned by the regulations') and French ('« étudiant à temps plein »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'full-time student' ('étudiant à temps plein')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-PART-TIME-STUDENT",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'part-time student' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'part-time student' has the meaning assigned by the regulations under s. 2(2), notes its use in the definition of qualifying student (confirmed in s. 2(1)), and marks that the regulatory definition itself is not encoded.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive course-load criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'part-time student'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“part-time student”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“part-time student”' ... 'have the meanings assigned by the regulations') and French ('« étudiant à temps partiel »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'part-time student' ('étudiant à temps partiel')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-PERIOD-OF-STUDIES",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'period of studies' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'period of studies' has the meaning assigned by the regulations under s. 2(2), notes its use in the definition of qualifying student (confirmed in s. 2(1)), and marks that the regulatory definition itself is not encoded.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive duration/academic-period criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'period of studies'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“period of studies”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“period of studies”' ... 'have the meanings assigned by the regulations') and French ('« période d’études »' ... 's’entendent au sens des règlements') both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'period of studies' ('période d’études')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-2-POST-SECONDARY-SCHOOL-LEVEL",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 2(2) assigns 'post-secondary school level' the meaning assigned by the regulations; per rule-shape.md, this is kind definition.",
+     "quote": "",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Definition rules carry 'the Act', matching s. 2(2) 'In this Act,'.",
+     "quote": "",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that 'post-secondary school level' has the meaning assigned by the regulations under s. 2(2), notes its use in the definition of qualifying student (confirmed in s. 2(1)), and marks that the regulatory definition itself is not encoded.",
+     "quote": "",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Section 2(2) imposes no statutory conditions beyond Act-wide scope; substantive level-of-study criteria live in the regulations.",
+     "quote": "",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts or thresholds appear in s. 2(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No computation appears in s. 2(2); null is correct.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Per rule-shape.md, a definition by cross-reference carries no override edge; s. 2(2) contains no override or deeming words.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Section 2(2) uses no other Act-defined terms to state the cross-reference for 'post-secondary school level'.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "In this Act,",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "“post-secondary school level”",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "have the meanings assigned by the regulations.",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree: English ('“post-secondary school level”' ... 'have the meanings assigned by the regulations') and French ('« niveau post­secondaire »' ... 's’entendent au sens des règlements', omitting the English word 'school' as standard French idiom) both assign the term its regulatory meaning in this Act.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Substantive regulatory definition of 'post-secondary school level' ('niveau post-secondaire')",
+     "where": "Canada Student Financial Assistance Regulations (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Temporal displacement rule in s. 2(3) for loan years prior to the coming into force of s. 2",
+     "where": "Canada Student Financial Assistance Act, s. 2(3) (unencoded in this block) and Canada Student Loans Act (external statute)",
+     "limits": "statement"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "A"
+  },
+  {
+   "rule": "CSFA-9.2-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Subsection 9.2(1) uses permissive language ('The Minister may forgive an amount'), conferring discretionary statutory authority on the Minister; kind 'power' is accurate.",
+     "quote": "The Minister may forgive an amount in respect of a student loan",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The discretionary power to forgive is conferred directly on the Minister.",
+     "quote": "The Minister may forgive",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the Minister's power to forgive an amount in respect of a student loan for a borrower meeting prescribed conditions who begins to work in an underserved rural or remote community in one of the thirteen listed occupations, and properly marks the unencoded regulatory conditions and unfixed forgiveness amount as gaps.",
+     "quote": "The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures all four statutory requirements: student loan nexus, prescribed conditions, beginning to work in an underserved rural or remote community, and all thirteen occupations in paragraphs (a) to (m).",
+     "quote": "who meets the prescribed conditions and begins to work in an underserved rural or remote community as a (a) family physician; (b) nurse; (c) nurse practitioner; (d) early childhood educator; (e) dentist; (f) dental hygienist; (g) pharmacist; (h) midwife; (i) teacher; (j) social worker; (k) psychologist; (l) personal support worker; or (m) physiotherapist.",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Subsection 9.2(1) states no dollar amounts, percentages, or fractions; an empty amounts list is accurate.",
+     "quote": "forgive an amount in respect of a student loan",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No statutory formula appears in subsection 9.2(1); null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection 9.2(1) contains no override, exception, notwithstanding, subject-to, or deeming wording; an empty overrides list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "All 18 defined terms used in subsection 9.2(1) ('Minister', 'student loan', 'borrower', 'prescribed', 'underserved rural or remote community', and the 13 occupations in paragraphs (a) to (m)) are linked with no surplus links and no contrary-intention signal in the text.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "The Minister may forgive an amount in respect of a student loan",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "to a borrower",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "who meets the prescribed conditions",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "begins to work in an underserved rural or remote community",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "as a (a) family physician; (b) nurse; (c) nurse practitioner; (d) early childhood educator; (e) dentist; (f) dental hygienist; (g) pharmacist; (h) midwife; (i) teacher; (j) social worker; (k) psychologist; (l) personal support worker; or (m) physiotherapist",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree in substance, with two minor drafting nuances: (1) English 'forgive an amount in respect of a student loan' corresponds to French 'dispenser du remboursement d’une somme à l’égard de son prêt d’études', explicitly specifying relief from repayment and tying the loan to the borrower ('son'); (2) English 'begins to work ... as a' corresponds to French 'commence à occuper ... l’un des postes suivants', which has a slightly narrower position-oriented nuance, though under R. v. Daoust the shared meaning follows the regulatory definitions of the thirteen occupations and prescribed conditions.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Prescribed eligibility conditions and forgiveness amounts/caps under s. 9.2(1)",
+     "where": "Regulations made under the Act (not in packet)",
+     "limits": "statement, conditions, amounts"
+    },
+    {
+     "what": "Substantive regulatory definitions of 'student loan', 'borrower', 'underserved rural or remote community', and the 13 occupations in s. 9.2(1)(a)–(m) delegated by s. 2(2)",
+     "where": "Regulations made under the Act (not in packet)",
+     "limits": "defLinks, conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-9.2-2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Subsection 9.2(2) fixes when a forgiveness under subsection 9.2(1) takes effect; carrying this temporal rule as 'applicationGate' with the strain transparently recorded in statement is acceptable given the available rule kinds.",
+     "quote": "The forgiveness takes effect on the prescribed day.",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "As a non-actor temporal/gating rule fixing effective date, 'the Act' is the correct actor convention.",
+     "quote": "The forgiveness takes effect on the prescribed day.",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that a forgiveness granted under subsection 9.2(1) takes effect on the prescribed day, documents the applicationGate framing, and marks the unencoded regulatory day as a gap.",
+     "quote": "The forgiveness takes effect on the prescribed day.",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the antecedent forgiveness under subsection 9.2(1) and records the prescribed effective day parameter in line with the project's convention for non-formula parameters.",
+     "quote": "The forgiveness takes effect on the prescribed day.",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric amounts appear in subsection 9.2(2); empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in subsection 9.2(2); null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "wrong",
+     "reason": "The rule is encoded as kind 'applicationGate' and states it is 'Carried as an application gate on subsection 9.2(1)', yet overrides is empty so CSFA-9.2-2 is completely disconnected from CSFA-9.2-1 in the override graph. Under docs/rule-shape.md, an application gate must carry a subjectTo override edge on the gate provision pointing to the gated rule ('9.2(1)').",
+     "quote": "The forgiveness takes effect on the prescribed day.",
+     "fix": "Add a subjectTo override edge on CSFA-9.2-2 targeting '9.2(1)' with words 'The forgiveness takes effect on the prescribed day.' (or reclassify kind as 'definition' if no gating edge to 9.2(1) is intended)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "'prescribed' is the only defined term in subsection 9.2(2) and is linked to CSFA-2-PRESCRIBED; no contrary-intention signal exists (the French 'prévu par règlement' confirms the regulations branch of the s. 2(1) definition).",
+     "quote": "on the prescribed day",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "The forgiveness takes effect",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "on the prescribed day",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree: English 'on the prescribed day' (defined in s. 2(1) to mean prescribed by the regulations for non-form matters) aligns exactly with French 'le jour prévu par règlement'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "The prescribed day on which loan forgiveness takes effect under s. 9.2(2)",
+     "where": "Regulations made under the Act (not in packet)",
+     "limits": "statement, conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-9.2-3",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "'the Minister may enter into an agreement' confers discretionary contracting authority; kind 'power' is accurate.",
+     "quote": "the Minister may enter into an agreement with a lender",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The contracting power is conferred on the Minister.",
+     "quote": "the Minister may enter into an agreement",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the Minister's power to agree with a lender, for the purposes of subsection 9.2(1), to purchase a student loan made by that lender.",
+     "quote": "For the purposes of subsection (1), the Minister may enter into an agreement with a lender for the purchase of a student loan made by the lender.",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the purpose limit ('for the purposes of subsection (1)'), the lender counterparty requirement, and the requirement that the agreement be for purchasing a student loan made by that lender.",
+     "quote": "For the purposes of subsection (1), the Minister may enter into an agreement with a lender for the purchase of a student loan made by the lender.",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts appear in subsection 9.2(3); empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in subsection 9.2(3); null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "'For the purposes of subsection (1)' is a purpose limitation on the contracting power, not an override, exception, or deeming; empty overrides list is accurate.",
+     "quote": "For the purposes of subsection (1)",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "All three defined terms used in subsection 9.2(3) ('Minister', 'lender', 'student loan') are linked with no missing or surplus links and no contrary-intention signal.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "For the purposes of subsection (1)",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "the Minister may enter into an agreement with a lender",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "for the purchase of a student loan made by the lender",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions diverge slightly in specificity, shared meaning is the narrower English version (R. v. Daoust): English requires the purchase of 'a student loan made by the lender', whereas French 'conclure avec tout prêteur un accord pour le rachat d’une créance correspondant à un prêt d’études' refers to repurchasing a claim corresponding to a student loan without expressly specifying that the contracting lender made the loan. The rule encodes the narrower shared meaning ('made by that lender').",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Section 5 lender agreements and Bank Act definition of 'financial institution' underlying 'lender', plus the regulatory definition of 'student loan' under s. 2(2)",
+     "where": "Section 5 of the Act, the Bank Act, and regulations made under the Act (not in packet)",
+     "limits": "defLinks, conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-10-1A",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Extinguishing all obligations of a borrower upon death relieves the borrower/estate from loan duties; 'exemption' is the appropriate kind in the current taxonomy.",
+     "quote": "All obligations of a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the borrower dies",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Identifies the exact class whose obligations terminate: a borrower of a student loan prescribed by regulations made under paragraph 15(1)(j).",
+     "quote": "All obligations of a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j)",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the first clause of subsection 10(1) (extinguishment of all borrower obligations on death for prescribed loans) and marks the unencoded regulations as a gap.",
+     "quote": "All obligations of a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the borrower dies",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both statutory conditions: the loan is a student loan prescribed by regulations made under paragraph 15(1)(j), and the borrower dies.",
+     "quote": "a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the borrower dies",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts appear in the first clause of subsection 10(1); empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in subsection 10(1); null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection 10(1) itself states no override or exception words; the transitional displacement sits on subsection 10(2), not on subsection 10(1).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "All three defined terms used in the first clause ('borrower', 'student loan', 'prescribed') are linked; the two accounting flags for 'lender' and 'minister' are false positives because those terms appear only in the second clause encoded separately as CSFA-10-1B. No contrary-intention signal exists (the text narrows 'prescribed' to regulations under paragraph 15(1)(j), consistent with s. 2(1)).",
+     "quote": "All obligations of a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the borrower dies",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "All obligations of a borrower",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "in respect of a student loan prescribed by regulations made under paragraph 15(1)(j)",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "terminate if the borrower dies",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree in substance: English 'All obligations of a borrower ... terminate if the borrower dies' corresponds to French 'les obligations de l’emprunteur s’éteignent au décès de celui-ci', with French 'au décès de celui-ci' making explicit that termination occurs upon death and French 'visé par les règlements' corresponding to English 'prescribed by regulations'.",
+   "accountingFindings": [
+    "False positive (CSFA-10-1A [defLinks/D1] for CSFA-2-LENDER): 'lender' appears only in the second clause of s. 10(1), which is encoded in CSFA-10-1B; adding it to CSFA-10-1A would create a Pattern 19 surplus link.",
+    "False positive (CSFA-10-1A [defLinks/D1] for CSFA-2-MINISTER): 'Minister' appears only in the second clause of s. 10(1), which is encoded in CSFA-10-1B; adding it to CSFA-10-1A would create a Pattern 19 surplus link."
+   ],
+   "gapCalls": [
+    {
+     "what": "Paragraph 15(1)(j) and the regulations prescribing which student loans are covered by s. 10(1)",
+     "where": "Paragraph 15(1)(j) of the Act and regulations made under it (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Regulatory definitions of 'borrower' and 'student loan' delegated by s. 2(2)",
+     "where": "Regulations made under the Act (not in packet)",
+     "limits": "defLinks, conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-10-1B",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "'the Minister shall pay to the lender' ('le ministre effectue le paiement') imposes a mandatory obligation; kind 'duty' is accurate.",
+     "quote": "in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The payment duty rests on the Minister.",
+     "quote": "the Minister shall pay to the lender",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the Minister's duty to pay the lender the subparagraph 5(a)(iii) amounts when obligations terminate on death under subsection 10(1), and properly marks subparagraph 5(a)(iii) as an unencoded gap.",
+     "quote": "in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the triggering event ('in that event') and the statutory payment measure ('the amounts referred to in subparagraph 5(a)(iii)').",
+     "quote": "in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts appear in subsection 10(1) itself (they are fixed by subparagraph 5(a)(iii), outside this block); empty list is accurate.",
+     "quote": "the amounts referred to in subparagraph 5(a)(iii)",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in subsection 10(1); null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override, exception, or deeming wording appears in the second clause of subsection 10(1); empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links 'Minister' and 'lender' directly from the second clause, and 'borrower', 'student loan', and 'prescribed' as incorporated by the trigger 'in that event' from the first clause of subsection 10(1), with no missing links and no contrary-intention signal.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "in that event",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "the Minister shall pay to the lender",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "the amounts referred to in subparagraph 5(a)(iii)",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree in substance: English explicitly names the payee ('to the lender') and uses plural 'the amounts' with 'shall pay', while French 'auquel cas le ministre effectue le paiement visé au sous-alinéa 5a)(iii)' uses mandatory present indicative ('effectue') and singular 'le paiement' without repeating 'au prêteur' (relying on subparagraph 5(a)(iii) for the payee).",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Subparagraph 5(a)(iii), which fixes the amounts payable by the Minister to the lender",
+     "where": "Subparagraph 5(a)(iii) of the Act (not in packet)",
+     "limits": "statement, conditions, amounts"
+    },
+    {
+     "what": "Section 5 agreements and Bank Act definition underlying 'lender', plus regulatory definitions of 'borrower' and 'student loan'",
+     "where": "Section 5 of the Act, the Bank Act, and regulations made under the Act (not in packet)",
+     "limits": "defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-10-2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Subsection 10(2) is a self-standing transitional extinguishment rule terminating all borrower obligations for pre-commencement deaths; 'exemption' matches CSFA-10-1A.",
+     "quote": "all obligations of that borrower in respect of such a student loan terminate on the day on which this subsection comes into force.",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Accurately identifies the borrower class whose obligations terminate under subsection 10(2).",
+     "quote": "If a borrower dies before this subsection comes into force, then all obligations of that borrower",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that obligations of a borrower who died before subsection 10(2) came into force terminate on the coming-into-force day rather than on death, and marks the unencoded coming-into-force day, paragraph 15(1)(j), and regulations as gaps.",
+     "quote": "If a borrower dies before this subsection comes into force, then all obligations of that borrower in respect of such a student loan terminate on the day on which this subsection comes into force.",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures pre-commencement death, the loan class referenced from subsection 10(1) ('such a student loan'), and the effective date of termination.",
+     "quote": "If a borrower dies before this subsection comes into force, then all obligations of that borrower in respect of such a student loan terminate on the day on which this subsection comes into force.",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric amounts appear in subsection 10(2); empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in subsection 10(2); null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "wrong",
+     "reason": "Subsection 10(2) displaces subsection 10(1)'s termination-at-death rule for borrowers who died before subsection 10(2) came into force, and the authoritative French text explicitly marks this qualification with 'Toutefois,' ('However'). Leaving overrides empty omits the exception edge to '10(1)' (error pattern 18), leaving CSFA-10-1A with no incoming override from CSFA-10-2.",
+     "quote": "Toutefois, si le décès de l’emprunteur survient avant la date d’entrée en vigueur du présent paragraphe, les obligations de l’emprunteur s’éteignent à cette date.",
+     "fix": "Add an exception override edge on CSFA-10-2 targeting '10(1)' with English words 'terminate on the day on which this subsection comes into force' (or the full sentence of s. 10(2)) and a note explaining that it displaces s. 10(1)'s termination-at-death date for pre-commencement deaths (marked 'Toutefois' in French)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "'borrower' and 'student loan' appear directly in subsection 10(2), and 'prescribed' is incorporated by 'such a student loan' referencing subsection 10(1); no missing or surplus links and no contrary-intention signal.",
+     "quote": "such a student loan",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "If a borrower dies before this subsection comes into force",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "all obligations of that borrower in respect of such a student loan terminate",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "on the day on which this subsection comes into force",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree in substance, with French making the exception relationship to subsection 10(1) explicit via 'Toutefois,' ('However') where English uses 'If ... then'. Also French omits repeating 'such a student loan' (carrying it implicitly from subsection 10(1)).",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Coming-into-force date of subsection 10(2) (enacted by S.C. 2009, c. 2, s. 361) and whether the Minister's payment duty in s. 10(1) extends to terminations taking effect under s. 10(2)",
+     "where": "Coming-into-force/transitional provisions of S.C. 2009, c. 2 (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Paragraph 15(1)(j), the regulations prescribing student loans, and regulatory definitions of 'borrower' and 'student loan'",
+     "where": "Paragraph 15(1)(j) of the Act and regulations made under it (not in packet)",
+     "limits": "defLinks, conditions"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-10.1-1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Extinguishes all obligations of a borrower in respect of a section 6.1 loan upon death; kind 'exemption' is consistent with CSFA-10-1A.",
+     "quote": "All obligations of a borrower in respect of a loan made under an agreement entered into under section 6.1 terminate if the borrower dies.",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Accurately names the borrower of a loan made under an agreement entered into under section 6.1.",
+     "quote": "a borrower in respect of a loan made under an agreement entered into under section 6.1",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that all borrower obligations in respect of a section 6.1 loan terminate if the borrower dies, and marks section 6.1 as an unencoded gap.",
+     "quote": "All obligations of a borrower in respect of a loan made under an agreement entered into under section 6.1 terminate if the borrower dies.",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both statutory conditions: loan made under an agreement entered into under section 6.1, and the borrower's death.",
+     "quote": "a loan made under an agreement entered into under section 6.1 terminate if the borrower dies.",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts appear in subsection 10.1(1); empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in subsection 10.1(1); null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or exception wording appears in subsection 10.1(1); the transitional qualification sits on subsection 10.1(2).",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Only 'borrower' is a defined term in subsection 10.1(1) (the text says 'a loan', not 'a student loan'); linking CSFA-2-BORROWER alone is exact with no missing or surplus links and no contrary-intention signal.",
+     "quote": "All obligations of a borrower in respect of a loan",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "All obligations of a borrower",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "in respect of a loan made under an agreement entered into under section 6.1",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "terminate if the borrower dies",
+     "carriedBy": "statement"
+    }
+   ],
+   "bilingual": "Versions agree in substance: English 'a loan made under an agreement entered into under section 6.1' corresponds to the more concise French 'un prêt consenti sous le régime de l’article 6.1', and English 'if the borrower dies' corresponds to French 'lorsque celui-ci décède' (making termination at the time of death explicit).",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Section 6.1 governing direct student loan agreements and regulatory definition of 'borrower' under s. 2(2)",
+     "where": "Section 6.1 of the Act and regulations made under the Act (not in packet)",
+     "limits": "statement, conditions, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-10.1-2",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Self-standing transitional extinguishment rule terminating borrower obligations for pre-commencement deaths; 'exemption' matches CSFA-10.1-1 and CSFA-10-2.",
+     "quote": "all obligations of that borrower in respect of such a loan terminate on the day on which this section comes into force.",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Identifies the borrower class dying before commencement as stated in the English text.",
+     "quote": "If a borrower dies before this section comes into force, then all obligations of that borrower",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the English text of subsection 10.1(2) and marks the unencoded coming-into-force day and section 6.1 as gaps (note the English/French reference difference between 'this section' and 'du paragraphe (1)' recorded under bilingual and gapCalls).",
+     "quote": "If a borrower dies before this section comes into force, then all obligations of that borrower in respect of such a loan terminate on the day on which this section comes into force.",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures pre-commencement death, the section 6.1 loan reference ('such a loan'), and the effective date of termination.",
+     "quote": "If a borrower dies before this section comes into force, then all obligations of that borrower in respect of such a loan terminate on the day on which this section comes into force.",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts appear in subsection 10.1(2); empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in subsection 10.1(2); null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "wrong",
+     "reason": "Subsection 10.1(2) displaces subsection 10.1(1)'s termination-at-death rule for pre-commencement deaths, and the authoritative French text explicitly signals this exception with 'Toutefois,' ('However'). Leaving overrides empty omits the exception edge to '10.1(1)' (error pattern 18), leaving CSFA-10.1-1 with no incoming override from CSFA-10.1-2.",
+     "quote": "Toutefois, si le décès survient avant la date d’entrée en vigueur du paragraphe (1), les obligations de l’emprunteur s’éteignent à cette date.",
+     "fix": "Add an exception override edge on CSFA-10.1-2 targeting '10.1(1)' with English words 'terminate on the day on which this section comes into force' (or the full sentence of s. 10.1(2)) and a note explaining that it displaces s. 10.1(1)'s termination-at-death date for pre-commencement deaths (marked 'Toutefois' in French)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Only 'borrower' is a defined term in subsection 10.1(2) ('such a loan' refers to a section 6.1 loan, not the defined term 'student loan'); linking CSFA-2-BORROWER alone is accurate.",
+     "quote": "If a borrower dies before this section comes into force, then all obligations of that borrower in respect of such a loan",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "If a borrower dies before this section comes into force",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "all obligations of that borrower in respect of such a loan terminate",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "on the day on which this section comes into force",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions diverge on the reference provision whose coming-into-force date governs: English refers twice to 'this section' (s. 10.1), whereas French refers to 'du paragraphe (1)' (s. 10.1(1)) and explicitly signals the exception with 'Toutefois,'. Because both subsections were enacted together by S.C. 2005, c. 30, s. 110, both readings yield the same date if ss. 10.1(1) and (2) came into force on the same day, but would diverge if they had different commencement dates (a gap outside the packet).",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Coming-into-force date(s) of s. 10.1(1) and s. 10.1(2) under S.C. 2005, c. 30, s. 110 (needed both to fix the effective date and to confirm whether the EN 'this section' vs FR 'du paragraphe (1)' difference is operationally moot)",
+     "where": "Coming-into-force provisions of S.C. 2005, c. 30 (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Section 6.1 and regulatory definition of 'borrower' under s. 2(2)",
+     "where": "Section 6.1 of the Act and regulations made under the Act (not in packet)",
+     "limits": "statement, conditions, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-11-A",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Extinguishing all rights of the lender against a borrower upon severe permanent disability relieves the borrower from lender enforcement; 'exemption' is consistent with ss. 10, 10.1, and 11.1.",
+     "quote": "All rights of the lender against a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "Unlike ss. 10(1), 10.1(1), and 11.1 (which terminate 'All obligations of a borrower'), s. 11 expressly terminates 'All rights of the lender against a borrower', a distinction the rule's own statement emphasizes. Naming only the borrower as actor omits the lender whose rights are extinguished and obscures this statutory difference.",
+     "quote": "All rights of the lender against a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate",
+     "fix": "Change actor to 'the lender (as to all rights against a borrower of a student loan prescribed by regulations made under paragraph 15(1)(j))'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures termination of the lender's rights against the borrower on the Minister's satisfaction based on ministerially specified information provided by or on behalf of the borrower regarding severe permanent disability and permanent inability to repay, explicitly flags that only lender rights terminate, and marks paragraph 15(1)(j) and regulations as gaps.",
+     "quote": "All rights of the lender against a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower’s severe permanent disability, is unable to repay the student loan and will never be able to repay it",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both the prescribed student loan requirement under paragraph 15(1)(j) and the complete ministerial-satisfaction condition (ministerially specified information, provided by or on behalf of the borrower, severe permanent disability, present and permanent inability to repay).",
+     "quote": "if the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower’s severe permanent disability, is unable to repay the student loan and will never be able to repay it",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts appear in the first clause of section 11; empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in section 11; null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override, exception, or deeming wording appears in section 11; empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "All six defined terms used in the first clause of section 11 ('lender', 'borrower', 'student loan', 'Minister', 'severe permanent disability', 'prescribed') are linked with no missing or surplus links and no contrary-intention signal.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "All rights of the lender against a borrower",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "in respect of a student loan prescribed by regulations made under paragraph 15(1)(j)",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "terminate if the Minister is satisfied",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "on the basis of information specified by the Minister and provided by or on behalf of the borrower",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "by reason of the borrower’s severe permanent disability, is unable to repay the student loan and will never be able to repay it",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree in substance: English 'if the Minister is satisfied' corresponds to French 'lorsque ... le ministre est convaincu' (fixing termination when satisfaction is reached), and French 'des renseignements qu’il détermine' aligns with English 'information specified by the Minister' (removing any pronoun ambiguity in French).",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Paragraph 15(1)(j), the regulations prescribing student loans, regulatory definitions of 'borrower', 'student loan', and 'severe permanent disability' (s. 2(2)), section 5 / Bank Act definitions underlying 'lender', and the information specified by the Minister",
+     "where": "Paragraph 15(1)(j) and section 5 of the Act, the Bank Act, regulations made under the Act, and ministerial administrative specifications (not in packet)",
+     "limits": "statement, conditions, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-11-B",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "'the Minister shall pay to the lender' ('le ministre effectue alors le paiement') imposes a mandatory payment obligation; kind 'duty' is accurate.",
+     "quote": "in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The payment duty rests on the Minister.",
+     "quote": "the Minister shall pay to the lender",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the Minister's mandatory duty to pay the lender the subparagraph 5(a)(iii) amounts when the lender's rights terminate under section 11, and properly marks subparagraph 5(a)(iii) as an unencoded gap.",
+     "quote": "in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the trigger ('in that event') and the statutory payment measure ('the amounts referred to in subparagraph 5(a)(iii)').",
+     "quote": "in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts appear in section 11 itself (fixed by unencoded subparagraph 5(a)(iii)); empty list is accurate.",
+     "quote": "the amounts referred to in subparagraph 5(a)(iii)",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in section 11; null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override, exception, or deeming wording appears in the second clause of section 11; empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "wrong",
+     "reason": "CSFA-11-B links the antecedent defined terms incorporated through 'in that event' (CSFA-2-BORROWER, CSFA-2-STUDENT-LOAN, CSFA-2-PRESCRIBED) alongside CSFA-2-MINISTER and CSFA-2-LENDER, but omits CSFA-2-SEVERE-PERMANENT-DISABILITY even though 'severe permanent disability' is an encoded s. 2(2) defined term and the core triggering condition of 'in that event' in section 11 (error pattern 17: dropped definition link).",
+     "quote": "by reason of the borrower’s severe permanent disability, is unable to repay the student loan and will never be able to repay it, and in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)",
+     "fix": "Add 'CSFA-2-SEVERE-PERMANENT-DISABILITY' to defLinks."
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "in that event",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "the Minister shall pay to the lender",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "the amounts referred to in subparagraph 5(a)(iii)",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree in substance: English explicitly names the payee ('to the lender') and uses plural 'the amounts' with 'shall pay', whereas French 'le ministre effectue alors le paiement visé au sous-alinéa 5a)(iii)' uses mandatory present indicative ('effectue') and singular 'le paiement' without repeating 'au prêteur' (relying on subparagraph 5(a)(iii) for the payee).",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Subparagraph 5(a)(iii), which fixes the amounts payable by the Minister to the lender",
+     "where": "Subparagraph 5(a)(iii) of the Act (not in packet)",
+     "limits": "statement, conditions, amounts"
+    },
+    {
+     "what": "Section 5 agreements and Bank Act definition underlying 'lender', plus regulatory definitions of 'borrower', 'student loan', and 'severe permanent disability'",
+     "where": "Section 5 of the Act, the Bank Act, and regulations made under the Act (not in packet)",
+     "limits": "defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-11.1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Terminates all borrower obligations on a section 6.1 loan upon severe permanent disability; kind 'exemption' is consistent with ss. 10, 10.1, and 11.",
+     "quote": "All obligations of a borrower in respect of a loan made under an agreement entered into under section 6.1 terminate",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Unlike section 11, section 11.1 expressly extinguishes 'All obligations of a borrower', so naming the borrower of a section 6.1 loan as actor is accurate.",
+     "quote": "All obligations of a borrower in respect of a loan made under an agreement entered into under section 6.1",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states all operative elements of section 11.1 and properly marks section 6.1 as outside this block and unencoded.",
+     "quote": "All obligations of a borrower in respect of a loan made under an agreement entered into under section 6.1 terminate if the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower’s severe permanent disability, is unable to repay the loan and will never be able to repay it.",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both the section 6.1 agreement loan nexus and the complete ministerial-satisfaction condition (specified information, provided by or on behalf of the borrower, severe permanent disability, unable now and will never be able to repay).",
+     "quote": "if the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower’s severe permanent disability, is unable to repay the loan and will never be able to repay it.",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts appear in section 11.1; empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in section 11.1; null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override, exception, or deeming wording appears in section 11.1; empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "All three defined terms used in section 11.1 ('borrower', 'Minister', 'severe permanent disability') are linked; the section says 'a loan' rather than 'a student loan', so omitting CSFA-2-STUDENT-LOAN is correct, with no contrary-intention signal.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "All obligations of a borrower",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "in respect of a loan made under an agreement entered into under section 6.1",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "terminate if the Minister is satisfied",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "on the basis of information specified by the Minister and provided by or on behalf of the borrower",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "by reason of the borrower’s severe permanent disability, is unable to repay the loan and will never be able to repay it",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree in substance: English 'a loan made under an agreement entered into under section 6.1' corresponds to French 'un prêt consenti sous le régime de l’article 6.1', and English 'if the Minister is satisfied' corresponds to French 'lorsque ... le ministre est convaincu'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Section 6.1 governing direct loan agreements, regulatory definitions of 'borrower' and 'severe permanent disability' (s. 2(2)), and ministerial specifications of required information",
+     "where": "Section 6.1 of the Act, regulations made under the Act, and ministerial administrative specifications (not in packet)",
+     "limits": "statement, conditions, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-16.01",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Section 16.01 authorizes recovery by the Minister ('is recoverable by the Minister' / 'Le ministre peut recouvrer'); kind 'power' is accurate.",
+     "quote": "is recoverable by the Minister from the borrower",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The right/power of recovery belongs to the Minister.",
+     "quote": "recoverable by the Minister",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the Minister's recovery power over the student loan and interest from a minor borrower under a section 6.1 agreement under the full-age fiction, and properly marks 'full age', the displaced minority-capacity law, and section 6.1 as gaps.",
+     "quote": "A student loan that is made to a borrower who is not of full age under an agreement entered into under section 6.1, and interest on the loan, is recoverable by the Minister from the borrower as though the borrower had been of full age at the time the agreement was entered into.",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the section 6.1 student loan requirement, the borrower's minority when the loan was made, and the scope extending to both the loan and interest on it.",
+     "quote": "A student loan that is made to a borrower who is not of full age under an agreement entered into under section 6.1, and interest on the loan",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric amounts appear in section 16.01; empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in section 16.01; null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries the single deeming edge ('as though the borrower had been of full age at the time the agreement was entered into') on section 16.01 with targetEncoded = false (subject-matter fiction, per docs/rule-shape.md) and accurate direction and note.",
+     "quote": "as though the borrower had been of full age at the time the agreement was entered into",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "All three defined terms appearing in the English text ('student loan', 'borrower', 'Minister') are linked with no missing or surplus links and no contrary-intention signal.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "A student loan that is made to a borrower who is not of full age under an agreement entered into under section 6.1",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "and interest on the loan",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "is recoverable by the Minister from the borrower",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "as though the borrower had been of full age at the time the agreement was entered into",
+     "carriedBy": "overrides"
+    }
+   ],
+   "bilingual": "Versions diverge in two narrower/broader respects, shared meaning is the narrower English version (R. v. Daoust): (1) English specifies the defined term 'A student loan' whereas French says simply 'un prêt' (not 'prêt d’études'); (2) English explicitly specifies recovery 'from the borrower' whereas French 'Le ministre peut recouvrer un prêt consenti à un emprunteur mineur' omits repeating the debtor. English 'not of full age'/'of full age' and French 'mineur'/'majeur' are exact legal equivalents, and French 'Le ministre peut recouvrer' confirms the active power framing.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Age of majority ('full age' / 'majeur') and provincial contractual-capacity / minority defences displaced by the statutory fiction",
+     "where": "Applicable provincial age-of-majority statutes and provincial contract law (not in packet)",
+     "limits": "statement, conditions, overrides"
+    },
+    {
+     "what": "Section 6.1 and regulatory definitions of 'student loan' and 'borrower' under s. 2(2)",
+     "where": "Section 6.1 of the Act and regulations made under the Act (not in packet)",
+     "limits": "statement, conditions, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-16.02",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "'the Minister may ... waive' ('le ministre peut ... l’exempter') confers discretionary waiver authority; kind 'power' is accurate.",
+     "quote": "the Minister may, to avoid undue hardship to the student or borrower, waive",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The discretionary waiver power is conferred on the Minister.",
+     "quote": "the Minister may, to avoid undue hardship to the student or borrower, waive",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the application trigger, the undue hardship purpose, and both branches (a) and (b) of waivable requirements, while marking the unencoded regulations and ministerial requirements as gaps.",
+     "quote": "On application by a qualifying student or a borrower, the Minister may, to avoid undue hardship to the student or borrower, waive (a) a requirement of the regulations with respect to the times within which the student or borrower’s confirmation of enrolment or certificate of eligibility is to be submitted; or (b) a requirement of the regulations, or a requirement determined or approved by the Minister, with respect to the form or manner in which information in respect of the student or borrower is to be provided.",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the application by a qualifying student or borrower, the undue hardship purpose limit, and the exact scope of paragraphs (a) and (b).",
+     "quote": "On application by a qualifying student or a borrower, the Minister may, to avoid undue hardship to the student or borrower, waive",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts appear in section 16.02; empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in section 16.02; null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Section 16.02 confers a discretionary administrative waiver power over unencoded regulations and ministerial requirements rather than enacting a statutory override clause; empty overrides list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "All three defined terms in the block appearing in section 16.02 ('qualifying student', 'borrower', 'Minister') are linked with no missing or surplus links and no contrary-intention signal.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "On application by a qualifying student or a borrower",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "the Minister may, to avoid undue hardship to the student or borrower, waive",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "a requirement of the regulations with respect to the times within which the student or borrower’s confirmation of enrolment or certificate of eligibility is to be submitted",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "a requirement of the regulations, or a requirement determined or approved by the Minister, with respect to the form or manner in which information in respect of the student or borrower is to be provided",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree in substance: English 'waive (a) a requirement ...' corresponds to French 'l’exempter de l’obligation : a) de respecter ...', and English 'to avoid undue hardship' matches French 'pour éviter qu’un préjudice injustifié ne soit causé'. In paragraph (b), French 'les modalités — de forme et autres' is slightly broader in phrasing than English 'form or manner', with the shared meaning under R. v. Daoust covering procedural form-and-manner requirements for providing information.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Underlying regulatory time-limit and form/manner requirements (including 'confirmation of enrolment' and 'certificate of eligibility'), ministerial form/manner requirements, and the threshold for 'undue hardship'",
+     "where": "Regulations made under the Act, ministerial requirements, and administrative law case law (not in packet)",
+     "limits": "statement, conditions"
+    },
+    {
+     "what": "Regulatory definition of 'borrower' (s. 2(2)) and Indian Act / Immigration and Refugee Protection Act definitions referenced in 'qualifying student'",
+     "where": "Regulations made under the Act, Indian Act, and Immigration and Refugee Protection Act (not in packet)",
+     "limits": "defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  },
+  {
+   "rule": "CSFA-16.03",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "'the Minister may take remedial action' ('le ministre peut prendre des mesures correctives') confers discretionary remedial authority; kind 'power' is accurate.",
+     "quote": "the Minister may take remedial action",
+     "fix": ""
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The discretionary remedial power is conferred on the Minister.",
+     "quote": "the Minister may take remedial action",
+     "fix": ""
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the ministerial satisfaction threshold, denial of financial assistance to which the person would have been entitled due to an administrative error under the Act or regulations, and the make-whole remedial scope under the Act.",
+     "quote": "If the Minister is satisfied that a person was denied financial assistance to which the person would have been entitled as a result of an error made in the administration of this Act or the regulations, the Minister may take remedial action to place the person in the position that he or she would have been in under this Act had the error not been made.",
+     "fix": ""
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both the substantive precondition (Minister satisfied of denial of financial assistance to which the person would have been entitled caused by administrative error under the Act or regulations) and the remedial purpose/extent limit ('under this Act had the error not been made').",
+     "quote": "If the Minister is satisfied that a person was denied financial assistance to which the person would have been entitled as a result of an error made in the administration of this Act or the regulations",
+     "fix": ""
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric amounts appear in section 16.03; empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No formula appears in section 16.03; null is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override, exception, or statutory deeming wording appears in section 16.03 ('had the error not been made' sets a counterfactual remedial benchmark rather than a deeming fiction); empty list is accurate.",
+     "quote": "",
+     "fix": ""
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Both defined terms appearing in section 16.03 ('Minister', 'financial assistance') are linked with no missing or surplus links and no contrary-intention signal.",
+     "quote": "",
+     "fix": ""
+    }
+   },
+   "operativePhrases": [
+    {
+     "phrase": "If the Minister is satisfied that a person was denied financial assistance to which the person would have been entitled",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "as a result of an error made in the administration of this Act or the regulations",
+     "carriedBy": "conditions"
+    },
+    {
+     "phrase": "the Minister may take remedial action",
+     "carriedBy": "statement"
+    },
+    {
+     "phrase": "to place the person in the position that he or she would have been in under this Act had the error not been made",
+     "carriedBy": "conditions"
+    }
+   ],
+   "bilingual": "Versions agree: French 'qu’en raison d’une erreur commise dans le cadre de l’application de la présente loi ou des règlements une personne s’est vu refuser l’aide financière à laquelle elle aurait eu droit' unambiguously confirms that the administrative error caused the denial (resolving any dangling-modifier ambiguity in English). English 'would have been in under this Act' aligns with French 'où elle se retrouverait sous l’autorité de la présente loi'.",
+   "accountingFindings": [],
+   "gapCalls": [
+    {
+     "what": "Regulatory definition of 'financial assistance' (s. 2(2)), the underlying statutory/regulatory entitlement rules establishing what assistance the person would have been entitled to, and the permissible forms of 'remedial action'",
+     "where": "Regulations made under the Act, entitlement provisions of the Act outside this block, and administrative law case law (not in packet)",
+     "limits": "statement, conditions, defLinks"
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "sitting": "B"
+  }
+ ],
+ "notChecked": [
+  "case law",
+  "guidance divergence",
+  "provisions outside the closure",
+  "versions after the pinned date"
+ ]
+}

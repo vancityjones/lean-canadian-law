@@ -1,0 +1,4083 @@
+{
+  "block": "ita-corp-basics",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-45399970",
+  "layer": "second-reading",
+  "who": "lawyer agent (independent blind bilingual judge, Google Gemini — Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor for hard/borderline calls; filed as second-reading because the drafter's model family is not recorded in ita-corp-basics on main, qualifying as cross-family-judge if not drafted by Google Gemini)",
+  "model": "google/gemini",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims pit-date 2026-06-18, lims lastAmendedDate 2026-06-18, lims current-date 2026-10-29, English and French",
+  "scope": "61 of 61 rules, 488 of 488 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, each non-ok verdict mechanically anchored to a verbatim substring of the official XML text (0 anchor failures)",
+  "mechanical": [
+    "python3 tools/rules_ita-corp-basics.py: 61 rules, 23 override edges, 103 definition links; all quote, override-words, section, defLink and formula checks pass",
+    "python3 tools/check_golden.py --committed-only: PASSED",
+    "python3 tools/check_counts.py: PASSED",
+    "lake env lean CaLaw/Rules/CorpBasics.lean: clean exit 0 (21 golden theorems + 6 interaction theorems + kernel invariants)",
+    "lake env lean CaLaw/Rules/CorpBasicsProperties.lean: clean exit 0 (with 2 unused-variable warnings on sbd_monotone_amtA)",
+    "lake env lean tests/boundary/BoundaryCorpBasics.lean: clean exit 0 (63 theorems)",
+    "tools/boundary.py: 63 theorems over 20 formula rules; 2 inertness notes on ITA-125-5.1 inner excess nodes",
+    "tools/accounting.py (without --vars): 61 rules, 156 unaccounted items (adjudicated per rule in verdicts)",
+    "tools/comparators.py (EN+FR): 20 formula rules, 5 unaccounted items, all on ITA-125-5.1 (adjudicated in ITA-125-5.1)"
+  ],
+  "summary": {
+    "rulesTotal": 61,
+    "rulesAllOk": 10,
+    "fieldsTotal": 488,
+    "countsByVerdict": {
+      "ok": 424,
+      "wrong": 1,
+      "missing": 53,
+      "contestable": 10
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 60,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 61,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 61,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "conditions": {
+        "ok": 54,
+        "wrong": 0,
+        "missing": 4,
+        "contestable": 3
+      },
+      "amounts": {
+        "ok": 60,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 60,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "overrides": {
+        "ok": 53,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 6
+      },
+      "defLinks": {
+        "ok": 15,
+        "wrong": 0,
+        "missing": 46,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 57,
+      "diverge-shared-meaning": 3,
+      "diverge-escalate": 1
+    },
+    "gapCallsTotal": 37,
+    "escalationsTotal": 2
+  },
+  "notChecked": [
+    "French version: checked across all 61 encoded rules (57 agree, 3 diverge-shared-meaning, 1 diverge-escalate); French texts of provisions outside the closure were not checked",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-2-2",
+      "provision": "2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 2(2) correspond cleanly ('additions and minus the deductions permitted by Division C' / 'ajouts prévus à la section C et moins les déductions qui y sont permises')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Division B income computation and Division C additions/deductions",
+          "where": "ita-income-basics / ITA Division B & Division C",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-248-CORP",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses non-exhaustive 'corporation includes an incorporated company', whereas FR uses exhaustive 'société Sauf dans l’expression société de personnes , s’entend d’une personne morale, y compris une compagnie' (explicitly excluding partnerships). Shared meaning under R. v. Daoust is a legal person / body corporate including an incorporated company, excluding partnerships."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-248-TAXPAYER",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'taxpayer includes any person whether or not liable to pay tax' and FR 'Sont comprises parmi les contribuables toutes les personnes, même si elles ne sont pas tenues de payer l’impôt' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-248-BUSINESS",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'affaires' cross-references 'entreprise' in s. 248(1), which carries the substantive equivalent of EN 'business' including the same four provision exclusions and the office/employment carve-out."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries overrides: [] while the definition text contains 'except for the purposes of paragraph 18(2)(c), section 54.2, subsection 95(1) and paragraph 110.6(14)(f)'; under docs/rule-shape.md 'except...' targeting provisions can be carried as an exception edge, whereas a definition-internal scope qualifier is alternatively carried in statement.",
+          "anchor": "except for the purposes of paragraph 18(2)(c), section 54.2, subsection 95(1) and paragraph 110.6(14)(f)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Excluded provisions 18(2)(c), 54.2, 95(1), 110.6(14)(f)",
+          "where": "ITA ss. 18(2)(c), 54.2, 95(1), 110.6(14)(f)",
+          "fields": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-248-CCPC",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR cross-reference s. 125(7) identically. Layer 1 D1 flags for ITA-248-CORP and ITA-248-PRIVCORP are compound-term substring false positives."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-248-CANCORP",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR cross-reference s. 89(1) identically. Layer 1 D1 flag for ITA-248-CORP is a compound-term substring false positive."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'Canadian corporation'",
+          "where": "ITA s. 89(1)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-248-PRIVCORP",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR cross-reference s. 89(1) identically. Layer 1 D1 flag for ITA-248-CORP is a compound-term substring false positive."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'private corporation'",
+          "where": "ITA s. 89(1)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-248-SCCPC",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'substantive CCPC' / 'SPCC en substance' agree across paragraphs (a) and (b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links ITA-248-PRIVCORP and ITA-248-CCPC, but omits ITA-248-CORP for standalone 'a corporation' in paragraph (b) ('if each share of the capital stock of a corporation that is owned by a Canadian resident individual...'), also flagged by Layer 1 D1.",
+          "anchor": "if each share of the capital stock of a corporation that is owned by a Canadian resident individual were owned by a particular individual"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-248-BUSLIMIT",
+      "provision": "248(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR cross-reference section 125 identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links ITA-125-2, but omits ITA-248-CORP for standalone 'of a corporation for a taxation year' in the definition text (Layer 1 D1 flag for ITA-248-BUSINESS is a compound-term false positive).",
+          "anchor": "business limit of a corporation for a taxation year means the amount determined under section 125"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-123-1",
+      "provision": "123(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 123(1)(a) agree ('38% of its amount taxable for the year' / '38 % de son montant imposable pour l’année')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries 'except where otherwise provided' in conditions with overrides: []; while generic words without a named target cannot resolve to a specific provision, docs/rule-shape.md treats 'except...' as an override trigger (external/untargeted exception).",
+          "anchor": "for the year is, except where otherwise provided, (a) 38% of its amount taxable for the year."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of 'taxable income earned in Canada' for non-resident corporations",
+          "where": "ITA s. 115(1)",
+          "fields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-123.1-SURTAX",
+      "provision": "123.1",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses counterfactual 'as if subsection 124(1) of this Act were read without reference to the words “in a province”', whereas FR uses 'compte non tenu ... ni de la mention « dans une province » au paragraphe 124(1)'; shared operative effect disregards the 'in a province' words for s. 123.1(a). Note Layer 1 D1 flags for ITA-248-PRIVCORP and ITA-124-4-PROV are false positives."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Per isolated pro advisor reading: carries overrides: [] despite counterfactual reading instruction 'as if subsection 124(1) of this Act were read without reference to the words “in a province”' (also flagged by Layer 1 T1) and 'determined without reference to this section, sections 123.2 and 126...'. Contestable between overrides: [] and non-encoded deeming edge(s) (targetEncoded: false); notwithstanding/exception edges would invert statutory direction.",
+          "anchor": "as if subsection 124(1) of this Act were read without reference to the words “in a province” in that subsection"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Cross-referenced surtax exclusions and branch (c) MFT formula",
+          "where": "ITA ss. 123.2, 126, 127(3),(5), 127.2(1), 127.3(1), 131(6), investment corporation / NRO defs, 1952 Act",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-123.3",
+      "provision": "123.3",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 123.3 agree ('10 2/3% of the lesser of' / '10 2/3 % du moins élevé des montants suivants')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation that is a Canadian-controlled private corporation throughout the year, or a substantive CCPC at any time in the year' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('by a corporation', flagged by Layer 1 D1) and omits ITA-125-1A, ITA-125-1B, ITA-125-2 for 'the least of the amounts determined in respect of it for the year under paragraphs 125(1)(a) to (c)' (contrast ITA-123.1-SURTAX, which links all three). Layer 1 N1 flag on '2/3' is a false positive (10 2/3% is encoded as 32/300).",
+          "anchor": "by a corporation that is a Canadian-controlled private corporation throughout the year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'aggregate investment income'",
+          "where": "ITA s. 129(4)",
+          "fields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-123.4-1A",
+      "provision": "123.4(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 123.4(1)(a) agree, including the non-resident 'for greater certainty' / 'étant entendu qu'il s'agit' parenthetical."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Leaves conditions: [], placing the paragraph (a) exclusion ('if the corporation is not a corporation described in paragraph (b) or (c) for the year'), the s. 123(1) taxability condition, and the conditional triggers in subparagraphs (i), (ii), and (iv) solely in statement while sibling ITA-123.4-1B populates conditions.",
+          "anchor": "if the corporation is not a corporation described in paragraph (b) or (c) for the year, the amount by which that portion"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries overrides: [] despite '(or, for greater certainty, if the corporation is non-resident, that portion of its taxable income earned in Canada for the year)' (forGreaterCertainty edge vs inline clarification). Layer 1 T1 flags on 'subject to tax under subsection 123(1)' are false positives.",
+          "anchor": "or, for greater certainty, if the corporation is non-resident, that portion of its taxable income earned in Canada for the year"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('of a corporation for a taxation year', flagged by Layer 1 D1) and omits ITA-123.4-1B and ITA-123.4-1C referenced by 'paragraph (b) or (c)'. Remaining D1 flags (CCPC, SCCPC, BUSINESS, PRIVCORP) are shared-text false positives.",
+          "anchor": "full rate taxable income of a corporation for a taxation year is (a) if the corporation is not a corporation described in paragraph (b) or (c) for the year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Credit union deduction B × C and non-resident taxable income earned in Canada",
+          "where": "ITA ss. 137(3)-(4), 115(1)",
+          "fields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-123.4-1B",
+      "provision": "123.4(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 123.4(1)(b) agree (both omit the non-resident parenthetical present in paragraph (a))."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('the corporation's taxable income', flagged by Layer 1 D1) and omits ITA-125-1A, ITA-125-1B, ITA-125-2 for subparagraph (b)(ii) ('the least of the amounts, if any, determined under paragraphs 125(1)(a) to (c)'). Remaining D1 flags (1C, BUSINESS, PRIVCORP) are shared-text or compound-term false positives; T1 flags are false positives.",
+          "anchor": "the least of the amounts, if any, determined under paragraphs 125(1)(a) to (c) in respect of the corporation for the year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of aggregate investment income, cooperative corporation, and credit union rules",
+          "where": "ITA ss. 129(4), 136(2), 137(3)-(4)",
+          "fields": [
+            "statement",
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-123.4-1C",
+      "provision": "123.4(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 123.4(1)(c) agree ('nil' / 'zéro')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Leaves conditions: [] while typed formula unconditionally returns 0 and the qualifying condition ('if the corporation is throughout the year an investment corporation, a mortgage investment corporation or a mutual fund corporation') sits only in statement.",
+          "anchor": "if the corporation is throughout the year an investment corporation, a mortgage investment corporation or a mutual fund corporation, nil."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Leaves defLinks: [] and omits ITA-248-CORP ('if the corporation is throughout the year', flagged by Layer 1 D1). Remaining 6 D1 flags and 2 T1 flags are shared-text false positives from paragraphs (a) and (b).",
+          "anchor": "if the corporation is throughout the year an investment corporation"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of investment corporation, mortgage investment corporation, and mutual fund corporation",
+          "where": "ITA ss. 130, 130.1, 131",
+          "fields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-123.4-1G",
+      "provision": "123.4(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of the s. 123.4(1) general rate reduction percentage definition agree across all six period rates (7%, 8.5%, 9%, 10%, 11.5%, 13%)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Leaves defLinks: [] and omits ITA-248-CORP ('of a corporation for a taxation year').",
+          "anchor": "general rate reduction percentage of a corporation for a taxation year is the total of"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-123.4-2",
+      "provision": "123.4(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'full rate taxable income' and FR 'revenu imposable à taux complet' (slightly varying 'au'/'à' preposition from s. 123.4(1)) correspond cleanly."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('from a corporation's tax', flagged by Layer 1 D1).",
+          "anchor": "There may be deducted from a corporation’s tax otherwise payable under this Part for a taxation year"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-123.5",
+      "provision": "123.5",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 123.5 agree ('5% of the corporation’s taxable income for the year from a personal services business' / '5 % de son revenu imposable pour l’année provenant d’une entreprise de prestation de services personnels')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('by a corporation', flagged by Layer 1 D1). Layer 1 D1 flag for ITA-248-BUSINESS is a compound-term false positive inside 'personal services business'.",
+          "anchor": "by a corporation an amount equal to 5% of the corporation’s taxable income for the year from a personal services business"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-124-1",
+      "provision": "124(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 124(1) agree ('10% of the corporation’s taxable income earned in the year in a province' / '10 % du revenu imposable de la société, gagné au cours de l’année dans une province')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('by a corporation', flagged by Layer 1 D1). Per isolated pro advisor reading, Layer 1 D1 flag for ITA-124-4-PROV is NOT missing because 'province' appears only inside the compound term 'taxable income earned in the year in a province' linked via ITA-124-4-TIEP.",
+          "anchor": "There may be deducted from the tax otherwise payable by a corporation under this Part"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-124-3",
+      "provision": "124(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 124(3) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Leaves defLinks: [] and omits ITA-248-CORP ('by a corporation', flagged by Layer 1 D1) and ITA-2-2 ('taxable income of the corporation').",
+          "anchor": "by a corporation in respect of any taxable income of the corporation for the year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed federal Crown corporations that are agents of Her Majesty",
+          "where": "Income Tax Regulations (Part LXXI / s. 7100)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-124-4-PROV",
+      "provision": "124(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'includes' and FR 'S’entend en outre de' agree on non-exhaustive extension to the Newfoundland and Nova Scotia offshore areas."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-124-4-TIEP",
+      "provision": "124(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 124(4) 'taxable income earned in the year in a province' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed allocation rules for taxable income earned in a province",
+          "where": "Income Tax Regulations Part IV",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-1A",
+      "provision": "125(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(1)(a) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Per isolated pro advisor reading: omits ITA-125-7-CCPC (used twice in clause (1)(a)(i)(C)), ITA-248-CORP (used throughout paragraph (1)(a)), and ITA-248-BUSINESS (used standalone in subparagraph (1)(a)(iii) 'from a business carried on by it as a member of a partnership', flagged by Layer 1 D1). Remaining D1 flags (BUSLIMIT, PRIVCORP) and T1 flags ('deemed by subsection 129(6)', 'subject to') are false positives.",
+          "anchor": "income of the corporation for the year from an active business carried on in Canada"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Associated-corporation active business income deeming and subsection 256(2) election",
+          "where": "ITA ss. 129(6), 256(2)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-1B",
+      "provision": "125(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(1)(b) agree (100/28 gross-up, relevant factor, non-taxable portion)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('the corporation's taxable income', flagged by Layer 1 D1). Remaining 5 D1 flags and 2 T1 flags are shared-text false positives from paragraphs (a) and (c).",
+          "anchor": "the amount, if any, by which the corporation’s taxable income for the year exceeds the total of"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Foreign tax credits and 'relevant factor' definition",
+          "where": "ITA ss. 126(1), 126(2), 126(7)",
+          "fields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-1",
+      "provision": "125(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of the s. 125(1) chapeau agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation that was, throughout the taxation year, a Canadian-controlled private corporation' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('by a corporation that was', flagged by Layer 1 D1). Remaining D1 flags (PRIVCORP, BUSINESS, BUSLIMIT, SPI, SPL) and T1 flags are compound-term or sub-paragraph false positives.",
+          "anchor": "There may be deducted from the tax otherwise payable under this Part for a taxation year by a corporation"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-1.1-RATE",
+      "provision": "125(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(1.1) agree (17.5%, 18%, 19%; paragraphs (d)-(e) repealed)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Leaves defLinks: [] and omits ITA-248-CORP ('a corporation's small business deduction rate', flagged by Layer 1 D1; BUSINESS D1 flag is a compound-term false positive inside 'small business deduction rate').",
+          "anchor": "For the purpose of subsection (1), a corporation’s small business deduction rate for a taxation year is the total of"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-2",
+      "provision": "125(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(2) agree ($500,000 / nil if associated, except as otherwise provided)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('a corporation's business limit', flagged by Layer 1 D1; BUSINESS, BUSLIMIT, PRIVCORP D1 flags are false positives).",
+          "anchor": "For the purpose of this section, a corporation’s business limit for a taxation year is $500,000"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Associated corporation rules",
+          "where": "ITA s. 256",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-3",
+      "provision": "125(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(3) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Per isolated pro advisor reading: typed formula (500000 * pct) encodes branch (a) unconditionally while conditions: [] omits the filing precondition (all associated CCPCs file an agreement in prescribed form), paragraph (a)'s 'does not exceed 100%' ceiling, and paragraph (b)'s 'in any other case, nil'.",
+          "anchor": "if all the Canadian-controlled private corporations that are associated with each other in a taxation year file with the Minister in prescribed form an agreement that assigns for the purpose of this section a percentage to one or more of them for the year, the business limit for the year of each of the corporations is (a) if the total of the percentages assigned in the agreement does not exceed 100%"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-125-2 ('Notwithstanding subsection (2)' and 'the business limit'). Standalone 'corporations'/'corporation' occurrences are anaphoric to CCPC (already linked).",
+          "anchor": "the business limit for the year of each of the corporations is"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-3.1",
+      "provision": "125(3.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(3.1) agree (bare subtraction matching no 'if any' floor on the reduction)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links ITA-125-2, but omits ITA-248-CORP ('of a corporation ... to another corporation', flagged by Layer 1 D1) and ITA-125-3 ('under subsection (2), (3) or (4)', where ITA-125-3 is an encoded definition rule).",
+          "anchor": "The business limit for the year of a corporation under subsection (2), (3) or (4) is reduced by"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Act-wide negative-formula nil deeming",
+          "where": "ITA s. 257(1)",
+          "fields": [
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-3.2",
+      "provision": "125(3.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(3.2) agree across conditions (a)-(d) and formula A - B."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a Canadian-controlled private corporation (the first corporation)' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-125-3 ('under subsection (2), (3) or (4)', where ITA-125-3 is an encoded definition rule). D1 flags for CORP, PRIVCORP, BUSINESS, BUSLIMIT are compound-term or anaphoric-to-CCPC false positives.",
+          "anchor": "business limit under subsection (2), (3) or (4) for a taxation year of the first corporation"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-4",
+      "provision": "125(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('shall ... allocate ... must equal') and FR ('attribue ... doit correspondre') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Per isolated pro advisor reading: 'the Minister shall, for the purpose of this section, allocate an amount ... The total amount so allocated must equal...' is a mandatory statutory duty, not a permissive power; apportionment discretion is a parameter within a duty.",
+          "anchor": "the Minister shall, for the purpose of this section, allocate an amount to one or more of them for the taxation year. The total amount so allocated must equal"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Minister' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Per isolated pro advisor reading: leaves conditions: [] despite the statutory precondition (failure by any associated CCPC to file an s. 125(3) agreement within 30 days after written notice from the Minister) and the mandatory total-allocation ceiling.",
+          "anchor": "If any of the Canadian-controlled private corporations that are associated with each other in a taxation year has failed to file with the Minister an agreement as contemplated by subsection (3) within 30 days after notice in writing"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Leaves amounts: [] and omits the statutory '30 days' filing deadline following written notice by the Minister.",
+          "anchor": "within 30 days after notice in writing by the Minister"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Per isolated pro advisor reading: carries overrides: [] despite the counterfactual reading instruction 'if none of the corporations were associated with any other corporation during the year and if this Act were read without reference to subsections (5) and (5.1)' (contestable between overrides: [] and non-encoded deeming edges).",
+          "anchor": "if none of the corporations were associated with any other corporation during the year and if this Act were read without reference to subsections (5) and (5.1)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('with any other corporation'), ITA-125-3 ('as contemplated by subsection (3)'), and ITA-125-5A, ITA-125-5B, ITA-125-5.1 ('without reference to subsections (5) and (5.1)').",
+          "anchor": "The total amount so allocated must equal the least of the amounts that would, if none of the corporations were associated with any other corporation during the year and if this Act were read without reference to subsections (5) and (5.1), be the business limits of the corporations for the year."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-5A",
+      "provision": "125(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(5)(a) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Per isolated pro advisor reading: typed formula (lesser(blFirst, blPart)) leaves conditions: [] and omits the 'where' preconditions of paragraph (5)(a) (>1 taxation year ending in same calendar year, associated in 2+ of those years, and applying only to years ending after the first such taxation year).",
+          "anchor": "where a Canadian-controlled private corporation (in this paragraph referred to as the “first corporation”) has more than one taxation year ending in the same calendar year and it is associated in 2 or more of those taxation years"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-125-3 ('determined under subsection 125(3) or 125(4)'). Standalone 'first corporation'/'other corporation' are anaphoric to CCPC.",
+          "anchor": "determined under subsection 125(3) or 125(4) for the first such taxation year"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-5B",
+      "provision": "125(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(5)(b) agree (< 51 weeks; days / 365)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Per isolated pro advisor reading: subsection 125(5)'s opening chapeau 'Notwithstanding subsections (2), (3) and (4)' governs paragraph (b) as well as paragraph (a) (and unassociated short-year CCPCs); ITA-125-5B carries overrides: [], omitting all three notwithstanding edges to 125(2), 125(3), and 125(4) (also flagged by Layer 1 T1).",
+          "anchor": "(5) Notwithstanding subsections (2), (3) and (4)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-5.1",
+      "provision": "125(5.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(5.1) agree on both the taxable capital grind and the AAII grind."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Per isolated pro advisor reading: outer excess reflects 'the amount, if any, by which ... exceeds', but inner expressions '0.225% × (C – $10 million)' and 'D/$500,000 × 5(E − $50,000)' contain no floor words in s. 125(5.1)(a)-(b) and are encoded with excess under a marked convention relying implicitly on unencoded ITA s. 257(1) and the 'Business limit reduction' title (also triggers 4 of 5 comparators.py C1 flags; EN/C2 on $90,000 is a matcher artifact). Escalated and paired with s. 257(1) gap call.",
+          "anchor": "B is the amount determined by the formula 0.225% × (C – $10 million)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('not associated with any corporation', 'one or more corporations', flagged by Layer 1 D1).",
+          "anchor": "is not associated with any corporation"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Act-wide negative-formula nil deeming supporting the inner floors in (a) and (b)",
+          "where": "ITA s. 257(1)",
+          "fields": [
+            "statement",
+            "formula"
+          ]
+        },
+        {
+          "what": "Taxable capital employed in Canada and associated corporations",
+          "where": "ITA ss. 181.2(1), 181.3(1), 181.4, 256",
+          "fields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "In ITA s. 125(5.1)(a) and (b), are the inner differences (C - $10 million) and (E - $50,000) floored at zero (excess) or unfloored subtractions (sub) at the block level?",
+          "readingA": "Packet-text literalism (without s. 257(1) in the closure): paragraphs (a) and (b) write '0.225% × (C – $10 million)' and 'D/$500,000 × 5(E − $50,000)' without 'if any', which as bare sub would yield a negative reduction and increase busLimit above $500,000 when both C < $10M and E < $50k.",
+          "readingB": "Whole-Act / purposive reading (encoded via marked convention in formula): the marginal note 'Business limit reduction', 'that would, but for this subsection, be the corporation’s business limit', and Act-wide s. 257(1) floor each inner formula at zero.",
+          "whatTurnsOnIt": "Whether busLimit can exceed $500,000 when C < $10M and E < $50k, and whether s. 257(1) must be encoded/linked as a closure dependency."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-5.2",
+      "provision": "125(5.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(5.2) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('A particular corporation and another corporation', flagged by Layer 1 D1).",
+          "anchor": "A particular corporation and another corporation are deemed to be associated"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of 'related' and 'associated'",
+          "where": "ITA ss. 251, 256",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-6",
+      "provision": "125(6)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Per isolated pro advisor reading: EN deems each partnership's active business income nil except the greatest ('as if all amounts each of which is the income of one of the partnerships ... were nil except for the greatest of those amounts'), cleanly resolving K/L when shares differ; FR deems the aggregate total income of all those partnerships equal to the highest single partnership's income ('comme si le revenu total que toutes ces sociétés de personnes tirent ... était le revenu le plus élevé qu’une de ces sociétés de personnes tire'), leaving unequal-share allocation and ties with differing shares unresolved. Escalated under R. v. Daoust."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('a corporation', flagged by Layer 1 D1) and ITA-125-7-AB ('from an active business carried on in Canada').",
+          "anchor": "the specified partnership income of the corporation for the year shall, for the purposes of this section, be computed in respect of those partnerships as if all amounts each of which is the income of one of the partnerships for a fiscal period ending in the year from an active business carried on in Canada were nil"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Bilingual divergence in ITA s. 125(6) (R. v. Daoust): partnership-by-partnership nil deeming (EN) vs aggregate total cap (FR).",
+          "readingA": "English text ('as if all amounts each of which is the income of one of the partnerships ... were nil except for the greatest of those amounts'): zeroes all partnerships except the single highest-income one, fixing both L and K/G(i) when K/L shares differ.",
+          "readingB": "French text ('comme si le revenu total que toutes ces sociétés de personnes tirent ... était le revenu le plus élevé qu’une de ces sociétés de personnes tire'): caps aggregate total partnership income L at the highest single income without zeroing specific partnerships' K/G(i) shares or resolving ties across differing shares.",
+          "whatTurnsOnIt": "Computation of SPI / SPBL (K/L × M) whenever a corporation or associated group holds multiple partnerships with differing ownership shares or tied active business incomes."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-6.1",
+      "provision": "125(6.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(6.1) agree on both deeming rules."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Leaves defLinks: [] and omits ITA-248-CORP ('a corporation that is a member', flagged by Layer 1 D1).",
+          "anchor": "a corporation that is a member, or is deemed by this subsection to be a member"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-6.2",
+      "provision": "125(6.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('or by any combination thereof') and FR ('ou par ces deux sortes de personnes') correspond cleanly."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('where a corporation is a member', flagged by Layer 1 D1) and ITA-125-7-AB ('from an active business carried on in Canada').",
+          "anchor": "where a corporation is a member of a partnership that was controlled, directly or indirectly in any manner whatever, by one or more non-resident persons, by one or more public corporations (other than a prescribed venture capital corporation) or by any combination thereof at any time in its fiscal period ending in a taxation year of the corporation, the income of the partnership for that fiscal period from an active business carried on in Canada"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-6.3",
+      "provision": "125(6.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('exceeds 1/2') and FR ('excède la moitié') agree. Layer 1 N1 flag on '1/2' is a false positive (both [1, 2] in amounts and '1/2' in statement are present)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-AA",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'active asset' / 'bien actif' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('of a particular corporation', 'another corporation', flagged by Layer 1 D1).",
+          "anchor": "active asset , of a particular corporation at any time, means property"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Connected corporation and qualified small business corporation share definitions",
+          "where": "ITA ss. 186(4), 110.6(1)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-AB",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'active business carried on by a corporation' / 'entreprise exploitée activement' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('carried on by a corporation', flagged by Layer 1 D1).",
+          "anchor": "active business carried on by a corporation means any business carried on by the corporation"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-AAII",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN combines 'income or loss' in s. 129(4)(a) whereas FR restates separate 'perte' and 'revenu' paragraphs; substantive legal effect matches."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-125-7-SIB ('specified investment business' in (c)(i)), ITA-248-CORP ('of a corporation'), and ITA-248-PRIVCORP ('not to be a private corporation'), all flagged by Layer 1 D1. T1 and T4 flags are false positives (external deemings and restated s. 129(4)(a) prose).",
+          "anchor": "(i) the income or loss from a specified investment business carried on by it"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Aggregate investment income base definition and external exclusions",
+          "where": "ITA ss. 129(4), 91(4), 136(1), 137(7), 141.1, 186(4)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-CCPC",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'Canadian-controlled private corporation' / 'société privée sous contrôle canadien' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('a corporation controlled', 'a corporation a class of the shares', flagged by Layer 1 D1).",
+          "anchor": "(a) a corporation controlled, directly or indirectly in any manner whatever"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Non-CCPC election and related corporate definitions",
+          "where": "ITA ss. 89(1), 89(4)-(12), 87(2)(vv)-(ww), 88(1)(e.2), 249(3.1)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-DM",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'designated member' / 'associé désigné' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('the corporation is not a member', 'the corporation does not deal at arm's length', flagged by Layer 1 D1). T1 flag on 'if subparagraph (i) does not apply' is a false positive.",
+          "anchor": "(a) the corporation is not a member of the particular partnership"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Arm's length rules",
+          "where": "ITA s. 251",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-IAB",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'income of the corporation for the year from an active business' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('of the corporation', 'the corporation's income', flagged by Layer 1 D1).",
+          "anchor": "income of the corporation for the year from an active business means"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Subsection 12(10.2) inclusion and s. 129(4) property income exclusion",
+          "where": "ITA ss. 12(10.2), 129(4)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-PSB",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'personal services business' / 'entreprise de prestation de services personnels' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Leaves defLinks: [] and omits ITA-248-BUSINESS ('a business of providing services') and ITA-248-CORP ('carried on by a corporation'), both flagged by Layer 1 D1.",
+          "anchor": "personal services business carried on by a corporation in a taxation year means a business of providing services"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Specified shareholder, related person, and associated corporation definitions",
+          "where": "ITA ss. 248(1), 251, 256, 18(1)(p)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-SCI",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'specified corporate income' / 'revenu de société déterminé' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-PRIVCORP ('to a private corporation'), ITA-248-CORP ('of a corporation'), and ITA-125-7-AB ('from an active business'), flagged by Layer 1 D1.",
+          "anchor": "from an active business of the corporation for the year from the provision of services or property to a private corporation (directly or indirectly, in any manner whatever)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Arm's length rules",
+          "where": "ITA s. 251",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-SFFI",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'specified farming or fishing income' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Leaves defLinks: [] and omits ITA-248-BUSINESS ('farming or fishing business') and ITA-248-CORP ('of a particular corporation', 'to another corporation'), both flagged by Layer 1 D1.",
+          "anchor": "the income is from the sale of the farming products or fishing catches of the particular corporation’s farming or fishing business to another corporation"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Cooperative patronage dividend inclusion and arm's length rules",
+          "where": "ITA ss. 135(7), 251",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-SIB",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'specified investment business' / 'entreprise de placement déterminée' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('carried on by a corporation', 'any other corporation', flagged by Layer 1 D1).",
+          "anchor": "carried on by a corporation in a taxation year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Credit union, prescribed LSVCC, and associated corporation rules",
+          "where": "ITA ss. 137(6), 256, Regs.",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-SPBL",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'specified partnership business limit' / 'plafond des affaires de société de personnes déterminé' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Per isolated pro advisor reading: omits ITA-125-7-SPI (referenced in L), ITA-125-7-CCPC (referenced in M(a)), and ITA-248-CORP ('for a corporation that is not associated'), all flagged by Layer 1 D1.",
+          "anchor": "for a corporation that is not associated in a taxation year with one or more other Canadian-controlled private corporations"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Partnership income allocation under Subdivision J",
+          "where": "ITA Division B Subdivision J",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-SPI",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'specified partnership income' agree (noting a minor duplicated phrase 'd'une entreprise active provenant d'une entreprise exploitée activement' in the Justice Canada FR XML of (c)(ii)(B)(II))."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Per isolated pro advisor reading: omits ITA-125-1A ('subparagraphs 125(1)(a)(iii) and 125(1)(a)(iv)' in B(a)), ITA-248-PRIVCORP ('to either (A) a private corporation'), ITA-125-7-AB ('active business carried on in Canada'), and ITA-248-CORP ('of a corporation').",
+          "anchor": "the total of the amounts determined in respect of the corporation for the year under subparagraphs 125(1)(a)(iii) and 125(1)(a)(iv)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Partnership income allocation and stub-period inclusion/deduction rules",
+          "where": "ITA Division B Subdivision J, ss. 34.2(2)-(12), 251",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-7-SPL",
+      "provision": "125(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'specified partnership loss' / 'perte de société de personnes déterminée' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-125-7-AB ('from an active business carried on in Canada') and ITA-248-CORP ('of a corporation', flagged by Layer 1 D1).",
+          "anchor": "the corporation’s share of the loss (determined in accordance with Subdivision J of Division B) of the partnership for a fiscal period ending in the year from an active business carried on in Canada by the corporation as a member of the partnership"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Partnership loss allocation under Subdivision J",
+          "where": "ITA Division B Subdivision J",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-8",
+      "provision": "125(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(8) agree. Layer 1 D1 flags for BUSINESS and BUSLIMIT are compound-term false positives inside 'specified partnership business limit'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a person that is a member of a partnership in a taxation year' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-9",
+      "provision": "125(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(9) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Per isolated pro advisor reading: prose anti-avoidance prohibition leaves conditions: [] despite the explicit two-part trigger ('If a corporation provides services or property ... and one of the reasons ... is to avoid the application of subparagraph (1)(a)(ii) or (ii.1)').",
+          "anchor": "If a corporation provides services or property to a person or partnership that holds a direct or indirect interest in a particular partnership or corporation and one of the reasons"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('If a corporation provides services or property', flagged by Layer 1 D1).",
+          "anchor": "If a corporation provides services or property"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125-10",
+      "provision": "125(10)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125(10) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-125-7-AB ('income from an active business') and ITA-248-CORP ('of a corporation', flagged by Layer 1 D1).",
+          "anchor": "income from an active business of the corporation for the year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Associated corporations rules",
+          "where": "ITA s. 256",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125.1-1",
+      "provision": "125.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125.1(1) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Leaves conditions: [] while typed formula takes CCPC-conditional subtractions (least and aii) as unconditional inputs, relying on input zeroing for non-CCPCs as noted in statement.",
+          "anchor": "where the corporation was a Canadian-controlled private corporation throughout the year, the least of the amounts"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('by a corporation', flagged by Layer 1 D1).",
+          "anchor": "payable under this Part by a corporation for a taxation year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Foreign business tax credit, relevant factor, and aggregate investment income",
+          "where": "ITA ss. 126(2), 126(7), 129(4)",
+          "fields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125.1-2",
+      "provision": "125.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of s. 125.1(2) agree (FR properly closes the parenthetical around s. 5201 of the Regulations where EN XML omits the closing parenthesis)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a corporation that generates electrical energy for sale, or produces steam for sale, in a taxation year' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula accurately encodes the statutory arithmetic.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Per isolated pro advisor reading: carries overrides: [] despite counterfactual reading instruction 'if the definition manufacturing or processing in subsection (3) ... were read without reference to paragraph (h) ... and if subsection (5) applied for the purpose of subsection (1)'; contestable between overrides: [] and non-encoded deeming edges (targetEncoded: false).",
+          "anchor": "if the definition manufacturing or processing in subsection (3), and in subsection 1104(9) of the Income Tax Regulations , were read without reference to paragraph (h) of those definitions (other than for the purpose of applying section 5201 of those Regulations and if subsection (5) applied for the purpose of subsection (1)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('A corporation that generates electrical energy for sale', flagged by Layer 1 D1).",
+          "anchor": "A corporation that generates electrical energy for sale, or produces steam for sale"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed M&P definitions in Income Tax Regulations",
+          "where": "Income Tax Regulations ss. 1104(9), 5201",
+          "fields": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125.1-3-CMPP",
+      "provision": "125.1(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'Canadian manufacturing and processing profits' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-248-CORP ('of a corporation', flagged by Layer 1 D1).",
+          "anchor": "Canadian manufacturing and processing profits of a corporation for a taxation year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed M&P profit rules",
+          "where": "Income Tax Regulations Part LII",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125.1-3-MP",
+      "provision": "125.1(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions of 'manufacturing or processing' / 'fabrication ou transformation' agree across (a)-(l)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Leaves defLinks: [] and omits ITA-125-7-AB ('all active businesses carried on in Canada' in (l)) and ITA-248-CORP ('of a corporation', flagged by Layer 1 D1).",
+          "anchor": "for any taxation year of a corporation in respect of which the expression is being applied, less than 10% of its gross revenue from all active businesses carried on in Canada"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Resource, farming, fishing, and Canadian field processing definitions",
+          "where": "ITA s. 248(1)",
+          "fields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125.1-4",
+      "provision": "125.1(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('that proportion') and FR ('la partie' in (a) / 'le pourcentage' in (b)) define the identical partnership income ratio."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges match the provision's override/deeming language and direction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-125-7-AB ('active businesses carried on in Canada') and ITA-248-CORP ('where a corporation was a member', flagged by Layer 1 D1).",
+          "anchor": "where a corporation was a member of a partnership at any time in a taxation year, (a) there shall be included in the gross revenue of the corporation for the year from all active businesses carried on in Canada"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-125.1-5",
+      "provision": "125.1(5)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Per isolated pro advisor reading: EN applies the Regulations deeming 'to that subsection other than the description of B', whereas FR says 'à ce paragraphe' without expressly excluding B. Under R. v. Daoust, the narrower EN reading excluding B governs and aligns with 'élément A' / 'description of A'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects the English and French statutory text and marks any scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions field accurately reflects the statutory preconditions/carve-outs as structured in the rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts list accurately records the statutory rates, thresholds, or counts used by the rule.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula is carried (non-computational rule or documented Expr limitation).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Per isolated pro advisor reading: carries the two deeming edges, but omits the mandatory subjectTo edge for 'subject to paragraph (l) of the definition manufacturing or processing in subsection (3)' (as well as external exception '(other than section 5201 of those Regulations)').",
+          "anchor": "subject to paragraph (l) of the definition manufacturing or processing in subsection (3)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this rule's own text.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Income Tax Regulations other than section 5201",
+          "where": "Income Tax Regulations",
+          "fields": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for this rule (see bilingual field); French texts of provisions outside the closure were not checked",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

@@ -238,6 +238,22 @@ def extract_terms(sections, rules, packets):
                     term = norm(" ".join(d.itertext()))
                     if term:
                         term_rules.setdefault(term, set()).add(owner)
+    # A definition rule whose provision is a subsection, not a Definition
+    # element, can still mark its term with DefinedTermEn in its own text
+    # (Criminal Code s. 22(3): "For the purposes of this Act, counsel
+    # includes ..."). Marginal notes are not enacted text and are skipped.
+    for r in rules:
+        el = packets.get(r["id"])
+        if r.get("kind") != "definition" or el is None or el.tag == "Definition":
+            continue
+        for child in el:
+            if child.tag == "MarginalNote":
+                continue
+            for d in child.iter():
+                if d.tag == "DefinedTermEn":
+                    term = norm(" ".join(d.itertext()))
+                    if term:
+                        term_rules.setdefault(term, set()).add(r["id"])
     for r in rules:
         if r.get("kind") != "definition":
             continue
@@ -482,7 +498,11 @@ def run_checks(rules, packets, texts, term_rules, varmap, parent):
                  "carried neither by a formula nor by the statement")
 
         # ---- D1: defined terms used must be linked
-        fend = frame_end(text) if r.get("kind") == "definition" else 0
+        # The frame holds the term being defined. A definition rule that
+        # owns no recognised term (s. 22(1), a party rule the pilot
+        # carries as a definition) has no frame to skip.
+        owns_term = any(rid in o for o in term_rules.values())
+        fend = frame_end(text) if r.get("kind") == "definition" and owns_term else 0
         actor = norm(r.get("actor"))
         for term, owners in term_rules.items():
             if rid in owners:
@@ -497,6 +517,13 @@ def run_checks(rules, packets, texts, term_rules, varmap, parent):
             if r.get("kind") == "definition" and pat.search(actor):
                 continue
             uses = [m for m in pat.finditer(text) if m.start() >= fend]
+            # A pointer definition whose meaning is assigned by this
+            # rule's own section ("taxable capital gain ... has the
+            # meaning assigned by section 38") needs no link back.
+            sec = re.escape(r.get("section") or "")
+            if sec and any(re.search(r"meaning assigned by (?:sub)?section " + sec + r"\b",
+                                     texts.get(o) or "") for o in owners):
+                continue
             if uses and not (set(r.get("defLinks") or []) & owners):
                 flag(rid, "defLinks", "D1",
                      f"defined term '{term}' is used in the provision "

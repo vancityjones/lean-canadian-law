@@ -10,6 +10,7 @@ to the rules go in a separate PR using the rules template. -->
 - **Layer:** <!-- cross-family-judge / second-reading / adversarial -->
 - **Model family and version:** <!-- the judge of record, e.g. google/gemini-4-neon -->
 - **Same family as the drafter?** <!-- yes / no; a same-family run is labelled and cannot close a block alone -->
+- **Drafter's model family, as recorded in the block's registry entry on main (say where in the entry it is recorded):**
 - **Date:**
 - **Source version:** <!-- the consolidation checked against, as the block records it -->
 
@@ -48,3 +49,4 @@ versions after the pinned date. List every one that applies. -->
 - [ ] I judged only what was in the packets; every `wrong` and `contestable` verdict is anchored to a quoted phrase.
 - [ ] This PR adds verdict files and the registry entry only; it does not edit the rules judged or any earlier run's files.
 - [ ] The not-checked list above is complete.
+- [ ] If the block's registry entry on main does not record the drafter's model family, this run is filed as second-reading, not cross-family-judge. A drafting credit in this pull request alone does not support the cross-family label.

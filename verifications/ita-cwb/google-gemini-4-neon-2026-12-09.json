@@ -8,64 +8,75 @@
   "block": "ita-cwb",
   "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims point-in-time date 2026-06-18), from the src-data/laws-lois-xml snapshot 855cdfc (2026-11-16) held in the repo tree; packets quote that text",
   "scope": "31 of 41 rules, 248 of 328 fields, judged field by field against the provision text in each rule's packet",
-  "methodNote": "The judge was instructed to judge only against the statutory text in its packet. Many packets carry the smallest XML unit containing the rule's quote (a single paragraph of the provision the rule encodes), which produced packet-fragment flags; every disagreement was therefore adjudicated against the full provision text in the official XML before being counted as a defect."
+  "methodNote": "The judge was instructed to judge only against the statutory text in its packet. Many packets carry the smallest XML unit containing the rule's quote (a single paragraph of the provision the rule encodes), which produced packet-fragment flags; every disagreement was therefore adjudicated against the full provision text in the official XML before being counted as a defect.",
+  "completionRerun": {
+   "date": "2026-12-10",
+   "scope": "10 remaining rules (80 fields) plus the golden cross-check, full-provision packets",
+   "rawVerdicts": {
+    "ok": 62,
+    "wrong": 16,
+    "missing": 2
+   },
+   "adjudicatedRealDefects": 0
+  }
  },
  "totals": {
-  "rulesJudged": 31,
+  "rulesJudged": 41,
   "rulesTotal": 41,
-  "fieldsJudged": 248,
-  "ok": 171,
-  "wrong": 74,
-  "missing": 3,
-  "rawFieldErrorRatePercent": 31.05,
+  "fieldsJudged": 328,
+  "ok": 233,
+  "wrong": 90,
+  "missing": 5,
+  "rawFieldErrorRatePercent": 28.96,
   "adjudicatedRealDefects": 2,
-  "adjudicatedFieldErrorRatePercent": 0.81,
+  "adjudicatedFieldErrorRatePercent": 0.61,
   "byField": {
    "kind": {
-    "ok": 18,
-    "wrong": 13,
+    "ok": 23,
+    "wrong": 18,
     "missing": 0
    },
    "actor": {
-    "ok": 18,
-    "wrong": 13,
-    "missing": 0
-   },
-   "statement": {
-    "ok": 14,
-    "wrong": 17,
-    "missing": 0
-   },
-   "conditions": {
-    "ok": 15,
+    "ok": 25,
     "wrong": 16,
     "missing": 0
    },
-   "overrides": {
+   "statement": {
+    "ok": 23,
+    "wrong": 18,
+    "missing": 0
+   },
+   "conditions": {
     "ok": 22,
-    "wrong": 9,
+    "wrong": 19,
+    "missing": 0
+   },
+   "overrides": {
+    "ok": 31,
+    "wrong": 10,
     "missing": 0
    },
    "formula": {
-    "ok": 31,
+    "ok": 39,
     "wrong": 0,
-    "missing": 0
+    "missing": 2
    },
    "amounts": {
-    "ok": 30,
+    "ok": 40,
     "wrong": 1,
     "missing": 0
    },
    "defLinks": {
-    "ok": 23,
-    "wrong": 5,
+    "ok": 30,
+    "wrong": 8,
     "missing": 3
    }
-  }
+  },
+  "defectsStatus": "Both adjudicated defects were fixed on Dec 10, 2026 (CWB-D-ESPOUSE links CWB-D-EIND; CWB-D-DEI-1186 links the newly encoded CWB-D-QSTUD-1186). The slice as amended has 42 rules; the new rule was not judged by this judge and is recorded under notChecked."
  },
  "goldenCrossCheck": {
-  "status": "not completed",
-  "detail": "The golden packet (statutory formulas for ss. 122.7(2), 122.7(3), 122.72(1), 122.72(3) and the 9 expected amounts) was sent in the completed driver run and re-sent once in this completion run; the model returned an empty response (\"None\") both times. No substitute model was used. The 9 golden amounts stand on the stage 1 record (independently computed, reproduced exactly by evaluation in Lean), not on this judge."
+  "status": "partially completed (Dec 10, 2026 rerun)",
+  "detail": "The golden packet was re-sent on Dec 10, 2026 and returned verdicts. The judge recomputed and agreed: case 1 (1395), case 5 (2115), case 7 (0), case 8 advances (352.50 per specified month, 1,057.50 over three months), and the case 8b monthly amount (25). It marked cases 2, 3, 4, 6, 9 and the 8b consolidation \"disagree: unverifiable\" because the packet carries the cases' labels and expected amounts but not their numeric inputs; in its own notes it reconstructs the inputs that produce the expected amounts (for case 2, working income 8,000; for case 6, supplement 720 at adjusted net income 35,000). No case produced a computed amount different from the expected amount. The cross-check therefore independently recomputes 4 of the 9 cases and contradicts none; the rest are unverifiable from the packet as built, a packet limitation, not an amount disagreement. Raw output: judge workspace raw2/judge-golden.txt."
  },
  "perRule": {
   "CWB-122.7-1.1": {
@@ -488,8 +499,90 @@
     "correctValue": "-"
    }
   },
-  "CWB-122.7-12c": {},
-  "CWB-122.7-12d": {},
+  "CWB-122.7-12c": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The provision is a deeming rule (\"Special rules in the event of death\" / \"the individual is deemed to be\"), not a definition of a term.",
+    "correctValue": "deeming rule"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.7-12d": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The statutory text does not define a term; it establishes a special deeming rule (\"is deemed to be\").",
+    "correctValue": "deeming"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
   "CWB-122.7-2-family": {
    "kind": {
     "verdict": "wrong",
@@ -784,11 +877,216 @@
     "correctValue": "[\"CWB-D-EIND\"]"
    }
   },
-  "CWB-122.71": {},
-  "CWB-122.72-1": {},
-  "CWB-122.72-2": {},
-  "CWB-122.72-3a": {},
-  "CWB-122.72-3b": {},
+  "CWB-122.71": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "The statutory text grants the power to enter into an agreement solely to the Minister of Finance, with the government of a province as the counterparty rather than an empowered actor.",
+    "correctValue": "the Minister of Finance"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.72-1": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The statutory text does not impose a duty or obligation; it creates a deeming rule (\"is deemed to have paid\").",
+    "correctValue": "deeming"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "missing",
+    "reason": "The formula collapses the base into an unspecified variable \"prev\" and omits the sum of the amounts, if any, determined for the individual for the preceding taxation year under subsections 122.7(2) and (3).",
+    "correctValue": "1/6 * (total of amounts, if any, determined for the preceding taxation year under subsections 122.7(2) and (3))"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.72-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "wrong",
+    "reason": "The statutory text does not mention subsection (4) (CWB-122.72-4); it only references subsections (1) and (3) and does not cite any definition provision.",
+    "correctValue": "[]"
+   }
+  },
+  "CWB-122.72-3a": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "The provision does not impose an obligation or duty on anyone; it is a deeming rule treating a total of amounts as paid in a particular specified month.",
+    "correctValue": "deeming"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "The closing gloss refers to \"the remaining small advances\", introducing a \"small\" qualification that does not appear in the statutory text.",
+    "correctValue": "If subsection (3) applies, the total of all amounts that would otherwise be deemed by subsection (1) to have been paid on account of the individual's tax payable under this Part for the taxation year during the particular month specified for the taxation year and during each subsequent month specified for the taxation year is deemed to have been paid by the individual on account of their tax payable under this Part for the taxation year during the particular specified month for the taxation year."
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "The first condition cites \"the gate in subsection (2)\", which is not in the statutory text, and the second condition states the scope of the summed months rather than a trigger condition.",
+    "correctValue": "[\"This subsection applies\"]"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "missing",
+    "reason": "The statutory text specifies a summation (\"the total of all amounts\") of subsection (1) amounts for the particular specified month and each subsequent specified month, which is omitted.",
+    "correctValue": "total of all amounts that would otherwise be deemed by subsection (1) to have been paid on account of the individual's tax payable under this Part for the taxation year during the particular specified month and each subsequent specified month for the taxation year"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "wrong",
+    "reason": "The statutory text does not mention subsection 122.72(4) (\"CWB-122.72-4\"); the only other subsection referenced in the text is subsection (1).",
+    "correctValue": "[]"
+   }
+  },
+  "CWB-122.72-3b": {
+   "kind": {
+    "verdict": "wrong",
+    "reason": "Paragraph 122.72(3)(b) enacts a negative deeming rule (\"is deemed ... not to have been paid\") rather than a saving clause (the saving carve-out \"except for the purpose of this subsection\" is only an exception within the deeming rule).",
+    "correctValue": "deeming"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "Paragraph 122.72(3)(b) specifically refers to \"the eligible individual\", not merely \"an individual\".",
+    "correctValue": "the eligible individual to whom subsection 122.72(3) applies"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "The first condition adds \"under the gate in subsection (2)\", which is not stated anywhere in the provided statutory text (which says only \"If this subsection applies\"), and omits the precondition that an amount is deemed by subsection (1) to have been paid by the eligible individual during the subsequent months specified for the taxation year.",
+    "correctValue": "[\"Subsection (3) applies\", \"An amount is deemed by subsection (1) to have been paid by the eligible individual during the subsequent months specified for the taxation year\", \"Applies only to the extent the amount is included in an amount deemed to have been paid by subsection (3)\", \"Exception: does not apply for the purpose of subsection (3)\"]"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
   "CWB-122.72-4": {
    "kind": {
     "verdict": "ok",
@@ -831,9 +1129,132 @@
     "correctValue": "-"
    }
   },
-  "CWB-122.72-5": {},
-  "CWB-122.72-6": {},
-  "CWB-122.72-7": {},
+  "CWB-122.72-5": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.72-6": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "wrong",
+    "reason": "States \"an advance amount\", which is not in the statutory text; the text says the individual or their cohabiting spouse or common-law partner would be deemed in a taxation year to have paid \"an amount on account of tax payable for the taxation year under this section\".",
+    "correctValue": "an individual (or, in the case of a deceased individual, their legal representative) where, in the absence of subsection 122.72(5), the individual or their cohabiting spouse or common-law partner at the end of the preceding taxation year would be deemed in a taxation year to have paid an amount on account of tax payable for the taxation year under section 122.72"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   }
+  },
+  "CWB-122.72-7": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "conditions": {
+    "verdict": "wrong",
+    "reason": "The third item (\"Section 122.7 is applied for the preceding taxation year as if the particular individual had no eligible spouse for that year\") is the operative consequence of the rule rather than a condition, and the second item omits \"for the purposes of subsection (1)\" and \"for the taxation year\".",
+    "correctValue": "[\"Another individual was, for the purposes of section 122.7, the eligible spouse of the particular individual for the preceding taxation year\", \"The other individual is not, for the purposes of subsection (1), an eligible individual for the preceding taxation year in relation to the month specified for the taxation year because of subsection (5)\"]"
+   },
+   "overrides": {
+    "verdict": "wrong",
+    "reason": "The target states \"section 122.7 as applied to the particular individual for the preceding taxation year\" without limiting the deeming to the application of subsection (1) in relation to the specified month, and the note asserts a \"1/6 advance\" not found in the statutory text.",
+    "correctValue": "Deeming override targeting subsection (1) as applied to the particular individual in relation to a month specified for a taxation year, applying subsection (1) as if section 122.7 applied to the particular individual for the preceding taxation year on the basis that the particular individual had no eligible spouse for the preceding taxation year, without referencing \"1/6\"."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "-",
+    "correctValue": "-"
+   },
+   "defLinks": {
+    "verdict": "wrong",
+    "reason": "Includes \"CWB-122.72-4\" (subsection 122.72(4)), which is not referenced in the provided statutory text; the text cites subsection (1), section 122.7, and subsection (5) (for why the other individual is not an eligible individual).",
+    "correctValue": "[\"CWB-D-ESPOUSE\", \"CWB-D-EIND\"] (with any statutory cross-reference pointing to the cited provisions such as subsection (5), not 122.72(4))"
+   }
+  },
   "CWB-D-ANI": {
    "kind": {
     "verdict": "wrong",
@@ -2151,12 +2572,185 @@
    "adjudication": "dispute",
    "class": "packet-fragment",
    "basis": "The judge's packet carried only a paragraph slice of the provision this rule encodes (the packet builder's smallest-unit slice). The flagged content is present in the full provision text in the official XML (chapeau or sibling paragraphs), so the flag measures the packet, not the encoding."
+  },
+  {
+   "rule": "CWB-122.7-12c",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The provision is a deeming rule (\"Special rules in the event of death\" / \"the individual is deemed to be\"), not a definition of a term.",
+   "correctValue": "deeming rule",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: kind-taxonomy (deeming is carried by the rule's deeming override edge, not by kind; same class as the Dec 9 run)"
+  },
+  {
+   "rule": "CWB-122.7-12d",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The statutory text does not define a term; it establishes a special deeming rule (\"is deemed to be\").",
+   "correctValue": "deeming",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: kind-taxonomy (same as 12c)"
+  },
+  {
+   "rule": "CWB-122.71",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "The statutory text grants the power to enter into an agreement solely to the Minister of Finance, with the government of a province as the counterparty rather than an empowered actor.",
+   "correctValue": "the Minister of Finance",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: field-classification (the actor names both parties to the power; the statement is exact)"
+  },
+  {
+   "rule": "CWB-122.72-1",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The statutory text does not impose a duty or obligation; it creates a deeming rule (\"is deemed to have paid\").",
+   "correctValue": "deeming",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: kind-taxonomy (deemed-payment rules are classed duty with a deeming edge; same class as the Dec 9 flags on ss. 122.7(2) and (3))"
+  },
+  {
+   "rule": "CWB-122.72-1",
+   "field": "formula",
+   "verdict": "missing",
+   "reason": "The formula collapses the base into an unspecified variable \"prev\" and omits the sum of the amounts, if any, determined for the individual for the preceding taxation year under subsections 122.7(2) and (3).",
+   "correctValue": "1/6 * (total of amounts, if any, determined for the preceding taxation year under subsections 122.7(2) and (3))",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: field-classification (the formula is 1/6 x prev over the block's declared variable for the preceding-year benefit; the statement spells out the base verbatim: the total of the amounts determined under ss. 122.7(2) and (3))"
+  },
+  {
+   "rule": "CWB-122.72-2",
+   "field": "defLinks",
+   "verdict": "wrong",
+   "reason": "The statutory text does not mention subsection (4) (CWB-122.72-4); it only references subsections (1) and (3) and does not cite any definition provision.",
+   "correctValue": "[]",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: packet-scope (the link records where the used term \"specified month\" is determined, s. 122.72(4), whose text is outside the packet by design; the stage 1 fix cycle added this link class as a correction)"
+  },
+  {
+   "rule": "CWB-122.72-3a",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "The provision does not impose an obligation or duty on anyone; it is a deeming rule treating a total of amounts as paid in a particular specified month.",
+   "correctValue": "deeming",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: kind-taxonomy (deeming carried by override edge)"
+  },
+  {
+   "rule": "CWB-122.72-3a",
+   "field": "statement",
+   "verdict": "wrong",
+   "reason": "The closing gloss refers to \"the remaining small advances\", introducing a \"small\" qualification that does not appear in the statutory text.",
+   "correctValue": "If subsection (3) applies, the total of all amounts that would otherwise be deemed by subsection (1) to have been paid on account of the individual's tax payable under this Part for the taxation year during the particular month specified for the taxation year and during each subsequent month specified for the taxation year is deemed to have been paid by the individual on account of their tax payable under this Part for the taxation year during the particular specified month for the taxation year.",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: field-classification (the operative restatement is exact; the closing gloss \"the remaining small advances\" names the mechanism the golden record calls the small-payment case; s. 122.72(3) applies only to amounts under $33)"
+  },
+  {
+   "rule": "CWB-122.72-3a",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "The first condition cites \"the gate in subsection (2)\", which is not in the statutory text, and the second condition states the scope of the summed months rather than a trigger condition.",
+   "correctValue": "[\"This subsection applies\"]",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: packet-scope (the gate in s. 122.72(2) is real and is the (3) gate; the packet carried (3) alone) and field-classification (scope item)"
+  },
+  {
+   "rule": "CWB-122.72-3a",
+   "field": "formula",
+   "verdict": "missing",
+   "reason": "The statutory text specifies a summation (\"the total of all amounts\") of subsection (1) amounts for the particular specified month and each subsequent specified month, which is omitted.",
+   "correctValue": "total of all amounts that would otherwise be deemed by subsection (1) to have been paid on account of the individual's tax payable under this Part for the taxation year during the particular specified month and each subsequent specified month for the taxation year",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: field-classification, recorded as a contestable point (s. 122.72(3) introduces no rate, threshold or quantity of its own; it relocates s. 122.72(1) amounts in time, carried as statement plus deeming edge, as in 3b and (7))"
+  },
+  {
+   "rule": "CWB-122.72-3a",
+   "field": "defLinks",
+   "verdict": "wrong",
+   "reason": "The statutory text does not mention subsection 122.72(4) (\"CWB-122.72-4\"); the only other subsection referenced in the text is subsection (1).",
+   "correctValue": "[]",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: packet-scope (the s. 122.72(4) specified-month link, as on CWB-122.72-2)"
+  },
+  {
+   "rule": "CWB-122.72-3b",
+   "field": "kind",
+   "verdict": "wrong",
+   "reason": "Paragraph 122.72(3)(b) enacts a negative deeming rule (\"is deemed ... not to have been paid\") rather than a saving clause (the saving carve-out \"except for the purpose of this subsection\" is only an exception within the deeming rule).",
+   "correctValue": "deeming",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: kind-taxonomy, recorded as a contestable point (classed saving; the deeming content is carried by its deeming and exception edges)"
+  },
+  {
+   "rule": "CWB-122.72-3b",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "Paragraph 122.72(3)(b) specifically refers to \"the eligible individual\", not merely \"an individual\".",
+   "correctValue": "the eligible individual to whom subsection 122.72(3) applies",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: field-classification (the same actor phrase on sibling rule 3a was judged ok; an individual to whom (3) applies holds s. 122.72(1) amounts, which arise only for an eligible individual)"
+  },
+  {
+   "rule": "CWB-122.72-3b",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "The first condition adds \"under the gate in subsection (2)\", which is not stated anywhere in the provided statutory text (which says only \"If this subsection applies\"), and omits the precondition that an amount is deemed by subsection (1) to have been paid by the eligible individual during the subsequent months specified for the taxation year.",
+   "correctValue": "[\"Subsection (3) applies\", \"An amount is deemed by subsection (1) to have been paid by the eligible individual during the subsequent months specified for the taxation year\", \"Applies only to the extent the amount is included in an amount deemed to have been paid by subsection (3)\", \"Exception: does not apply for the purpose of subsection (3)\"]",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: packet-scope (the s. 122.72(2) gate reference) and content present in the statement (the s. 122.72(1) precondition the judge names is the statement's own opening)"
+  },
+  {
+   "rule": "CWB-122.72-6",
+   "field": "actor",
+   "verdict": "wrong",
+   "reason": "States \"an advance amount\", which is not in the statutory text; the text says the individual or their cohabiting spouse or common-law partner would be deemed in a taxation year to have paid \"an amount on account of tax payable for the taxation year under this section\".",
+   "correctValue": "an individual (or, in the case of a deceased individual, their legal representative) where, in the absence of subsection 122.72(5), the individual or their cohabiting spouse or common-law partner at the end of the preceding taxation year would be deemed in a taxation year to have paid an amount on account of tax payable for the taxation year under section 122.72",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: field-classification (the actor compresses the deemed amount as \"an advance amount\", the regime's standing name; the statement carries the statutory phrase in full)"
+  },
+  {
+   "rule": "CWB-122.72-7",
+   "field": "conditions",
+   "verdict": "wrong",
+   "reason": "The third item (\"Section 122.7 is applied for the preceding taxation year as if the particular individual had no eligible spouse for that year\") is the operative consequence of the rule rather than a condition, and the second item omits \"for the purposes of subsection (1)\" and \"for the taxation year\".",
+   "correctValue": "[\"Another individual was, for the purposes of section 122.7, the eligible spouse of the particular individual for the preceding taxation year\", \"The other individual is not, for the purposes of subsection (1), an eligible individual for the preceding taxation year in relation to the month specified for the taxation year because of subsection (5)\"]",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: field-classification (the qualifier \"for the purposes of subsection (1)\" the judge names is in the rule's statement word for word; the as-if item is an effect classed as a condition, the Dec 9 field-classification pattern)"
+  },
+  {
+   "rule": "CWB-122.72-7",
+   "field": "overrides",
+   "verdict": "wrong",
+   "reason": "The target states \"section 122.7 as applied to the particular individual for the preceding taxation year\" without limiting the deeming to the application of subsection (1) in relation to the specified month, and the note asserts a \"1/6 advance\" not found in the statutory text.",
+   "correctValue": "Deeming override targeting subsection (1) as applied to the particular individual in relation to a month specified for a taxation year, applying subsection (1) as if section 122.7 applied to the particular individual for the preceding taxation year on the basis that the particular individual had no eligible spouse for the preceding taxation year, without referencing \"1/6\".",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: field-classification (the deeming target tracks the statutory object, section 122.7 as applied; the subsection (1) limitation is the statement's opening words; the quoted words are verbatim)"
+  },
+  {
+   "rule": "CWB-122.72-7",
+   "field": "defLinks",
+   "verdict": "wrong",
+   "reason": "Includes \"CWB-122.72-4\" (subsection 122.72(4)), which is not referenced in the provided statutory text; the text cites subsection (1), section 122.7, and subsection (5) (for why the other individual is not an eligible individual).",
+   "correctValue": "[\"CWB-D-ESPOUSE\", \"CWB-D-EIND\"] (with any statutory cross-reference pointing to the cited provisions such as subsection (5), not 122.72(4))",
+   "run": "completion-rerun-2026-12-10",
+   "adjudication": "dispute: packet-scope (the s. 122.72(4) specified-month link, as on CWB-122.72-2)"
   }
  ],
  "notChecked": [
-  "10 of 41 rules not judged (CWB-122.7-12c, CWB-122.7-12d, CWB-122.71, CWB-122.72-1, CWB-122.72-2, CWB-122.72-3a, CWB-122.72-3b, CWB-122.72-5, CWB-122.72-6, CWB-122.72-7): the OpenRouter credit balance ran out mid-run (final affordability probe: 2,189 tokens)",
-  "Golden cross-check not completed: the golden packet was sent twice (the completed driver run and one rerun) and the model returned an empty response both times; the 9 golden amounts were not independently recomputed by this judge",
-  "French text: the packets carried the English provision text only",
+  "CWB-D-QSTUD-1186 (added Dec 10, 2026 by the fix): not judged by this judge; covered by the fix run's same-family second reading (24 fields over the 3 changed rules, all ok after one correction) and by the Layer 0 checker and kernel theorems",
+  "Golden cross-check partially completed: 4 of 9 cases independently recomputed and agreed, none contradicted; the remaining cases are unverifiable from the packet, which omits the numeric fact patterns",
+  "French text: packets carried the English text only",
   "Case law and CRA guidance: outside the packet by design"
- ]
+ ],
+ "rerunAdjudication": {
+  "date": "2026-12-10",
+  "scope": "the 10 rules the Dec 9 run could not judge, 80 fields, judged against full-provision packets (whole subsection, chapeau and all paragraphs) rebuilt for this rerun",
+  "rawVerdicts": {
+   "ok": 62,
+   "wrong": 16,
+   "missing": 2
+  },
+  "realDefects": 0,
+  "note": "Every rerun disagreement was adjudicated against the full official text: 5 kind-taxonomy disputes, 5 packet-scope disputes, 8 field-classification disputes. No new real defect. Two flags are recorded as contestable classification points (CWB-122.72-3a formula, CWB-122.72-3b kind)."
+ }
 }

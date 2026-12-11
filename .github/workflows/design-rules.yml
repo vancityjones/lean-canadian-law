@@ -1,0 +1,31 @@
+name: Design rules (warn only)
+
+# Design Plan v2 checks, warn-first phase (docs/design-plan.md).
+# This workflow never fails a pull request. A warning becomes a
+# failure only in the pull request that lands the core feature the
+# rule describes. It must pass on main as it stands today, and it
+# does not apply to work opened before Dec 10, 2026.
+
+on:
+  pull_request:
+    paths:
+      - "CaLaw/**"
+      - "Rules/**"
+      - "docs/rules-blocks.json"
+      - "docs/scoring-v2.json"
+      - "tools/check_design_rules.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  design-rules:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/check_design_rules.py
